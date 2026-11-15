@@ -336,7 +336,9 @@ E621X.define('tagScriptQueue', ['utils', 'net'], (U, Net) => {
         if (Array.isArray(data.errors)) return data.errors.join('; ');
       }
       if (data.message) return data.message;
-    } catch (_) {}
+    } catch (_) {
+      return `HTTP ${res.status}`;
+    }
     return `HTTP ${res.status}`;
   }
 

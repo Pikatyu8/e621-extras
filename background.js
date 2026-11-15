@@ -4,18 +4,35 @@ importScripts('scripts/constants.js');
 
 const { ACTIONS, STORAGE_KEYS: KEYS } = E621_CONSTANTS;
 const ALLOWED_HOST = /^(?:[a-z0-9-]+\.)*e(?:621|926)\.net$/i;
+const DEFAULT_ORIGIN = 'https://e621.net';
 const BASE64_CHUNK = 0x8000;
 const HOURLY_EDIT_LIMIT = 150;
 const ONE_HOUR_MS = 60 * 60 * 1000;
 const CLOCK_BUFFER_MS = 3000;
+
+function resolveOrigin(rawHost) {
+  if (!rawHost) return DEFAULT_ORIGIN;
+  try {
+    const url = new URL(rawHost.startsWith('http') ? rawHost : `https://${rawHost}`);
+    if (url.protocol === 'https:' && ALLOWED_HOST.test(url.hostname)) {
+      return url.origin;
+    }
+  } catch (_) {
+    // Fallback to default origin
+  }
+  return DEFAULT_ORIGIN;
+}
 
 // ---------- IndexedDB image store ----------
 const DB_NAME = 'e621_extras_db';
 const DB_VERSION = 1;
 const STORE_NAME = 'post_images';
 
+let dbPromise = null;
+
 function openDatabase() {
-  return new Promise((resolve, reject) => {
+  if (dbPromise) return dbPromise;
+  dbPromise = new Promise((resolve, reject) => {
     const req = indexedDB.open(DB_NAME, DB_VERSION);
     req.onupgradeneeded = () => {
       const db = req.result;
@@ -23,9 +40,21 @@ function openDatabase() {
         db.createObjectStore(STORE_NAME, { keyPath: 'postId' });
       }
     };
-    req.onsuccess = () => resolve(req.result);
-    req.onerror = () => reject(req.error);
+    req.onsuccess = () => {
+      const db = req.result;
+      db.onclose = () => { dbPromise = null; };
+      db.onversionchange = () => {
+        db.close();
+        dbPromise = null;
+      };
+      resolve(db);
+    };
+    req.onerror = () => {
+      dbPromise = null;
+      reject(req.error);
+    };
   });
+  return dbPromise;
 }
 
 async function idbSaveImage(postId, dataUrl) {
@@ -117,7 +146,7 @@ function runQueueOp(task) {
 }
 
 // ---------- CSRF token management ----------
-async function getCsrfToken(forceFresh = false) {
+async function getCsrfToken(forceFresh = false, origin = DEFAULT_ORIGIN) {
   if (!forceFresh && chrome.storage?.session) {
     try {
       const data = await chrome.storage.session.get('csrfToken');
@@ -129,10 +158,11 @@ async function getCsrfToken(forceFresh = false) {
 
   try {
     // Lightweight fallback: root page HTML is significantly smaller than /posts
-    const res = await fetch('https://e621.net/', { credentials: 'include' });
+    const res = await fetch(`${origin}/`, { credentials: 'include' });
     if (!res.ok) return null;
     const html = await res.text();
-    const match = html.match(/<meta\s+name=["']csrf-token["']\s+content=["']([^"']+)["']/i);
+    const match = html.match(/<meta\s+name=["']csrf-token["']\s+content=["']([^"']+)["']/i)
+      || html.match(/<meta\s+content=["']([^"']+)["']\s+name=["']csrf-token["']/i);
     if (match?.[1]) {
       const token = match[1];
       if (chrome.storage?.session) {
@@ -181,14 +211,18 @@ function mergeDiffs(oldDiff = '', newDiff = '') {
   return Array.from(tokenMap.values()).join(' ');
 }
 
-async function enqueuePost(postId, editData) {
+async function enqueuePost(postId, editData = {}, senderOrigin = null) {
   const id = Number(postId);
+  if (!Number.isInteger(id) || id <= 0) {
+    throw new Error('Invalid post ID');
+  }
   const data = await chrome.storage.local.get([KEYS.TAG_SCRIPT_QUEUE]);
   const queue = data[KEYS.TAG_SCRIPT_QUEUE] || {};
   const existing = queue[id];
 
   queue[id] = {
     id,
+    host: resolveOrigin(editData.host || senderOrigin || existing?.host),
     changes: existing ? mergeDiffs(existing.changes, editData.changes) : editData.changes,
     reason: editData.reason || existing?.reason || '',
     queuedAt: existing?.queuedAt || Date.now(),
@@ -245,14 +279,14 @@ function isHourlyLimitResponse(status, errorText) {
   return false;
 }
 
-async function verifyHourlyLimitExceeded() {
+async function verifyHourlyLimitExceeded(origin = DEFAULT_ORIGIN) {
   try {
-    const meRes = await fetch('https://e621.net/users/me.json', { credentials: 'include' });
+    const meRes = await fetch(`${origin}/users/me.json`, { credentials: 'include' });
     if (!meRes.ok) return { isLimit: false, nextAvailableMs: 0, slots: [] };
     const me = await meRes.json();
     if (!me?.id) return { isLimit: false, nextAvailableMs: 0, slots: [] };
 
-    const url = `https://e621.net/post_versions.json?search[updater_id]=${me.id}&limit=${HOURLY_EDIT_LIMIT}`;
+    const url = `${origin}/post_versions.json?search[updater_id]=${me.id}&limit=${HOURLY_EDIT_LIMIT}`;
     const vRes = await fetch(url, { credentials: 'include' });
     if (!vRes.ok) return { isLimit: false, nextAvailableMs: 0, slots: [] };
     const list = await vRes.json();
@@ -293,6 +327,21 @@ async function verifyHourlyLimitExceeded() {
   }
 }
 
+async function patchPostTags(origin, item, csrf) {
+  return fetch(`${origin}/posts/${item.id}.json`, {
+    method: 'PATCH',
+    headers: {
+      'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8',
+      'X-CSRF-Token': csrf || ''
+    },
+    body: new URLSearchParams({
+      'post[tag_string_diff]': item.changes,
+      'post[edit_reason]': item.reason || ''
+    }).toString(),
+    credentials: 'include'
+  });
+}
+
 async function processQueueInBackground() {
   const data = await chrome.storage.local.get([
     KEYS.QUEUE_TAG_SCRIPTS_ENABLED,
@@ -306,7 +355,7 @@ async function processQueueInBackground() {
   }
 
   const queue = data[KEYS.TAG_SCRIPT_QUEUE] || {};
-  const items = Object.values(queue);
+  const items = Object.values(queue).sort((a, b) => (a.queuedAt || 0) - (b.queuedAt || 0));
   if (!items.length) {
     await chrome.storage.local.set({
       [KEYS.QUEUE_SLOT_TIMESTAMPS]: [],
@@ -316,7 +365,7 @@ async function processQueueInBackground() {
   }
 
   const now = Date.now();
-  let slots = data[KEYS.QUEUE_SLOT_TIMESTAMPS] || [];
+  const slots = data[KEYS.QUEUE_SLOT_TIMESTAMPS] || [];
   const scheduledTime = slots[0] || Number(data[KEYS.QUEUE_TIMEOUT_UNTIL]) || 0;
 
   if (scheduledTime > now) {
@@ -324,13 +373,14 @@ async function processQueueInBackground() {
     return { total: items.length, updated: 0, errors: 0, hitLimit: true };
   }
 
-  let csrf = await getCsrfToken();
+  let csrf = await getCsrfToken(false, resolveOrigin(items[0]?.host));
   let updated = 0;
   let errors = 0;
   let hitLimit = false;
 
   for (let i = 0; i < items.length; i++) {
     const item = items[i];
+    const origin = resolveOrigin(item.host);
     const currentSlots = (await chrome.storage.local.get([KEYS.QUEUE_SLOT_TIMESTAMPS]))[KEYS.QUEUE_SLOT_TIMESTAMPS] || [];
     const nextSlot = currentSlots[0] || 0;
 
@@ -342,33 +392,11 @@ async function processQueueInBackground() {
     }
 
     try {
-      let res = await fetch(`https://e621.net/posts/${item.id}.json`, {
-        method: 'PATCH',
-        headers: {
-          'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8',
-          'X-CSRF-Token': csrf || ''
-        },
-        body: new URLSearchParams({
-          'post[tag_string_diff]': item.changes,
-          'post[edit_reason]': item.reason || ''
-        }).toString(),
-        credentials: 'include'
-      });
+      let res = await patchPostTags(origin, item, csrf);
 
       if (res.status === 403) {
-        csrf = await getCsrfToken(true);
-        res = await fetch(`https://e621.net/posts/${item.id}.json`, {
-          method: 'PATCH',
-          headers: {
-            'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8',
-            'X-CSRF-Token': csrf || ''
-          },
-          body: new URLSearchParams({
-            'post[tag_string_diff]': item.changes,
-            'post[edit_reason]': item.reason || ''
-          }).toString(),
-          credentials: 'include'
-        });
+        csrf = await getCsrfToken(true, origin);
+        res = await patchPostTags(origin, item, csrf);
       }
 
       if (!res.ok) {
@@ -381,7 +409,7 @@ async function processQueueInBackground() {
         }
 
         if (isHourlyLimitResponse(res.status, errorText)) {
-          const check = await verifyHourlyLimitExceeded();
+          const check = await verifyHourlyLimitExceeded(origin);
           const delay = check.isLimit ? check.nextAvailableMs : (res.status === 429 ? 60000 : 30000);
           const resumeAt = Date.now() + delay;
           await chrome.storage.local.set({ [KEYS.QUEUE_TIMEOUT_UNTIL]: resumeAt });
@@ -467,7 +495,7 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
       return true;
 
     case ACTIONS.ENQUEUE_TAG_SCRIPT:
-      runQueueOp(() => enqueuePost(msg.postId, msg.editData))
+      runQueueOp(() => enqueuePost(msg.postId, msg.editData, sender?.tab?.url))
         .then(queue => sendResponse({ ok: true, queue }))
         .catch(err => sendResponse({ ok: false, error: err.message }));
       return true;

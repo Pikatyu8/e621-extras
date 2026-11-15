@@ -317,7 +317,7 @@ E621X.define('tagScriptRunner',
       U.showToast(`Applying ${i + 1}/${items.length}...`);
       try {
         const data = await sendTagScript(id, changes, reason);
-        refreshThumbnail(thumb, id, data);
+        refreshThumbnail(thumb, id, data, changes);
         thumb.classList.remove('e621x-thumb-queued', 'e621x-thumb-locked');
         thumb.classList.add('e621x-thumb-updated');
         try {

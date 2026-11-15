@@ -262,7 +262,9 @@ btnHideTooltipsToggle?.addEventListener('click', async () => {
 
       try {
         response = await chrome.tabs.sendMessage(tab.id, { action });
-      } catch (err) {}
+      } catch (err) {
+        console.debug('[popup] tabs.sendMessage fallback:', err?.message);
+      }
 
       if (!response && window.parent && window.parent !== window) {
         response = await new Promise((resolve) => {
@@ -302,7 +304,7 @@ btnHideTooltipsToggle?.addEventListener('click', async () => {
     try {
       await chrome.tabs.sendMessage(tab.id, { action: ACTIONS.SHOW_POST_TREE, postId: id });
       window.close();
-    } catch (err) {
+    } catch (_) {
       setStatus('Error: Refresh the page');
     }
   });
@@ -319,6 +321,17 @@ btnHideTooltipsToggle?.addEventListener('click', async () => {
 
   await refreshUI();
 
-  const liveTimer = setInterval(refreshUI, 1000);
-  window.addEventListener('unload', () => clearInterval(liveTimer));
+  let refreshInFlight = false;
+  const liveTimer = setInterval(async () => {
+    if (refreshInFlight) return;
+    refreshInFlight = true;
+    try {
+      await refreshUI();
+    } finally {
+      refreshInFlight = false;
+    }
+  }, 1000);
+  const stopTimer = () => clearInterval(liveTimer);
+  window.addEventListener('pagehide', stopTimer);
+  window.addEventListener('unload', stopTimer);
 });

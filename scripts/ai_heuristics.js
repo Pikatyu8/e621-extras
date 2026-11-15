@@ -373,8 +373,9 @@ E621X.define('aiHeuristics', ['utils', 'selectors', 'net', 'dom'], (U, SEL, Net,
           className: 'st-button--sm',
           title: 'Copy AI detection note to clipboard',
           onClick: () => {
-            navigator.clipboard.writeText(`AI score: ${result.score}%\n${result.reason}`);
-            U.showToast('AI note copied to clipboard!');
+            navigator.clipboard.writeText(`AI score: ${result.score}%\n${result.reason}`)
+              .then(() => U.showToast('AI note copied to clipboard!'))
+              .catch(() => U.showToast('Failed to copy to clipboard', true));
           }
         });
         actions.appendChild(btnCopy);
@@ -413,6 +414,10 @@ E621X.define('aiHeuristics', ['utils', 'selectors', 'net', 'dom'], (U, SEL, Net,
       }
     } catch (err) {
       U.logWarn('AI Heuristics check error', err);
+      li.replaceChildren(
+        D.el('span', { class: 'e621x-ai-label', text: 'AI Check: ' }),
+        D.el('span', { class: 'e621x-ai-badge e621x-ai-badge--error', text: 'Analysis failed' })
+      );
     }
   }
 

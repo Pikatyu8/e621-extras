@@ -19,7 +19,6 @@ E621X.define('tagScript',
 
   const MODE_VALUE = 'tag-script-ext';
 
-  let usesNative = false;
   let isProgrammaticInput = false;
 
   const getModeSelect = () => document.querySelector(SEL.modeSelect);
@@ -300,8 +299,6 @@ E621X.define('tagScript',
     const modeBox = document.querySelector(SEL.modeBox);
     const select = getModeSelect();
     if (!modeBox || !select) return;
-
-    usesNative = Boolean(document.querySelector(SEL.nativeTagScriptField));
 
     if (!Array.from(select.options).some(o => o.value === MODE_VALUE)) {
       select.append(new Option('Tag Script (extension)', MODE_VALUE));

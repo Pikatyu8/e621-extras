@@ -4,6 +4,9 @@ const extensionGlobals = { chrome: 'readonly', E621X: 'readonly', E621_CONSTANTS
 
 module.exports = [
   {
+    ignores: ['dist/**']
+  },
+  {
     files: ['scripts/**/*.js', 'popup/**/*.js'],
     languageOptions: {
       ecmaVersion: 2022,
@@ -12,7 +15,7 @@ module.exports = [
     },
     rules: {
       'no-undef': 'error',
-      'no-unused-vars': 'warn',
+      'no-unused-vars': ['warn', { caughtErrorsIgnorePattern: '^_', argsIgnorePattern: '^_' }],
       'no-empty': 'error',          // forbids swallowed errors: catch (e) {}
       eqeqeq: ['error', 'smart']
     }

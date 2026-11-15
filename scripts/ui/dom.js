@@ -66,6 +66,7 @@ E621X.define('dom', [], () => {
   function formatCount(num) {
     if (num === null || num === undefined) return '0';
     const n = Number(num);
+    if (!Number.isFinite(n)) return '0';
     if (Math.abs(n) >= 1000000) return (n / 1000000).toFixed(1).replace(/\.0$/, '') + 'm';
     if (Math.abs(n) >= 1000) return (n / 1000).toFixed(1).replace(/\.0$/, '') + 'k';
     return String(n);

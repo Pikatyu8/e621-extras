@@ -38,7 +38,7 @@ E621X.define('net', ['utils'], (U) => {
       let res = null;
       try {
         res = await fetch(url, init);
-      } catch (err) {
+      } catch (_) {
         if (attempt >= retries) throw new HttpError(0, url);
       }
       if (res && !RETRY_STATUSES.has(res.status)) return res;

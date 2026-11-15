@@ -12,15 +12,12 @@ IGNORE_DIRS = {
     "dist",
     ".git",
     "assets",
-    "tests",
 }
 
 IGNORE_FILES = {
     SCRIPT_NAME,
     OUTPUT_FILE,
     "__init__.py",
-    "userscript-build.js",
-    "userscript-fix.js",
     "LICENSE",
     ".gitignore",
     ".gitattributes"
@@ -73,7 +70,12 @@ def generate_bundle():
                 rel_path = os.path.relpath(full_path, root_dir)
                 norm_rel_path = rel_path.replace(os.sep, "/")
 
-                if filename in IGNORE_FILES or norm_rel_path in IGNORE_FILES:
+                # Leading "/" in IGNORE_FILES matches path relative to root only
+                if (
+                    filename in IGNORE_FILES
+                    or norm_rel_path in IGNORE_FILES
+                    or f"/{norm_rel_path}" in IGNORE_FILES
+                ):
                     continue
 
                 try:

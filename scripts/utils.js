@@ -1,7 +1,6 @@
 E621X.define('utils', ['selectors'], (SEL) => {
   'use strict';
   const { STORAGE_KEYS, SCHEMA_VERSION } = E621_CONSTANTS;
-  const TOAST_ID = 'e621-extras-toast';
 
   let verboseToasts = false;
 
