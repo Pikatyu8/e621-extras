@@ -4,10 +4,7 @@ __pycache__
 .vscode
 build
 .git
-tests
-bundle.txt
-e621-extras.zip
-e621-extras.7z
+e621-extras.*
 node_modules
 package-lock.json
 bundle*
