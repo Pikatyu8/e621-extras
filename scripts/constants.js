@@ -104,4 +104,8 @@
       TAG_SCRIPT_POST_STATUS: 'tagScriptPostStatus'
     })
   });
+
+  if (typeof module !== 'undefined' && module.exports) {
+    module.exports = globalThis.E621_CONSTANTS;
+  }
 })();
