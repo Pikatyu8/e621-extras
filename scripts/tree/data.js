@@ -51,7 +51,12 @@ E621X.define('treeData', ['net'], (Net) => {
 
     while (queue.length) {
       const current = queue.shift();
-      if (!current.relationships?.has_children) continue;
+      const hasChildren = Boolean(
+        current.has?.children ??
+        current.relationships?.has_children ??
+        (current.relationships?.children?.length > 0)
+      );
+      if (!hasChildren) continue;
 
       const declared = current.relationships.children || [];
       const idsToFetch = declared.filter(id => !seen.has(id));

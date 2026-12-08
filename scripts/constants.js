@@ -1,5 +1,6 @@
 /* Shared by content scripts, popup and background — single source of truth for keys and message names. */
 globalThis.E621_CONSTANTS = Object.freeze({
+  VERSION: '1.6.0',
   SCHEMA_VERSION: 1,
 
   STORAGE_KEYS: Object.freeze({
@@ -9,6 +10,7 @@ globalThis.E621_CONSTANTS = Object.freeze({
     BLACKLIST_BACKUP: 'e621_clean_blacklist_backup',
     BLACKLIST_LOCKED: 'e621_load_blacklist_disabled',
     AUTO_UPDATE: 'e621_auto_update_enabled',
+    LEGACY_BLACKLIST_MODE: 'e621_legacy_blacklist_mode',
     SHOW_UPLOADER: 'e621_extra_show_uploader',
     ACTIVE_POPUP_TAB: 'e621_active_popup_tab',
 

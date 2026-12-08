@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>e621 extras — Flags</title>
+  <link rel="stylesheet" href="popup/flags.css">
+</head>
+<body>
+  <div class="flags-container">
+    <header class="flags-header">
+      <h1 class="flags-title">e621 extras · Flags</h1>
+      <span id="flagsVersion" class="flags-version"></span>
+    </header>
+
+    <main class="flags-list">
+      <div class="setting-row">
+        <div class="setting-info">
+          <span class="setting-label">Legacy Blacklist Mode</span>
+          <span class="setting-desc">Enable manual blacklist controls (Backup, Load, Upload, Unload) and disable Auto Update and downvote protection.</span>
+        </div>
+        <button type="button" id="btnLegacyBlacklist" class="btn-toggle-switch">
+          <span id="legacyBlacklistBadge" class="badge">OFF</span>
+        </button>
+      </div>
+    </main>
+  </div>
+
+  <script src="scripts/constants.js"></script>
+  <script src="popup/flags.js"></script>
+</body>
+</html>

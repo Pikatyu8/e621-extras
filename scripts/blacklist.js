@@ -20,6 +20,9 @@ E621X.define('blacklist', ['utils', 'selectors', 'net'], (U, SEL, Net) => {
 
   const DOWNVOTES_PAGE_LIMIT = 320;
   const RELOAD_DELAY_MS = 1500;
+  const PROTECTION_CACHE_KEY = 'e621x_downvote_protection';
+  const CHECKED_NON_DOWNVOTE_SS_KEY = 'e621x_checked_non_downvotes';
+  const FILTER_STATE_LS_KEY = 'e6.blk.filters';
 
   const queue = U.createQueue();
   let reloadTimer = null;
@@ -51,6 +54,89 @@ E621X.define('blacklist', ['utils', 'selectors', 'net'], (U, SEL, Net) => {
     return fail(err.message);
   };
 
+  // ---------- downvote protection sync (ISOLATED -> MAIN world) ----------
+  function readLocalFilterState() {
+    try {
+      const raw = localStorage.getItem(FILTER_STATE_LS_KEY);
+      if (!raw) return [];
+      const parsed = JSON.parse(raw);
+      return Array.isArray(parsed) ? parsed.map(String) : [];
+    } catch (_) {
+      return [];
+    }
+  }
+
+  function removeProtectedFromLocalFilterState(protectedIdSet) {
+    if (!protectedIdSet.size) return;
+    const current = readLocalFilterState();
+    if (!current.length) return;
+    const filtered = current.filter(rule => {
+      const id = idFromRule(rule);
+      return id === null || !protectedIdSet.has(id);
+    });
+    if (filtered.length === current.length) return;
+    try {
+      if (filtered.length) localStorage.setItem(FILTER_STATE_LS_KEY, JSON.stringify(filtered));
+      else localStorage.removeItem(FILTER_STATE_LS_KEY);
+    } catch (_) {
+      // Ignore storage write errors
+    }
+  }
+
+  function writeProtectionState(active, ids) {
+    const cleanIds = Array.from(new Set(ids.map(Number).filter(n => Number.isInteger(n) && n > 0)));
+    try {
+      localStorage.setItem(PROTECTION_CACHE_KEY, JSON.stringify({ active: Boolean(active), ids: cleanIds }));
+    } catch (_) {
+      // Ignore storage write errors
+    }
+    if (active) {
+      removeProtectedFromLocalFilterState(new Set(cleanIds));
+    }
+    document.dispatchEvent(new CustomEvent('e621x:protection:sync', {
+      detail: { active: Boolean(active), ids: cleanIds }
+    }));
+  }
+
+  async function syncProtection() {
+    const [autoUpdate, legacyMode, downvotes] = await Promise.all([
+      U.storageGet(KEYS.AUTO_UPDATE, false),
+      U.storageGet(KEYS.LEGACY_BLACKLIST_MODE, false),
+      readDownvotes()
+    ]);
+
+    const effectiveAuto = Boolean(autoUpdate) && !Boolean(legacyMode);
+    if (autoUpdate && legacyMode) {
+      await U.storageSet(KEYS.AUTO_UPDATE, false);
+    }
+
+    writeProtectionState(effectiveAuto, downvotes);
+    return effectiveAuto;
+  }
+
+  function getCheckedNonDownvotes() {
+    try {
+      const raw = sessionStorage.getItem(CHECKED_NON_DOWNVOTE_SS_KEY);
+      const parsed = raw ? JSON.parse(raw) : [];
+      return new Set(Array.isArray(parsed) ? parsed.map(Number) : []);
+    } catch (_) {
+      return new Set();
+    }
+  }
+
+  function saveCheckedNonDownvotes(set) {
+    try {
+      sessionStorage.setItem(CHECKED_NON_DOWNVOTE_SS_KEY, JSON.stringify(Array.from(set)));
+    } catch (_) {
+      // Ignore sessionStorage errors
+    }
+  }
+
+  function clearNonDownvoteFlag(postId) {
+    const set = getCheckedNonDownvotes();
+    if (set.delete(Number(postId))) saveCheckedNonDownvotes(set);
+  }
+
   // ---------- blacklist I/O ----------
   /* Reads directly from the page DOM (meta tag or #site-user) to avoid unnecessary HTTP requests. */
   function readDomBlacklist() {
@@ -75,6 +161,67 @@ E621X.define('blacklist', ['utils', 'selectors', 'net'], (U, SEL, Net) => {
     }
 
     return null;
+  }
+
+  /* Checks all id:N rules (from blacklist and FilterState) via API; any downvoted post found
+   * is stored in KEYS.DOWNVOTES, re-enabled in FilterState, and protected. */
+  async function verifyBlacklistIdFilters(explicitRules = null, ignoreToggle = false) {
+    if (!ignoreToggle) {
+      const [autoUpdate, legacyMode] = await Promise.all([
+        U.storageGet(KEYS.AUTO_UPDATE, false),
+        U.storageGet(KEYS.LEGACY_BLACKLIST_MODE, false)
+      ]);
+      if (!autoUpdate || legacyMode) return;
+    }
+
+    const user = U.getCurrentUser();
+    if (!user) return;
+
+    const candidateRules = [
+      ...(explicitRules || readDomBlacklist() || []),
+      ...readLocalFilterState()
+    ];
+    const candidateIds = Array.from(new Set(
+      candidateRules.map(idFromRule).filter(id => id !== null)
+    ));
+    if (!candidateIds.length) return;
+
+    const storedDownvotes = new Set(await readDownvotes());
+    const checkedNon = getCheckedNonDownvotes();
+    const toCheck = candidateIds.filter(id => !storedDownvotes.has(id) && !checkedNon.has(id));
+    if (!toCheck.length) return;
+
+    const newlyFound = [];
+    for (let i = 0; i < toCheck.length; i += 100) {
+      const chunk = toCheck.slice(i, i + 100);
+      try {
+        const query = `status:any id:${chunk.join(',')}`;
+        const data = await Net.fetchJson(`/posts.json?tags=${encodeURIComponent(query)}&limit=100`);
+        const posts = Array.isArray(data) ? data : (data?.posts || []);
+        const foundMap = new Map(posts.map(p => [Number(p.id), p]));
+
+        for (const id of chunk) {
+          const post = foundMap.get(id);
+          if (post && U.getPostVote(post) === -1) {
+            newlyFound.push(id);
+            storedDownvotes.add(id);
+          } else {
+            checkedNon.add(id);
+          }
+        }
+      } catch (err) {
+        U.logWarn('verifyBlacklistIdFilters', err);
+      }
+    }
+
+    saveCheckedNonDownvotes(checkedNon);
+    if (newlyFound.length) {
+      const merged = Array.from(storedDownvotes);
+      await U.storageSet(KEYS.DOWNVOTES, merged);
+      if (!ignoreToggle) {
+        writeProtectionState(true, merged);
+      }
+    }
   }
 
   /* Reads DOM first to avoid spamming /users/me.json on single downvotes.
@@ -139,7 +286,8 @@ E621X.define('blacklist', ['utils', 'selectors', 'net'], (U, SEL, Net) => {
       let lowestId = null;
 
       for (;;) {
-        let url = `/posts.json?tags=downvoted:${encodeURIComponent(user.userName)}&limit=${DOWNVOTES_PAGE_LIMIT}`;
+        const query = `status:any downvoted:${user.userName}`;
+        let url = `/posts.json?tags=${encodeURIComponent(query)}&limit=${DOWNVOTES_PAGE_LIMIT}`;
         if (lowestId) url += `&page=b${lowestId}`;
         const data = await Net.fetchJson(url);
         const posts = Array.isArray(data) ? data : (data.posts || []);
@@ -171,20 +319,51 @@ E621X.define('blacklist', ['utils', 'selectors', 'net'], (U, SEL, Net) => {
 
     try {
       U.showToast('Processing blacklist update...');
-      const current = await fetchLiveBlacklist();
-      const existing = new Set(current.map(idFromRule).filter(id => id !== null));
-      const toAdd = downvoted.filter(id => !existing.has(id));
+      const current = await fetchLiveBlacklist(true);
+      const downvotedSet = new Set(downvoted);
+      const seenDownvoted = new Set();
+      const nonDownvoteRules = [];
+      const existingDownvoteRules = [];
+      let needsReorder = false;
+      let seenNonDownvoteAfterDownvote = false;
 
-      if (toAdd.length) {
-        await saveBlacklist(user.userId, [...current, ...toAdd.map(id => `id:${id}`)]);
+      for (const rule of current) {
+        const id = idFromRule(rule);
+        if (id !== null && downvotedSet.has(id)) {
+          if (!seenDownvoted.has(id)) {
+            seenDownvoted.add(id);
+            existingDownvoteRules.push(`id:${id}`);
+            if (seenNonDownvoteAfterDownvote) needsReorder = true;
+          } else {
+            needsReorder = true;
+          }
+        } else {
+          if (seenDownvoted.size > 0) seenNonDownvoteAfterDownvote = true;
+          nonDownvoteRules.push(rule);
+        }
+      }
+      if (seenNonDownvoteAfterDownvote && existingDownvoteRules.length > 0) {
+        needsReorder = true;
+      }
+
+      const toAdd = downvoted.filter(id => !seenDownvoted.has(id));
+      if (toAdd.length || needsReorder) {
+        const nextRules = [
+          ...nonDownvoteRules,
+          ...existingDownvoteRules,
+          ...toAdd.map(id => `id:${id}`)
+        ];
+        await saveBlacklist(user.userId, nextRules);
       }
       await U.storageSet(KEYS.BLACKLIST_LOCKED, true); // only after a successful save
 
-      if (!toAdd.length) {
+      if (!toAdd.length && !needsReorder) {
         U.showToast('All downvotes already blacklisted');
         return ok('Already up to date');
       }
-      const msg = `Added ${toAdd.length} posts to blacklist`;
+      const msg = toAdd.length
+        ? `Added ${toAdd.length} posts to blacklist`
+        : 'Moved downvoted rules to end of blacklist';
       U.showToast(msg);
       scheduleReload();
       return ok(msg);
@@ -205,7 +384,7 @@ E621X.define('blacklist', ['utils', 'selectors', 'net'], (U, SEL, Net) => {
 
     try {
       U.showToast('Removing downvotes...');
-      const current = await fetchLiveBlacklist();
+      const current = await fetchLiveBlacklist(true);
       const updated = current.filter(rule => !downvoted.has(idFromRule(rule)));
       const removed = current.length - updated.length;
 
@@ -228,12 +407,23 @@ E621X.define('blacklist', ['utils', 'selectors', 'net'], (U, SEL, Net) => {
   async function syncApiImpl() {
     const loaded = await loadDownvotesImpl();
     if (!loaded.ok) return loaded;
-    return uploadDownvotesImpl();
+    const currentRules = await fetchLiveBlacklist(true).catch(() => null);
+    await verifyBlacklistIdFilters(currentRules, true);
+    const uploaded = await uploadDownvotesImpl();
+    await syncProtection();
+    return uploaded;
   }
 
   async function toggleAutoUpdateImpl() {
+    if (await U.storageGet(KEYS.LEGACY_BLACKLIST_MODE, false)) {
+      const msg = 'Disable Legacy Blacklist Mode in flags first';
+      U.showToast(msg, true);
+      return fail(msg, 'LEGACY_MODE');
+    }
+
     if (await U.storageGet(KEYS.AUTO_UPDATE, false)) {
       await U.storageSet(KEYS.AUTO_UPDATE, false);
+      await syncProtection();
       U.showToast('Auto Update disabled');
       return ok('Auto Update OFF');
     }
@@ -245,6 +435,8 @@ E621X.define('blacklist', ['utils', 'selectors', 'net'], (U, SEL, Net) => {
       return fail(`Auto Update not enabled: ${result.message}`, result.code);
     }
     await U.storageSet(KEYS.AUTO_UPDATE, true);
+    await syncProtection();
+    await verifyBlacklistIdFilters();
     U.showToast('Auto Update enabled & synced');
     return ok(`Auto Update ON (${result.message})`);
   }
@@ -259,6 +451,7 @@ E621X.define('blacklist', ['utils', 'selectors', 'net'], (U, SEL, Net) => {
     const present = current.some(r => r.trim().toLowerCase() === rule);
     if (!present) await saveBlacklist(user.userId, [...current, rule]);
 
+    clearNonDownvoteFlag(postId);
     const ids = new Set(await readDownvotes());
     ids.add(postId);
     await U.storageSet(KEYS.DOWNVOTES, [...ids]);
@@ -291,6 +484,7 @@ E621X.define('blacklist', ['utils', 'selectors', 'net'], (U, SEL, Net) => {
   }
 
   async function handleVote(action, postId, domState) {
+    if (await U.storageGet(KEYS.LEGACY_BLACKLIST_MODE, false)) return;
     if (!(await U.storageGet(KEYS.AUTO_UPDATE, false))) return;
     try {
       await queue.run(async () => {
@@ -326,9 +520,35 @@ E621X.define('blacklist', ['utils', 'selectors', 'net'], (U, SEL, Net) => {
     }, true);
   }
 
+  function init() {
+    setupVoteListener();
+
+    if (chrome.storage?.onChanged) {
+      chrome.storage.onChanged.addListener((changes, area) => {
+        if (area !== 'local') return;
+        if (changes[KEYS.LEGACY_BLACKLIST_MODE]?.newValue === true) {
+          U.storageGet(KEYS.AUTO_UPDATE, false).then(isAuto => {
+            if (isAuto) U.storageSet(KEYS.AUTO_UPDATE, false);
+          });
+        }
+        if (changes[KEYS.AUTO_UPDATE] || changes[KEYS.LEGACY_BLACKLIST_MODE] || changes[KEYS.DOWNVOTES]) {
+          syncProtection().then((effectiveAuto) => {
+            if (effectiveAuto && (changes[KEYS.AUTO_UPDATE] || changes[KEYS.LEGACY_BLACKLIST_MODE])) {
+              verifyBlacklistIdFilters();
+            }
+          });
+        }
+      });
+    }
+
+    syncProtection().then((effectiveAuto) => {
+      if (effectiveAuto) verifyBlacklistIdFilters();
+    });
+  }
+
   // ---------- public API (names match E621_CONSTANTS.ACTIONS) ----------
   return {
-    init: setupVoteListener,
+    init,
     backupBlacklist: () => queue.run(backupBlacklistImpl),
     loadDownvotes: () => queue.run(loadDownvotesImpl),
     uploadDownvotes: () => queue.run(uploadDownvotesImpl),

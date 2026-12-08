@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "e621 extras",
-  "version": "1.5.5",
+  "version": "1.6.0",
   "description": "Downvotes-to-blacklist manager, post tree viewer, hover zoom and tag scripts for regular members of e621 and e926.",
   "permissions": ["storage", "alarms", "unlimitedStorage"],
   "host_permissions": [
@@ -50,6 +50,12 @@
         "scripts/content.js"
       ],
       "run_at": "document_end"
+    },
+    {
+      "matches": ["https://e621.net/*", "https://e926.net/*"],
+      "js": ["scripts/blacklist_main.js"],
+      "run_at": "document_start",
+      "world": "MAIN"
     }
   ]
 }

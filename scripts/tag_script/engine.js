@@ -63,7 +63,9 @@
   function postDataFromApi(post) {
     const tagString = typeof post.tag_string === 'string'
       ? post.tag_string
-      : Object.values(post.tags || {}).flat().join(' ');
+      : (Array.isArray(post.tags)
+          ? post.tags.join(' ')
+          : Object.values(post.tags || {}).flat().join(' '));
 
     return {
       id: Number(post.id),

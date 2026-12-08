@@ -176,7 +176,7 @@ E621X.define('timeoutedPage',
           const posts = await TreeData.fetchByIds(missingIds);
           for (const p of posts) {
             fetchedMap.set(p.id, p);
-            const previewUrl = p.preview?.url || '';
+            const previewUrl = U.getPostPreviewUrl(p);
             if (previewUrl) {
               const b64 = await Queue.fetchImageAsBase64(previewUrl);
               if (b64) await Queue.saveImage(p.id, b64);

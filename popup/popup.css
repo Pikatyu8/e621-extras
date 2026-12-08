@@ -218,6 +218,10 @@ input[type="number"] {
 .footer {
   border-top: 1px solid #222222;
   padding-top: 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 8px;
 }
 
 .status-msg {
@@ -226,6 +230,27 @@ input[type="number"] {
   line-height: 1.4;
   min-height: 16px;
   word-break: break-word;
+  flex: 1;
+}
+
+.version-btn {
+  background: transparent;
+  border: none;
+  padding: 0;
+  margin: 0;
+  font-size: 11px;
+  line-height: 1.4;
+  color: #888888;
+  cursor: default;
+  flex-shrink: 0;
+}
+
+.flags-inline-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 4px;
+  border-bottom: 1px solid #222222;
 }
 
 /* 2. Screen styles for third-party pages */

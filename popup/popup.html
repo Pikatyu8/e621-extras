@@ -79,7 +79,7 @@
 
     <!-- Tab 2: BLCK -->
     <main id="tab-blck" class="tab-content hidden">
-      <div class="section">
+      <div id="autoUpdateSection" class="section">
         <button id="btnAutoUpdate" class="btn" title="Keep the blacklist in sync with your downvotes automatically">
           <span>Auto Update</span>
           <span id="autoUpdateState" class="badge">OFF</span>
@@ -87,7 +87,7 @@
         <button id="btnSyncApi" class="btn btn-sub hidden" title="Re-fetch downvotes and update the blacklist">↳ Sync via API</button>
       </div>
 
-      <div id="manualActions" class="section">
+      <div id="manualActions" class="section hidden">
         <button id="btnBackup" class="btn" title="Save the current blacklist in the extension">Backup Current Blacklist</button>
         <button id="btnLoadDownvotes" class="btn" title="Fetch your downvoted posts from the site into the extension">Load Downvotes</button>
         <button id="btnUpload" class="btn" title="Add the loaded downvotes to your blacklist as id:N rules">Upload to Blacklist</button>
@@ -174,7 +174,25 @@
 
     <footer class="footer">
       <div id="statusMessage" class="status-msg">Ready</div>
+      <button type="button" id="btnVersion" class="version-btn"></button>
     </footer>
+  </div>
+
+  <!-- Inline flags fallback (for userscript iframe where extension pages are unavailable) -->
+  <div id="flagsView" class="container hidden">
+    <header class="flags-inline-header">
+      <h1 class="title">Flags</h1>
+      <button type="button" id="btnFlagsBack" class="btn btn-inline">Back</button>
+    </header>
+    <div class="setting-row">
+      <div class="setting-info">
+        <span class="setting-label">Legacy Blacklist Mode</span>
+        <span class="setting-desc">Manual controls, disables Auto Update</span>
+      </div>
+      <button type="button" id="btnLegacyModeInline" class="btn-toggle-switch">
+        <span id="legacyModeInlineBadge" class="badge">OFF</span>
+      </button>
+    </div>
   </div>
 
   <script src="../scripts/constants.js"></script>

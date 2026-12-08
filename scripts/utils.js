@@ -167,6 +167,95 @@ E621X.define('utils', ['selectors'], (SEL) => {
     return '';
   }
 
+  function getPostExt(post) {
+    return post?.files?.meta?.ext || post?.file?.ext || post?.file_ext || post?.fileExt || 'jpg';
+  }
+
+  function getPostPreviewUrl(post) {
+    return post?.files?.preview?.jpg ||
+      post?.files?.preview?.webp ||
+      post?.files?.preview?.url ||
+      post?.preview?.url ||
+      post?.preview_url ||
+      post?.previewUrl ||
+      '';
+  }
+
+  function getPostPreviewWebp(post) {
+    return post?.files?.preview?.webp || post?.preview_webp || post?.previewWebp || '';
+  }
+
+  function getPostSampleUrl(post) {
+    return post?.files?.sample?.jpg ||
+      post?.files?.sample?.webp ||
+      post?.files?.sample?.url ||
+      post?.sample?.url ||
+      post?.sample_url ||
+      '';
+  }
+
+  function getPostFileUrl(post) {
+    return post?.files?.original?.url || post?.file?.url || post?.file_url || '';
+  }
+
+  function getPostDimensions(post) {
+    return {
+      width: post?.files?.original?.width ?? post?.file?.width ?? post?.width ?? 0,
+      height: post?.files?.original?.height ?? post?.file?.height ?? post?.height ?? 0,
+      size: post?.files?.meta?.size ?? post?.file?.size ?? post?.size ?? 0,
+      md5: post?.files?.meta?.md5 || post?.file?.md5 || post?.md5 || ''
+    };
+  }
+
+  function getPostScore(post) {
+    const raw = post?.stats?.score ?? post?.score;
+    return (typeof raw === 'object' && raw !== null) ? (raw.total ?? 0) : (Number(raw) || 0);
+  }
+
+  function getPostFavCount(post) {
+    return post?.stats?.fav_count ?? post?.fav_count ?? post?.favCount ?? 0;
+  }
+
+  function getPostCommentCount(post) {
+    return post?.stats?.comment_count ?? post?.comment_count ?? post?.commentCount ?? 0;
+  }
+
+  function getPostVote(post) {
+    return post?.stats?.vote ?? post?.own_vote ?? post?.vote ?? 0;
+  }
+
+  function getPostIsFavorited(post) {
+    return Boolean(post?.stats?.is_favorited ?? post?.is_favorited);
+  }
+
+  function getPostFlagsString(post) {
+    if (!post?.flags) return '';
+    if (Array.isArray(post.flags)) return post.flags.join(' ');
+    if (typeof post.flags === 'string') return post.flags;
+    if (typeof post.flags === 'object') {
+      return Object.entries(post.flags).filter(([, v]) => Boolean(v)).map(([k]) => k).join(' ');
+    }
+    return '';
+  }
+
+  function getPostHasParent(post) {
+    return Boolean(post?.has?.parent ?? post?.relationships?.parent_id ?? post?.has_parent ?? post?.hasParent);
+  }
+
+  function getPostHasChildren(post) {
+    return Boolean(
+      post?.has?.children ??
+      post?.relationships?.has_children ??
+      (post?.relationships?.children?.length > 0 ? true : undefined) ??
+      post?.has_children ??
+      post?.hasChildren
+    );
+  }
+
+  function getPostUploader(post) {
+    return post?.uploader_name || post?.uploader || '';
+  }
+
   // ---------- concurrency ----------
   /* Runs tasks strictly one after another; a failed task does not block the next ones. */
   function createQueue() {
@@ -227,6 +316,10 @@ E621X.define('utils', ['selectors'], (SEL) => {
     storageGet, storageSet, ensureStorageSchema,
     showToast, downloadBlob,
     getCurrentUser, getCsrfToken, siteUrl, getPostIdFromPage, getPostTagString,
+    getPostExt, getPostPreviewUrl, getPostPreviewWebp, getPostSampleUrl, getPostFileUrl,
+    getPostDimensions, getPostScore, getPostFavCount, getPostCommentCount,
+    getPostVote, getPostIsFavorited, getPostFlagsString, getPostHasParent,
+    getPostHasChildren, getPostUploader,
     createQueue, mapLimit, createDisposer
   };
 });

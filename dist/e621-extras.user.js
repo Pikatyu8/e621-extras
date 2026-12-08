@@ -1,6 +1,6 @@
 // ==UserScript==
 // @name        e621 extras
-// @version     1.5.5
+// @version     1.6.0
 // @description Downvotes-to-blacklist manager, post tree viewer, hover zoom and tag scripts for regular members of e621 and e926.
 // @namespace   e621-extras
 // @author      Converter Script
@@ -13,7 +13,7 @@
 // @grant       GM_xmlhttpRequest
 // @grant       GM_registerMenuCommand
 // @grant       GM_openInTab
-// @run-at      document-end
+// @run-at      document-start
 // ==/UserScript==
 
 console.log("Script start:",performance.now());const e=!0,t=e=>e,o="passthrough";let s,c={createHTML:t,createScript:t,createScriptURL:t},i=!1;const r=()=>{try{void 0!==window.isSecureContext&&window.isSecureContext&&window.trustedTypes&&window.trustedTypes.createPolicy&&(i=!0,trustedTypes.defaultPolicy?(l("TT Default Policy exists"),c=window.trustedTypes.createPolicy("default",c),s=trustedTypes.defaultPolicy,l(`Created custom passthrough policy, in case the default policy is too restrictive: Use Policy '${o}' in var 'TTP':`,c)):s=c=window.trustedTypes.createPolicy("default",c),l("Trusted-Type Policies: TTP:",c,"TTP_default:",s))}catch(e){l(e)}},l=(...e)=>{console.log(...e)};r();
@@ -780,7 +780,7 @@ console.log("Script start:",performance.now());const e=!0,t=e=>e,o="passthrough"
 			
 			
 			const EXTENSION_ASSETS_MAP = {
-			  "popup/popup.html": "<!DOCTYPE html>\r\n<html lang=\"en\">\r\n<head>\r\n  <meta charset=\"UTF-8\">\r\n  <title>e621 extras</title>\r\n  <style>\n* {\r\n  box-sizing: border-box;\r\n  margin: 0;\r\n  padding: 0;\r\n  font-family: -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif;\r\n  -webkit-font-smoothing: antialiased;\r\n}\r\n\r\nbody {\r\n  width: 290px;\r\n  background-color: #000000;\r\n  color: #ffffff;\r\n  padding: 14px;\r\n  user-select: none;\r\n}\r\n\r\n/* 1. Remove arrows from numeric input */\r\ninput::-webkit-outer-spin-button,\r\ninput::-webkit-inner-spin-button {\r\n  -webkit-appearance: none;\r\n  margin: 0;\r\n}\r\n\r\ninput[type=\"number\"] {\r\n  -moz-appearance: textfield;\r\n  appearance: textfield;\r\n}\r\n\r\n.container {\r\n  display: flex;\r\n  flex-direction: column;\r\n  gap: 12px;\r\n}\r\n\r\n.header {\r\n  display: flex;\r\n  align-items: center;\r\n  padding-bottom: 2px;\r\n}\r\n\r\n.title {\r\n  font-size: 13px;\r\n  font-weight: 600;\r\n  letter-spacing: 0.8px;\r\n  text-transform: uppercase;\r\n}\r\n\r\n/* Tabs */\r\n.tabs {\r\n  display: flex;\r\n  gap: 4px;\r\n  border-bottom: 1px solid #222222;\r\n  padding-bottom: 8px;\r\n}\r\n\r\n.tab-btn {\r\n  flex: 1;\r\n  background: #000000;\r\n  color: #666666;\r\n  border: 1px solid #222222;\r\n  padding: 6px 0;\r\n  font-size: 10px;\r\n  font-weight: 600;\r\n  letter-spacing: 0.5px;\r\n  cursor: pointer;\r\n  transition: all 0.15s ease;\r\n  text-align: center;\r\n}\r\n\r\n.tab-btn:hover {\r\n  color: #cccccc;\r\n  background-color: #0a0a0a;\r\n}\r\n\r\n.tab-btn.active {\r\n  background-color: #ffffff;\r\n  color: #000000;\r\n  border-color: #ffffff;\r\n}\r\n\r\n.tab-content {\r\n  display: flex;\r\n  flex-direction: column;\r\n  gap: 10px;\r\n}\r\n\r\n.section {\r\n  display: flex;\r\n  flex-direction: column;\r\n  gap: 8px;\r\n}\r\n\r\n.hidden {\r\n  display: none !important;\r\n}\r\n\r\n.btn {\r\n  width: 100%;\r\n  background: #000000;\r\n  color: #ffffff;\r\n  border: 1px solid #272727;\r\n  padding: 8px 12px;\r\n  font-size: 12px;\r\n  letter-spacing: 0.3px;\r\n  cursor: pointer;\r\n  display: flex;\r\n  justify-content: space-between;\r\n  align-items: center;\r\n  transition: background-color 0.15s ease, border-color 0.15s ease;\r\n}\r\n\r\n.btn:hover:not(:disabled) {\r\n  background-color: #141414;\r\n  border-color: #444444;\r\n}\r\n\r\n.btn:active:not(:disabled) {\r\n  background-color: #222222;\r\n}\r\n\r\n.btn:disabled {\r\n  color: #444444;\r\n  border-color: #181818;\r\n  cursor: not-allowed;\r\n}\r\n\r\n.btn-sub {\r\n  padding-left: 20px;\r\n  color: #aaaaaa;\r\n}\r\n\r\n.setting-row {\r\n  display: flex;\r\n  justify-content: space-between;\r\n  align-items: center;\r\n  background: #0a0a0a;\r\n  border: 1px solid #222222;\r\n  padding: 10px 12px;\r\n}\r\n\r\n.setting-block {\r\n  display: flex;\r\n  flex-direction: column;\r\n  gap: 8px;\r\n  background: #0a0a0a;\r\n  border: 1px solid #222222;\r\n  padding: 10px 12px;\r\n}\r\n\r\n.setting-info {\r\n  display: flex;\r\n  flex-direction: column;\r\n  gap: 2px;\r\n}\r\n\r\n.setting-label {\r\n  font-size: 12px;\r\n  color: #ffffff;\r\n}\r\n\r\n.setting-desc {\r\n  font-size: 10px;\r\n  color: #666666;\r\n}\r\n\r\n.btn-toggle-switch {\r\n  background: transparent;\r\n  border: none;\r\n  cursor: pointer;\r\n  padding: 0;\r\n}\r\n\r\n.input-inline-group {\r\n  display: flex;\r\n  gap: 6px;\r\n  align-items: center;\r\n}\r\n\r\n.input-minimal {\r\n  flex: 1;\r\n  background: #000000;\r\n  border: 1px solid #272727;\r\n  color: #ffffff;\r\n  padding: 6px 10px;\r\n  font-size: 12px;\r\n  outline: none;\r\n  transition: border-color 0.15s;\r\n}\r\n\r\n.input-minimal:focus {\r\n  border-color: #666666;\r\n}\r\n\r\n.btn-inline {\r\n  width: auto;\r\n  padding: 6px 14px;\r\n}\r\n\r\n.badge {\r\n  display: inline-block;\r\n  width: 36px;\r\n  text-align: center;\r\n  font-size: 10px;\r\n  border: 1px solid #444444;\r\n  padding: 2px 0;\r\n  text-transform: uppercase;\r\n  color: #ffffff;\r\n  background-color: transparent;\r\n  font-weight: 500;\r\n}\r\n\r\n.badge.on {\r\n  background-color: #ffffff;\r\n  color: #000000;\r\n  border-color: #ffffff;\r\n}\r\n\r\n.footer {\r\n  border-top: 1px solid #222222;\r\n  padding-top: 8px;\r\n}\r\n\r\n.status-msg {\r\n  font-size: 11px;\r\n  color: #888888;\r\n  line-height: 1.4;\r\n  min-height: 16px;\r\n  word-break: break-word;\r\n}\r\n\r\n/* 2. Screen styles for third-party pages */\r\n.offline-view {\r\n  display: flex;\r\n  flex-direction: column;\r\n  align-items: center;\r\n  justify-content: center;\r\n  min-height: 160px;\r\n  text-align: center;\r\n  gap: 14px;\r\n  padding: 8px 0;\r\n}\r\n\r\n.offline-text {\r\n  font-size: 12px;\r\n  color: #888888;\r\n  line-height: 1.4;\r\n}\r\n\r\n.offline-links {\r\n  display: flex;\r\n  flex-direction: column;\r\n  gap: 8px;\r\n  width: 100%;\r\n}\r\n\r\n.offline-link {\r\n  display: block;\r\n  text-decoration: none;\r\n  color: #ffffff;\r\n  background-color: #0a0a0a;\r\n  border: 1px solid #222222;\r\n  padding: 8px 0;\r\n  font-size: 12px;\r\n  letter-spacing: 0.5px;\r\n  transition: background-color 0.15s, border-color 0.15s;\r\n}\r\n\r\n.offline-link:hover {\r\n  background-color: #141414;\r\n  border-color: #444444;\r\n}\n</style>\r\n</head>\r\n<body>\r\n  <!-- Shown on non-e621 pages -->\r\n  <div id=\"offlineView\" class=\"offline-view hidden\">\r\n    <p class=\"offline-text\">extension works on these webpages:</p>\r\n    <div class=\"offline-links\">\r\n      <a href=\"https://e621.net\" target=\"_blank\" class=\"offline-link\">e621.net</a>\r\n      <a href=\"https://e926.net\" target=\"_blank\" class=\"offline-link\">e926.net</a>\r\n    </div>\r\n  </div>\r\n\r\n  <!-- Main UI -->\r\n  <div id=\"mainView\" class=\"container\">\r\n    <header class=\"header\">\r\n      <h1 class=\"title\">e621 extras</h1>\r\n    </header>\r\n\r\n    <nav class=\"tabs\">\r\n      <button class=\"tab-btn active\" data-tab=\"main\">MAIN</button>\r\n      <button class=\"tab-btn\" data-tab=\"blck\">BLCK</button>\r\n      <button class=\"tab-btn\" data-tab=\"tagscr\">TAGSCR</button>\r\n      <button class=\"tab-btn\" data-tab=\"hz\">HZ</button>\r\n    </nav>\r\n\r\n    <!-- Tab 1: MAIN -->\r\n    <main id=\"tab-main\" class=\"tab-content\">\r\n      <div class=\"setting-row\">\r\n        <div class=\"setting-info\">\r\n          <span class=\"setting-label\">Hide Thumbnail Tooltips</span>\r\n          <span class=\"setting-desc\">Suppress browser tooltip on thumbnails</span>\r\n        </div>\r\n        <button id=\"btnHideTooltipsToggle\" class=\"btn-toggle-switch\">\r\n          <span id=\"hideTooltipsBadge\" class=\"badge\">OFF</span>\r\n        </button>\r\n      </div>\r\n\r\n      <div class=\"setting-row\">\r\n        <div class=\"setting-info\">\r\n          <span class=\"setting-label\">Tracking FPS</span>\r\n          <span class=\"setting-desc\">0 = Monitor Hz (or limit for weak PCs)</span>\r\n        </div>\r\n        <input type=\"number\" id=\"inputTrackingFps\" class=\"input-minimal\" placeholder=\"0\" min=\"0\" max=\"360\" style=\"width: 58px; flex: none; text-align: center;\" />\r\n      </div>\r\n\r\n      <div class=\"setting-row\">\r\n        <div class=\"setting-info\">\r\n          <span class=\"setting-label\">Show Uploader</span>\r\n          <span class=\"setting-desc\">Under status in post details</span>\r\n        </div>\r\n        <button id=\"btnShowUploader\" class=\"btn-toggle-switch\">\r\n          <span id=\"showUploaderBadge\" class=\"badge on\">ON</span>\r\n        </button>\r\n      </div>\r\n\r\n      <div class=\"setting-row\">\r\n        <div class=\"setting-info\">\r\n          <span class=\"setting-label\">Staff AI Heuristics</span>\r\n          <span class=\"setting-desc\">Auto-detect AI metadata on posts</span>\r\n        </div>\r\n        <button id=\"btnAiHeuristicsToggle\" class=\"btn-toggle-switch\">\r\n          <span id=\"aiHeuristicsBadge\" class=\"badge on\">ON</span>\r\n        </button>\r\n      </div>\r\n\r\n      <div class=\"setting-block\">\r\n        <span class=\"setting-label\">Show Post Tree</span>\r\n        <div class=\"input-inline-group\">\r\n          <input type=\"number\" id=\"inputTreePostId\" class=\"input-minimal\" placeholder=\"post id\" />\r\n          <button id=\"btnShowTreePopup\" class=\"btn btn-inline\">Show</button>\r\n        </div>\r\n      </div>\r\n    </main>\r\n\r\n    <!-- Tab 2: BLCK -->\r\n    <main id=\"tab-blck\" class=\"tab-content hidden\">\r\n      <div class=\"section\">\r\n        <button id=\"btnAutoUpdate\" class=\"btn\" title=\"Keep the blacklist in sync with your downvotes automatically\">\r\n          <span>Auto Update</span>\r\n          <span id=\"autoUpdateState\" class=\"badge\">OFF</span>\r\n        </button>\r\n        <button id=\"btnSyncApi\" class=\"btn btn-sub hidden\" title=\"Re-fetch downvotes and update the blacklist\">↳ Sync via API</button>\r\n      </div>\r\n\r\n      <div id=\"manualActions\" class=\"section\">\r\n        <button id=\"btnBackup\" class=\"btn\" title=\"Save the current blacklist in the extension\">Backup Current Blacklist</button>\r\n        <button id=\"btnLoadDownvotes\" class=\"btn\" title=\"Fetch your downvoted posts from the site into the extension\">Load Downvotes</button>\r\n        <button id=\"btnUpload\" class=\"btn\" title=\"Add the loaded downvotes to your blacklist as id:N rules\">Upload to Blacklist</button>\r\n        <button id=\"btnUnload\" class=\"btn\" title=\"Remove those id:N rules from your blacklist\">Unload from Blacklist</button>\r\n      </div>\r\n    </main>\r\n\r\n    <!-- Tab 3: TAGSCR -->\r\n    <main id=\"tab-tagscr\" class=\"tab-content hidden\">\r\n      <div class=\"setting-row\">\r\n        <div class=\"setting-info\">\r\n          <span class=\"setting-label\">Slot Notifications</span>\r\n          <span class=\"setting-desc\">Toast alert on slot change</span>\r\n        </div>\r\n        <button id=\"btnSlotNotifsToggle\" class=\"btn-toggle-switch\">\r\n          <span id=\"slotNotifsBadge\" class=\"badge\">OFF</span>\r\n        </button>\r\n      </div>\r\n\r\n      <div class=\"setting-row\">\r\n        <div class=\"setting-info\">\r\n          <span class=\"setting-label\">Tag Script Preview (Ctrl)</span>\r\n          <span class=\"setting-desc\">View active tag scripts</span>\r\n        </div>\r\n        <button id=\"btnCtrlPreviewToggle\" class=\"btn-toggle-switch\">\r\n          <span id=\"ctrlPreviewBadge\" class=\"badge on\">ON</span>\r\n        </button>\r\n      </div>\r\n\r\n      <div class=\"setting-row\">\r\n        <div class=\"setting-info\">\r\n          <span class=\"setting-label\">Sticky Preview (Ctrl)</span>\r\n          <span class=\"setting-desc\">Toggle with Ctrl instead of holding</span>\r\n        </div>\r\n        <button id=\"btnCtrlStickyToggle\" class=\"btn-toggle-switch\">\r\n          <span id=\"ctrlStickyBadge\" class=\"badge\">OFF</span>\r\n        </button>\r\n      </div>\r\n\r\n      <div class=\"setting-row\">\r\n        <div class=\"setting-info\">\r\n          <span class=\"setting-label\">Queued Tag Scripts</span>\r\n          <span class=\"setting-desc\">Queue edits during hourly limits</span>\r\n        </div>\r\n        <button id=\"btnQueueToggle\" class=\"btn-toggle-switch\">\r\n          <span id=\"queueBadge\" class=\"badge\">OFF</span>\r\n        </button>\r\n      </div>\r\n\r\n      <div id=\"queueBlock\" class=\"setting-block hidden\">\r\n        <div class=\"setting-info\">\r\n          <span class=\"setting-label\">Tag Script Queue</span>\r\n          <span id=\"queueStatusText\" class=\"setting-desc\">0 posts queued</span>\r\n        </div>\r\n        <div class=\"input-inline-group\">\r\n          <a id=\"btnOpenTimeouted\" href=\"https://e621.net/posts/timeouted\" target=\"_blank\" class=\"btn btn-inline\">View Queue</a>\r\n          <button id=\"btnProcessQueue\" class=\"btn btn-inline\">Process Now</button>\r\n        </div>\r\n      </div>\r\n    </main>\r\n\r\n    <!-- Tab 4: HZ -->\r\n    <main id=\"tab-hz\" class=\"tab-content hidden\">\r\n      <div class=\"setting-row\">\r\n        <div class=\"setting-info\">\r\n          <span class=\"setting-label\">Hover Zoom (Shift)</span>\r\n          <span class=\"setting-desc\">Hold Shift while hovering</span>\r\n        </div>\r\n        <button id=\"btnHzToggle\" class=\"btn-toggle-switch\">\r\n          <span id=\"hzBadge\" class=\"badge on\">ON</span>\r\n        </button>\r\n      </div>\r\n\r\n      <div class=\"setting-row\">\r\n        <div class=\"setting-info\">\r\n          <span class=\"setting-label\">Load Sample on Hover</span>\r\n          <span class=\"setting-desc\">Load sample image instead of full</span>\r\n        </div>\r\n        <button id=\"btnHzSampleToggle\" class=\"btn-toggle-switch\">\r\n          <span id=\"hzSampleBadge\" class=\"badge on\">ON</span>\r\n        </button>\r\n      </div>\r\n    </main>\r\n\r\n    <footer class=\"footer\">\r\n      <div id=\"statusMessage\" class=\"status-msg\">Ready</div>\r\n    </footer>\r\n  </div>\r\n\r\n  <script>\n/* Shared by content scripts, popup and background — single source of truth for keys and message names. */\r\nglobalThis.E621_CONSTANTS = Object.freeze({\r\n  SCHEMA_VERSION: 1,\r\n\r\n  STORAGE_KEYS: Object.freeze({\r\n    AI_HEURISTICS_ENABLED: 'e621_ai_heuristics_enabled',\r\n    SCHEMA_VERSION: 'e621_schema_version',\r\n    DOWNVOTES: 'e621_downvoted_posts',\r\n    BLACKLIST_BACKUP: 'e621_clean_blacklist_backup',\r\n    BLACKLIST_LOCKED: 'e621_load_blacklist_disabled',\r\n    AUTO_UPDATE: 'e621_auto_update_enabled',\r\n    SHOW_UPLOADER: 'e621_extra_show_uploader',\r\n    ACTIVE_POPUP_TAB: 'e621_active_popup_tab',\r\n\r\n    /* Hover Zoom keys */\r\n    HZ_ENABLED: 'e621_hz_enabled',\r\n    HZ_LOAD_SAMPLE: 'e621_hz_load_sample',\r\n    HZ_TAGS: 'e621_hz_tags',\r\n    HZ_TIME: 'e621_hz_time',\r\n    HZ_AUDIO: 'e621_hz_audio',\r\n    HZ_DELAY: 'e621_hz_delay',\r\n    HZ_STICKY: 'e621_hz_sticky',\r\n\r\n    /* Queued / Timeouted Tag Scripts keys */\r\n    QUEUE_TAG_SCRIPTS_ENABLED: 'e621_queue_tag_scripts_enabled',\r\n    TAG_SCRIPT_QUEUE: 'e621_tag_script_queue',\r\n    QUEUE_TIMEOUT_UNTIL: 'e621_queue_timeout_until',\r\n    QUEUE_SLOT_TIMESTAMPS: 'e621_queue_slot_timestamps',\r\n\r\n    /* Preview & Tooltip suppression & Performance */\r\n    CTRL_PREVIEW_ENABLED: 'e621_ctrl_preview_enabled',\r\n    CTRL_PREVIEW_STICKY: 'e621_ctrl_preview_sticky',\r\n    CTRL_STICKY_ACTIVE: 'e621_ctrl_sticky_active',\r\n    HIDE_THUMB_TOOLTIPS: 'e621_hide_thumb_tooltips',\r\n    TRACKING_FPS: 'e621_tracking_fps',\r\n    SLOT_NOTIFICATIONS: 'e621_slot_notifications_enabled'\r\n  }),\r\n\r\n  ACTIONS: Object.freeze({\r\n    CHECK_AI_HEURISTICS: 'checkAiHeuristics',\r\n    BACKUP_BLACKLIST: 'backupBlacklist',\r\n    LOAD_DOWNVOTES: 'loadDownvotes',\r\n    UPLOAD_DOWNVOTES: 'uploadDownvotes',\r\n    UNLOAD_DOWNVOTES: 'unloadDownvotes',\r\n    SYNC_API: 'syncApi',\r\n    TOGGLE_AUTO_UPDATE: 'toggleAutoUpdate',\r\n    SHOW_POST_TREE: 'showPostTree',\r\n    FETCH_IMAGE: 'fetchImageAsDataUrl',\r\n    PROCESS_TAG_QUEUE: 'processTagQueue',\r\n    CLEAR_TAG_QUEUE: 'clearTagQueue',\r\n    ENQUEUE_TAG_SCRIPT: 'enqueueTagScript',\r\n    DEQUEUE_TAG_SCRIPT: 'dequeueTagScript',\r\n    SAVE_IMAGE: 'saveImage',\r\n    GET_IMAGE: 'getImage',\r\n    DELETE_IMAGE: 'deleteImage',\r\n    CLEAR_IMAGES: 'clearImages',\r\n    SET_CSRF_TOKEN: 'setCsrfToken',\r\n    TAG_SCRIPT_POST_STATUS: 'tagScriptPostStatus'\r\n  })\r\n});\n</script>\r\n  <script>\ndocument.addEventListener('DOMContentLoaded', async () => {\r\n  const { STORAGE_KEYS: KEYS, ACTIONS } = E621_CONSTANTS;\r\n  const $ = (id) => document.getElementById(id);\r\n\r\n  const mainView = $('mainView');\r\n  const offlineView = $('offlineView');\r\n  const statusMsg = $('statusMessage');\r\n  const tabBtns = document.querySelectorAll('.tab-btn');\r\n  const tabs = {\r\n    main: $('tab-main'),\r\n    blck: $('tab-blck'),\r\n    tagscr: $('tab-tagscr'),\r\n    hz: $('tab-hz')\r\n  };\r\n\r\n  const autoUpdateState = $('autoUpdateState');\r\n  const btnSyncApi = $('btnSyncApi');\r\n  const manualActions = $('manualActions');\r\n  const btnBackup = $('btnBackup');\r\n  const showUploaderBadge = $('showUploaderBadge');\r\n  const inputTreePostId = $('inputTreePostId');\r\n\r\n  const setStatus = (text) => { statusMsg.textContent = text; };\r\n  const setButtonsDisabled = (disabled) =>\r\n    document.querySelectorAll('.btn').forEach(b => { b.disabled = disabled; });\r\n\r\n  const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });\r\n  const isE621 = tab?.url && /^https:\\/\\/(e621|e926)\\.net\\//.test(tab.url);\r\n\r\n  if (!isE621) {\r\n    mainView.classList.add('hidden');\r\n    offlineView.classList.remove('hidden');\r\n    return;\r\n  }\r\n\r\n  function showTab(name) {\r\n    tabBtns.forEach(b => b.classList.toggle('active', b.dataset.tab === name));\r\n    Object.entries(tabs).forEach(([key, node]) => node.classList.toggle('hidden', key !== name));\r\n  }\r\n\r\n  tabBtns.forEach(btn => btn.addEventListener('click', () => {\r\n    showTab(btn.dataset.tab);\r\n    chrome.storage.local.set({ [KEYS.ACTIVE_POPUP_TAB]: btn.dataset.tab });\r\n  }));\r\n\r\n  const postMatch = tab.url.match(/\\/posts\\/(\\d+)/);\r\n  if (postMatch) inputTreePostId.value = postMatch[1];\r\n\r\n  const btnHzToggle = $('btnHzToggle');\r\n  const hzBadge = $('hzBadge');\r\n  const btnHzSampleToggle = $('btnHzSampleToggle');\r\n  const hzSampleBadge = $('hzSampleBadge');\r\n\r\n  const btnSlotNotifsToggle = $('btnSlotNotifsToggle');\r\n  const slotNotifsBadge = $('slotNotifsBadge');\r\n  const btnCtrlPreviewToggle = $('btnCtrlPreviewToggle');\r\n  const ctrlPreviewBadge = $('ctrlPreviewBadge');\r\n  const btnCtrlStickyToggle = $('btnCtrlStickyToggle');\r\n  const ctrlStickyBadge = $('ctrlStickyBadge');\r\n  const inputTrackingFps = $('inputTrackingFps');\r\n  const btnHideTooltipsToggle = $('btnHideTooltipsToggle');\r\n  const hideTooltipsBadge = $('hideTooltipsBadge');\r\n  const btnAiHeuristicsToggle = $('btnAiHeuristicsToggle');\r\n  const aiHeuristicsBadge = $('aiHeuristicsBadge');\r\n\r\n  const btnQueueToggle = $('btnQueueToggle');\r\n  const queueBadge = $('queueBadge');\r\n  const queueBlock = $('queueBlock');\r\n  const queueStatusText = $('queueStatusText');\r\n  const btnProcessQueue = $('btnProcessQueue');\r\n  const btnOpenTimeouted = $('btnOpenTimeouted');\r\n\r\n  if (btnOpenTimeouted && tab.url) {\r\n    const isE926 = /^https:\\/\\/e926\\.net/i.test(tab.url);\r\n    btnOpenTimeouted.href = isE926 ? 'https://e926.net/posts/timeouted' : 'https://e621.net/posts/timeouted';\r\n  }\r\n\r\n  function formatTime(ms) {\r\n    const totalSec = Math.ceil(ms / 1000);\r\n    const mins = Math.floor(totalSec / 60);\r\n    const secs = totalSec % 60;\r\n    return mins > 0 ? `${mins}m ${secs}s` : `${secs}s`;\r\n  }\r\n\r\n  async function refreshUI() {\r\n    const data = await chrome.storage.local.get([\r\n      KEYS.AUTO_UPDATE,\r\n      KEYS.BLACKLIST_LOCKED,\r\n      KEYS.SHOW_UPLOADER,\r\n      KEYS.AI_HEURISTICS_ENABLED,\r\n      KEYS.HZ_ENABLED,\r\n      KEYS.HZ_LOAD_SAMPLE,\r\n      KEYS.CTRL_PREVIEW_ENABLED,\r\n      KEYS.CTRL_PREVIEW_STICKY,\r\n      KEYS.TRACKING_FPS,\r\n      KEYS.HIDE_THUMB_TOOLTIPS,\r\n      KEYS.QUEUE_TAG_SCRIPTS_ENABLED,\r\n      KEYS.TAG_SCRIPT_QUEUE,\r\n      KEYS.QUEUE_TIMEOUT_UNTIL,\r\n      KEYS.QUEUE_SLOT_TIMESTAMPS,\r\n      KEYS.SLOT_NOTIFICATIONS\r\n    ]);\r\n\r\n    const slotNotifs = Boolean(data[KEYS.SLOT_NOTIFICATIONS]);\r\n    if (slotNotifsBadge) {\r\n      slotNotifsBadge.textContent = slotNotifs ? 'ON' : 'OFF';\r\n      slotNotifsBadge.classList.toggle('on', slotNotifs);\r\n    }\r\n\r\n    const isAuto = Boolean(data[KEYS.AUTO_UPDATE]);\r\n    const isLocked = Boolean(data[KEYS.BLACKLIST_LOCKED]);\r\n\r\n    const hzEnabled = data[KEYS.HZ_ENABLED] !== false;\r\n    hzBadge.textContent = hzEnabled ? 'ON' : 'OFF';\r\n    hzBadge.classList.toggle('on', hzEnabled);\r\n\r\n    const hzSample = data[KEYS.HZ_LOAD_SAMPLE] !== false;\r\n    hzSampleBadge.textContent = hzSample ? 'ON' : 'OFF';\r\n    hzSampleBadge.classList.toggle('on', hzSample);\r\n\r\n    const ctrlPreview = data[KEYS.CTRL_PREVIEW_ENABLED] !== false;\r\n    ctrlPreviewBadge.textContent = ctrlPreview ? 'ON' : 'OFF';\r\n    ctrlPreviewBadge.classList.toggle('on', ctrlPreview);\r\n\r\n    const ctrlSticky = Boolean(data[KEYS.CTRL_PREVIEW_STICKY]);\r\n    ctrlStickyBadge.textContent = ctrlSticky ? 'ON' : 'OFF';\r\n    ctrlStickyBadge.classList.toggle('on', ctrlSticky);\r\n\r\n    if (inputTrackingFps && document.activeElement !== inputTrackingFps) {\r\n      inputTrackingFps.value = Number(data[KEYS.TRACKING_FPS]) || 0;\r\n    }\r\n\r\n    const hideTooltips = Boolean(data[KEYS.HIDE_THUMB_TOOLTIPS]);\r\n    hideTooltipsBadge.textContent = hideTooltips ? 'ON' : 'OFF';\r\n    hideTooltipsBadge.classList.toggle('on', hideTooltips);\r\n\r\n    const queueEnabled = Boolean(data[KEYS.QUEUE_TAG_SCRIPTS_ENABLED]);\r\n    queueBadge.textContent = queueEnabled ? 'ON' : 'OFF';\r\n    queueBadge.classList.toggle('on', queueEnabled);\r\n    queueBlock.classList.toggle('hidden', !queueEnabled);\r\n\r\n    const queue = data[KEYS.TAG_SCRIPT_QUEUE] || {};\r\n    const count = Object.keys(queue).length;\r\n    const slots = data[KEYS.QUEUE_SLOT_TIMESTAMPS] || [];\r\n    const timeoutUntil = Number(data[KEYS.QUEUE_TIMEOUT_UNTIL]) || 0;\r\n    const now = Date.now();\r\n\r\n    const nextSlot = slots[0] || timeoutUntil;\r\n    const isTimeout = nextSlot > now;\r\n\r\n    if (isTimeout && count > 0) {\r\n      const nextMs = Math.max(0, nextSlot - now);\r\n      const allSlotIdx = Math.min(count - 1, slots.length - 1);\r\n      const allSlot = slots[allSlotIdx] || nextSlot;\r\n      const allMs = Math.max(0, allSlot - now);\r\n\r\n      if (count > 1) {\r\n        queueStatusText.textContent = `${count} queued (next: ${formatTime(nextMs)}, all: ${formatTime(allMs)})`;\r\n      } else {\r\n        queueStatusText.textContent = `1 queued (ready in ${formatTime(nextMs)})`;\r\n      }\r\n    } else {\r\n      queueStatusText.textContent = `${count} posts queued (ready)`;\r\n    }\r\n\r\n    setButtonsDisabled(false);\r\n    autoUpdateState.textContent = isAuto ? 'ON' : 'OFF';\r\n    autoUpdateState.classList.toggle('on', isAuto);\r\n    btnSyncApi.classList.toggle('hidden', !isAuto);\r\n    manualActions.classList.toggle('hidden', isAuto);\r\n    if (!isAuto) btnBackup.disabled = isLocked;\r\n\r\n    const showUploader = data[KEYS.SHOW_UPLOADER] !== false;\r\n    showUploaderBadge.textContent = showUploader ? 'ON' : 'OFF';\r\n    showUploaderBadge.classList.toggle('on', showUploader);\r\n\r\n    const aiEnabled = data[KEYS.AI_HEURISTICS_ENABLED] !== false;\r\n    if (aiHeuristicsBadge) {\r\n      aiHeuristicsBadge.textContent = aiEnabled ? 'ON' : 'OFF';\r\n      aiHeuristicsBadge.classList.toggle('on', aiEnabled);\r\n    }\r\n  }\r\n\r\n  btnSlotNotifsToggle?.addEventListener('click', async () => {\r\n    const data = await chrome.storage.local.get([KEYS.SLOT_NOTIFICATIONS]);\r\n    const current = Boolean(data[KEYS.SLOT_NOTIFICATIONS]);\r\n    await chrome.storage.local.set({ [KEYS.SLOT_NOTIFICATIONS]: !current });\r\n    await refreshUI();\r\n  });\r\n\r\n  btnHzToggle?.addEventListener('click', async () => {\r\n    const data = await chrome.storage.local.get([KEYS.HZ_ENABLED]);\r\n    await chrome.storage.local.set({ [KEYS.HZ_ENABLED]: data[KEYS.HZ_ENABLED] === false });\r\n    await refreshUI();\r\n  });\r\n\r\n  btnHzSampleToggle?.addEventListener('click', async () => {\r\n    const data = await chrome.storage.local.get([KEYS.HZ_LOAD_SAMPLE]);\r\n    const current = data[KEYS.HZ_LOAD_SAMPLE] !== false;\r\n    await chrome.storage.local.set({ [KEYS.HZ_LOAD_SAMPLE]: !current });\r\n    await refreshUI();\r\n  });\r\n\r\n  btnCtrlPreviewToggle?.addEventListener('click', async () => {\r\n    const data = await chrome.storage.local.get([KEYS.CTRL_PREVIEW_ENABLED]);\r\n    const current = data[KEYS.CTRL_PREVIEW_ENABLED] !== false;\r\n    await chrome.storage.local.set({ [KEYS.CTRL_PREVIEW_ENABLED]: !current });\r\n    if (current) {\r\n      await chrome.storage.local.set({ [KEYS.CTRL_STICKY_ACTIVE]: false });\r\n    }\r\n    await refreshUI();\r\n  });\r\n\r\n  btnCtrlStickyToggle?.addEventListener('click', async () => {\r\n    const data = await chrome.storage.local.get([KEYS.CTRL_PREVIEW_STICKY]);\r\n    const current = Boolean(data[KEYS.CTRL_PREVIEW_STICKY]);\r\n    await chrome.storage.local.set({ [KEYS.CTRL_PREVIEW_STICKY]: !current });\r\n    if (current) {\r\n      await chrome.storage.local.set({ [KEYS.CTRL_STICKY_ACTIVE]: false });\r\n    }\r\n    await refreshUI();\r\n  });\r\n\r\n  inputTrackingFps?.addEventListener('change', async () => {\r\n    let val = parseInt(inputTrackingFps.value, 10);\r\n    if (isNaN(val) || val < 0) val = 0;\r\n    if (val > 360) val = 360;\r\n    inputTrackingFps.value = val;\r\n    await chrome.storage.local.set({ [KEYS.TRACKING_FPS]: val });\r\n  });\r\n\r\n  inputTrackingFps?.addEventListener('keydown', (e) => {\r\n    if (e.key === 'Enter') inputTrackingFps.blur();\r\n  });\r\n\r\nbtnHideTooltipsToggle?.addEventListener('click', async () => {\r\n    const data = await chrome.storage.local.get([KEYS.HIDE_THUMB_TOOLTIPS]);\r\n    const current = Boolean(data[KEYS.HIDE_THUMB_TOOLTIPS]);\r\n    await chrome.storage.local.set({ [KEYS.HIDE_THUMB_TOOLTIPS]: !current });\r\n    await refreshUI();\r\n  });\r\n\r\n  btnAiHeuristicsToggle?.addEventListener('click', async () => {\r\n    const data = await chrome.storage.local.get([KEYS.AI_HEURISTICS_ENABLED]);\r\n    await chrome.storage.local.set({ [KEYS.AI_HEURISTICS_ENABLED]: data[KEYS.AI_HEURISTICS_ENABLED] === false });\r\n    await refreshUI();\r\n  });\r\n\r\n  btnQueueToggle?.addEventListener('click', async () => {\r\n    const data = await chrome.storage.local.get([KEYS.QUEUE_TAG_SCRIPTS_ENABLED]);\r\n    await chrome.storage.local.set({ [KEYS.QUEUE_TAG_SCRIPTS_ENABLED]: !data[KEYS.QUEUE_TAG_SCRIPTS_ENABLED] });\r\n    await refreshUI();\r\n  });\r\n\r\n  async function sendAction(action) {\r\n    const enabling = action === ACTIONS.TOGGLE_AUTO_UPDATE && autoUpdateState.textContent === 'OFF';\r\n    setStatus(enabling ? 'Syncing API & enabling...' : 'Processing...');\r\n    setButtonsDisabled(true);\r\n\r\n    try {\r\n      let response = null;\r\n\r\n      try {\r\n        response = await chrome.tabs.sendMessage(tab.id, { action });\r\n      } catch (err) {}\r\n\r\n      if (!response && window.parent && window.parent !== window) {\r\n        response = await new Promise((resolve) => {\r\n          const channel = new MessageChannel();\r\n          channel.port1.onmessage = (e) => resolve(e.data);\r\n          window.parent.postMessage({ fromE621Popup: true, action }, '*', [channel.port2]);\r\n          setTimeout(() => resolve(null), 5000);\r\n        });\r\n      }\r\n\r\n      setStatus(response?.status || (response?.ok === false ? 'Failed' : 'Done'));\r\n    } catch (err) {\r\n      const noReceiver = /Receiving end does not exist|message (channel|port) closed/i.test(err.message);\r\n      setStatus(noReceiver ? 'Error: Refresh the page' : `Error: ${err.message}`);\r\n    } finally {\r\n      await refreshUI();\r\n    }\r\n  }\r\n\r\n  $('btnAutoUpdate').addEventListener('click', () => sendAction(ACTIONS.TOGGLE_AUTO_UPDATE));\r\n  btnSyncApi.addEventListener('click', () => sendAction(ACTIONS.SYNC_API));\r\n  btnBackup.addEventListener('click', () => sendAction(ACTIONS.BACKUP_BLACKLIST));\r\n  $('btnLoadDownvotes').addEventListener('click', () => sendAction(ACTIONS.LOAD_DOWNVOTES));\r\n  $('btnUpload').addEventListener('click', () => sendAction(ACTIONS.UPLOAD_DOWNVOTES));\r\n  $('btnUnload').addEventListener('click', () => sendAction(ACTIONS.UNLOAD_DOWNVOTES));\r\n  btnProcessQueue?.addEventListener('click', () => sendAction(ACTIONS.PROCESS_TAG_QUEUE));\r\n\r\n  $('btnShowUploader').addEventListener('click', async () => {\r\n    const data = await chrome.storage.local.get([KEYS.SHOW_UPLOADER]);\r\n    await chrome.storage.local.set({ [KEYS.SHOW_UPLOADER]: data[KEYS.SHOW_UPLOADER] === false });\r\n    await refreshUI();\r\n  });\r\n\r\n  $('btnShowTreePopup').addEventListener('click', async () => {\r\n    const id = Number(inputTreePostId.value.trim());\r\n    if (!Number.isInteger(id) || id <= 0) return setStatus('Enter a valid post ID');\r\n    try {\r\n      await chrome.tabs.sendMessage(tab.id, { action: ACTIONS.SHOW_POST_TREE, postId: id });\r\n      window.close();\r\n    } catch (err) {\r\n      setStatus('Error: Refresh the page');\r\n    }\r\n  });\r\n\r\n  const stored = await chrome.storage.local.get([KEYS.ACTIVE_POPUP_TAB]);\r\n  const validTabs = ['main', 'blck', 'tagscr', 'hz'];\r\n  let initialTab = 'main';\r\n  if (stored[KEYS.ACTIVE_POPUP_TAB] === 'extra') {\r\n    initialTab = 'tagscr';\r\n  } else if (validTabs.includes(stored[KEYS.ACTIVE_POPUP_TAB])) {\r\n    initialTab = stored[KEYS.ACTIVE_POPUP_TAB];\r\n  }\r\n  showTab(initialTab);\r\n\r\n  await refreshUI();\r\n\r\n  const liveTimer = setInterval(refreshUI, 1000);\r\n  window.addEventListener('unload', () => clearInterval(liveTimer));\r\n});\n</script>\r\n</body>\r\n</html>"
+			  "popup/popup.html": "<!DOCTYPE html>\r\n<html lang=\"en\">\r\n<head>\r\n  <meta charset=\"UTF-8\">\r\n  <title>e621 extras</title>\r\n  <style>\n* {\r\n  box-sizing: border-box;\r\n  margin: 0;\r\n  padding: 0;\r\n  font-family: -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif;\r\n  -webkit-font-smoothing: antialiased;\r\n}\r\n\r\nbody {\r\n  width: 290px;\r\n  background-color: #000000;\r\n  color: #ffffff;\r\n  padding: 14px;\r\n  user-select: none;\r\n}\r\n\r\n/* 1. Remove arrows from numeric input */\r\ninput::-webkit-outer-spin-button,\r\ninput::-webkit-inner-spin-button {\r\n  -webkit-appearance: none;\r\n  margin: 0;\r\n}\r\n\r\ninput[type=\"number\"] {\r\n  -moz-appearance: textfield;\r\n  appearance: textfield;\r\n}\r\n\r\n.container {\r\n  display: flex;\r\n  flex-direction: column;\r\n  gap: 12px;\r\n}\r\n\r\n.header {\r\n  display: flex;\r\n  align-items: center;\r\n  padding-bottom: 2px;\r\n}\r\n\r\n.title {\r\n  font-size: 13px;\r\n  font-weight: 600;\r\n  letter-spacing: 0.8px;\r\n  text-transform: uppercase;\r\n}\r\n\r\n/* Tabs */\r\n.tabs {\r\n  display: flex;\r\n  gap: 4px;\r\n  border-bottom: 1px solid #222222;\r\n  padding-bottom: 8px;\r\n}\r\n\r\n.tab-btn {\r\n  flex: 1;\r\n  background: #000000;\r\n  color: #666666;\r\n  border: 1px solid #222222;\r\n  padding: 6px 0;\r\n  font-size: 10px;\r\n  font-weight: 600;\r\n  letter-spacing: 0.5px;\r\n  cursor: pointer;\r\n  transition: all 0.15s ease;\r\n  text-align: center;\r\n}\r\n\r\n.tab-btn:hover {\r\n  color: #cccccc;\r\n  background-color: #0a0a0a;\r\n}\r\n\r\n.tab-btn.active {\r\n  background-color: #ffffff;\r\n  color: #000000;\r\n  border-color: #ffffff;\r\n}\r\n\r\n.tab-content {\r\n  display: flex;\r\n  flex-direction: column;\r\n  gap: 10px;\r\n}\r\n\r\n.section {\r\n  display: flex;\r\n  flex-direction: column;\r\n  gap: 8px;\r\n}\r\n\r\n.hidden {\r\n  display: none !important;\r\n}\r\n\r\n.btn {\r\n  width: 100%;\r\n  background: #000000;\r\n  color: #ffffff;\r\n  border: 1px solid #272727;\r\n  padding: 8px 12px;\r\n  font-size: 12px;\r\n  letter-spacing: 0.3px;\r\n  cursor: pointer;\r\n  display: flex;\r\n  justify-content: space-between;\r\n  align-items: center;\r\n  transition: background-color 0.15s ease, border-color 0.15s ease;\r\n}\r\n\r\n.btn:hover:not(:disabled) {\r\n  background-color: #141414;\r\n  border-color: #444444;\r\n}\r\n\r\n.btn:active:not(:disabled) {\r\n  background-color: #222222;\r\n}\r\n\r\n.btn:disabled {\r\n  color: #444444;\r\n  border-color: #181818;\r\n  cursor: not-allowed;\r\n}\r\n\r\n.btn-sub {\r\n  padding-left: 20px;\r\n  color: #aaaaaa;\r\n}\r\n\r\n.setting-row {\r\n  display: flex;\r\n  justify-content: space-between;\r\n  align-items: center;\r\n  background: #0a0a0a;\r\n  border: 1px solid #222222;\r\n  padding: 10px 12px;\r\n}\r\n\r\n.setting-block {\r\n  display: flex;\r\n  flex-direction: column;\r\n  gap: 8px;\r\n  background: #0a0a0a;\r\n  border: 1px solid #222222;\r\n  padding: 10px 12px;\r\n}\r\n\r\n.setting-info {\r\n  display: flex;\r\n  flex-direction: column;\r\n  gap: 2px;\r\n}\r\n\r\n.setting-label {\r\n  font-size: 12px;\r\n  color: #ffffff;\r\n}\r\n\r\n.setting-desc {\r\n  font-size: 10px;\r\n  color: #666666;\r\n}\r\n\r\n.btn-toggle-switch {\r\n  background: transparent;\r\n  border: none;\r\n  cursor: pointer;\r\n  padding: 0;\r\n}\r\n\r\n.input-inline-group {\r\n  display: flex;\r\n  gap: 6px;\r\n  align-items: center;\r\n}\r\n\r\n.input-minimal {\r\n  flex: 1;\r\n  background: #000000;\r\n  border: 1px solid #272727;\r\n  color: #ffffff;\r\n  padding: 6px 10px;\r\n  font-size: 12px;\r\n  outline: none;\r\n  transition: border-color 0.15s;\r\n}\r\n\r\n.input-minimal:focus {\r\n  border-color: #666666;\r\n}\r\n\r\n.btn-inline {\r\n  width: auto;\r\n  padding: 6px 14px;\r\n}\r\n\r\n.badge {\r\n  display: inline-block;\r\n  width: 36px;\r\n  text-align: center;\r\n  font-size: 10px;\r\n  border: 1px solid #444444;\r\n  padding: 2px 0;\r\n  text-transform: uppercase;\r\n  color: #ffffff;\r\n  background-color: transparent;\r\n  font-weight: 500;\r\n}\r\n\r\n.badge.on {\r\n  background-color: #ffffff;\r\n  color: #000000;\r\n  border-color: #ffffff;\r\n}\r\n\r\n.footer {\r\n  border-top: 1px solid #222222;\r\n  padding-top: 8px;\r\n  display: flex;\r\n  justify-content: space-between;\r\n  align-items: flex-end;\r\n  gap: 8px;\r\n}\r\n\r\n.status-msg {\r\n  font-size: 11px;\r\n  color: #888888;\r\n  line-height: 1.4;\r\n  min-height: 16px;\r\n  word-break: break-word;\r\n  flex: 1;\r\n}\r\n\r\n.version-btn {\r\n  background: transparent;\r\n  border: none;\r\n  padding: 0;\r\n  margin: 0;\r\n  font-size: 11px;\r\n  line-height: 1.4;\r\n  color: #888888;\r\n  cursor: default;\r\n  flex-shrink: 0;\r\n}\r\n\r\n.flags-inline-header {\r\n  display: flex;\r\n  justify-content: space-between;\r\n  align-items: center;\r\n  padding-bottom: 4px;\r\n  border-bottom: 1px solid #222222;\r\n}\r\n\r\n/* 2. Screen styles for third-party pages */\r\n.offline-view {\r\n  display: flex;\r\n  flex-direction: column;\r\n  align-items: center;\r\n  justify-content: center;\r\n  min-height: 160px;\r\n  text-align: center;\r\n  gap: 14px;\r\n  padding: 8px 0;\r\n}\r\n\r\n.offline-text {\r\n  font-size: 12px;\r\n  color: #888888;\r\n  line-height: 1.4;\r\n}\r\n\r\n.offline-links {\r\n  display: flex;\r\n  flex-direction: column;\r\n  gap: 8px;\r\n  width: 100%;\r\n}\r\n\r\n.offline-link {\r\n  display: block;\r\n  text-decoration: none;\r\n  color: #ffffff;\r\n  background-color: #0a0a0a;\r\n  border: 1px solid #222222;\r\n  padding: 8px 0;\r\n  font-size: 12px;\r\n  letter-spacing: 0.5px;\r\n  transition: background-color 0.15s, border-color 0.15s;\r\n}\r\n\r\n.offline-link:hover {\r\n  background-color: #141414;\r\n  border-color: #444444;\r\n}\n</style>\r\n</head>\r\n<body>\r\n  <!-- Shown on non-e621 pages -->\r\n  <div id=\"offlineView\" class=\"offline-view hidden\">\r\n    <p class=\"offline-text\">extension works on these webpages:</p>\r\n    <div class=\"offline-links\">\r\n      <a href=\"https://e621.net\" target=\"_blank\" class=\"offline-link\">e621.net</a>\r\n      <a href=\"https://e926.net\" target=\"_blank\" class=\"offline-link\">e926.net</a>\r\n    </div>\r\n  </div>\r\n\r\n  <!-- Main UI -->\r\n  <div id=\"mainView\" class=\"container\">\r\n    <header class=\"header\">\r\n      <h1 class=\"title\">e621 extras</h1>\r\n    </header>\r\n\r\n    <nav class=\"tabs\">\r\n      <button class=\"tab-btn active\" data-tab=\"main\">MAIN</button>\r\n      <button class=\"tab-btn\" data-tab=\"blck\">BLCK</button>\r\n      <button class=\"tab-btn\" data-tab=\"tagscr\">TAGSCR</button>\r\n      <button class=\"tab-btn\" data-tab=\"hz\">HZ</button>\r\n    </nav>\r\n\r\n    <!-- Tab 1: MAIN -->\r\n    <main id=\"tab-main\" class=\"tab-content\">\r\n      <div class=\"setting-row\">\r\n        <div class=\"setting-info\">\r\n          <span class=\"setting-label\">Hide Thumbnail Tooltips</span>\r\n          <span class=\"setting-desc\">Suppress browser tooltip on thumbnails</span>\r\n        </div>\r\n        <button id=\"btnHideTooltipsToggle\" class=\"btn-toggle-switch\">\r\n          <span id=\"hideTooltipsBadge\" class=\"badge\">OFF</span>\r\n        </button>\r\n      </div>\r\n\r\n      <div class=\"setting-row\">\r\n        <div class=\"setting-info\">\r\n          <span class=\"setting-label\">Tracking FPS</span>\r\n          <span class=\"setting-desc\">0 = Monitor Hz (or limit for weak PCs)</span>\r\n        </div>\r\n        <input type=\"number\" id=\"inputTrackingFps\" class=\"input-minimal\" placeholder=\"0\" min=\"0\" max=\"360\" style=\"width: 58px; flex: none; text-align: center;\" />\r\n      </div>\r\n\r\n      <div class=\"setting-row\">\r\n        <div class=\"setting-info\">\r\n          <span class=\"setting-label\">Show Uploader</span>\r\n          <span class=\"setting-desc\">Under status in post details</span>\r\n        </div>\r\n        <button id=\"btnShowUploader\" class=\"btn-toggle-switch\">\r\n          <span id=\"showUploaderBadge\" class=\"badge on\">ON</span>\r\n        </button>\r\n      </div>\r\n\r\n      <div class=\"setting-row\">\r\n        <div class=\"setting-info\">\r\n          <span class=\"setting-label\">Staff AI Heuristics</span>\r\n          <span class=\"setting-desc\">Auto-detect AI metadata on posts</span>\r\n        </div>\r\n        <button id=\"btnAiHeuristicsToggle\" class=\"btn-toggle-switch\">\r\n          <span id=\"aiHeuristicsBadge\" class=\"badge on\">ON</span>\r\n        </button>\r\n      </div>\r\n\r\n      <div class=\"setting-block\">\r\n        <span class=\"setting-label\">Show Post Tree</span>\r\n        <div class=\"input-inline-group\">\r\n          <input type=\"number\" id=\"inputTreePostId\" class=\"input-minimal\" placeholder=\"post id\" />\r\n          <button id=\"btnShowTreePopup\" class=\"btn btn-inline\">Show</button>\r\n        </div>\r\n      </div>\r\n    </main>\r\n\r\n    <!-- Tab 2: BLCK -->\r\n    <main id=\"tab-blck\" class=\"tab-content hidden\">\r\n      <div id=\"autoUpdateSection\" class=\"section\">\r\n        <button id=\"btnAutoUpdate\" class=\"btn\" title=\"Keep the blacklist in sync with your downvotes automatically\">\r\n          <span>Auto Update</span>\r\n          <span id=\"autoUpdateState\" class=\"badge\">OFF</span>\r\n        </button>\r\n        <button id=\"btnSyncApi\" class=\"btn btn-sub hidden\" title=\"Re-fetch downvotes and update the blacklist\">↳ Sync via API</button>\r\n      </div>\r\n\r\n      <div id=\"manualActions\" class=\"section hidden\">\r\n        <button id=\"btnBackup\" class=\"btn\" title=\"Save the current blacklist in the extension\">Backup Current Blacklist</button>\r\n        <button id=\"btnLoadDownvotes\" class=\"btn\" title=\"Fetch your downvoted posts from the site into the extension\">Load Downvotes</button>\r\n        <button id=\"btnUpload\" class=\"btn\" title=\"Add the loaded downvotes to your blacklist as id:N rules\">Upload to Blacklist</button>\r\n        <button id=\"btnUnload\" class=\"btn\" title=\"Remove those id:N rules from your blacklist\">Unload from Blacklist</button>\r\n      </div>\r\n    </main>\r\n\r\n    <!-- Tab 3: TAGSCR -->\r\n    <main id=\"tab-tagscr\" class=\"tab-content hidden\">\r\n      <div class=\"setting-row\">\r\n        <div class=\"setting-info\">\r\n          <span class=\"setting-label\">Verbose Toasts</span>\r\n          <span class=\"setting-desc\">Show non-error notices and info</span>\r\n        </div>\r\n        <button id=\"btnVerboseToastsToggle\" class=\"btn-toggle-switch\">\r\n          <span id=\"verboseToastsBadge\" class=\"badge\">OFF</span>\r\n        </button>\r\n      </div>\r\n\r\n      <div class=\"setting-row\">\r\n        <div class=\"setting-info\">\r\n          <span class=\"setting-label\">Tag Script Preview (Ctrl)</span>\r\n          <span class=\"setting-desc\">View active tag scripts</span>\r\n        </div>\r\n        <button id=\"btnCtrlPreviewToggle\" class=\"btn-toggle-switch\">\r\n          <span id=\"ctrlPreviewBadge\" class=\"badge on\">ON</span>\r\n        </button>\r\n      </div>\r\n\r\n      <div class=\"setting-row\">\r\n        <div class=\"setting-info\">\r\n          <span class=\"setting-label\">Sticky Preview (Ctrl)</span>\r\n          <span class=\"setting-desc\">Toggle with Ctrl instead of holding</span>\r\n        </div>\r\n        <button id=\"btnCtrlStickyToggle\" class=\"btn-toggle-switch\">\r\n          <span id=\"ctrlStickyBadge\" class=\"badge\">OFF</span>\r\n        </button>\r\n      </div>\r\n\r\n      <div class=\"setting-row\">\r\n        <div class=\"setting-info\">\r\n          <span class=\"setting-label\">Queued Tag Scripts</span>\r\n          <span class=\"setting-desc\">Queue edits during hourly limits</span>\r\n        </div>\r\n        <button id=\"btnQueueToggle\" class=\"btn-toggle-switch\">\r\n          <span id=\"queueBadge\" class=\"badge\">OFF</span>\r\n        </button>\r\n      </div>\r\n\r\n      <div id=\"queueBlock\" class=\"setting-block hidden\">\r\n        <div class=\"setting-info\">\r\n          <span class=\"setting-label\">Tag Script Queue</span>\r\n          <span id=\"queueStatusText\" class=\"setting-desc\">0 posts queued</span>\r\n        </div>\r\n        <div class=\"input-inline-group\">\r\n          <a id=\"btnOpenTimeouted\" href=\"https://e621.net/posts/timeouted\" target=\"_blank\" class=\"btn btn-inline\">View Queue</a>\r\n          <button id=\"btnProcessQueue\" class=\"btn btn-inline\">Process Now</button>\r\n        </div>\r\n      </div>\r\n    </main>\r\n\r\n    <!-- Tab 4: HZ -->\r\n    <main id=\"tab-hz\" class=\"tab-content hidden\">\r\n      <div class=\"setting-row\">\r\n        <div class=\"setting-info\">\r\n          <span class=\"setting-label\">Hover Zoom (Shift)</span>\r\n          <span class=\"setting-desc\">Hold Shift while hovering</span>\r\n        </div>\r\n        <button id=\"btnHzToggle\" class=\"btn-toggle-switch\">\r\n          <span id=\"hzBadge\" class=\"badge on\">ON</span>\r\n        </button>\r\n      </div>\r\n\r\n      <div class=\"setting-row\">\r\n        <div class=\"setting-info\">\r\n          <span class=\"setting-label\">Load Sample on Hover</span>\r\n          <span class=\"setting-desc\">Load sample image instead of full</span>\r\n        </div>\r\n        <button id=\"btnHzSampleToggle\" class=\"btn-toggle-switch\">\r\n          <span id=\"hzSampleBadge\" class=\"badge on\">ON</span>\r\n        </button>\r\n      </div>\r\n    </main>\r\n\r\n    <footer class=\"footer\">\r\n      <div id=\"statusMessage\" class=\"status-msg\">Ready</div>\r\n      <button type=\"button\" id=\"btnVersion\" class=\"version-btn\"></button>\r\n    </footer>\r\n  </div>\r\n\r\n  <!-- Inline flags fallback (for userscript iframe where extension pages are unavailable) -->\r\n  <div id=\"flagsView\" class=\"container hidden\">\r\n    <header class=\"flags-inline-header\">\r\n      <h1 class=\"title\">Flags</h1>\r\n      <button type=\"button\" id=\"btnFlagsBack\" class=\"btn btn-inline\">Back</button>\r\n    </header>\r\n    <div class=\"setting-row\">\r\n      <div class=\"setting-info\">\r\n        <span class=\"setting-label\">Legacy Blacklist Mode</span>\r\n        <span class=\"setting-desc\">Manual controls, disables Auto Update</span>\r\n      </div>\r\n      <button type=\"button\" id=\"btnLegacyModeInline\" class=\"btn-toggle-switch\">\r\n        <span id=\"legacyModeInlineBadge\" class=\"badge\">OFF</span>\r\n      </button>\r\n    </div>\r\n  </div>\r\n\r\n  <script>\n/* Shared by content scripts, popup and background — single source of truth for keys and message names. */\r\nglobalThis.E621_CONSTANTS = Object.freeze({\r\n  VERSION: '1.6.0',\r\n  SCHEMA_VERSION: 1,\r\n\r\n  STORAGE_KEYS: Object.freeze({\r\n    AI_HEURISTICS_ENABLED: 'e621_ai_heuristics_enabled',\r\n    SCHEMA_VERSION: 'e621_schema_version',\r\n    DOWNVOTES: 'e621_downvoted_posts',\r\n    BLACKLIST_BACKUP: 'e621_clean_blacklist_backup',\r\n    BLACKLIST_LOCKED: 'e621_load_blacklist_disabled',\r\n    AUTO_UPDATE: 'e621_auto_update_enabled',\r\n    LEGACY_BLACKLIST_MODE: 'e621_legacy_blacklist_mode',\r\n    SHOW_UPLOADER: 'e621_extra_show_uploader',\r\n    ACTIVE_POPUP_TAB: 'e621_active_popup_tab',\r\n\r\n    /* Hover Zoom keys */\r\n    HZ_ENABLED: 'e621_hz_enabled',\r\n    HZ_LOAD_SAMPLE: 'e621_hz_load_sample',\r\n    HZ_TAGS: 'e621_hz_tags',\r\n    HZ_TIME: 'e621_hz_time',\r\n    HZ_AUDIO: 'e621_hz_audio',\r\n    HZ_DELAY: 'e621_hz_delay',\r\n    HZ_STICKY: 'e621_hz_sticky',\r\n\r\n    /* Queued / Timeouted Tag Scripts keys */\r\n    QUEUE_TAG_SCRIPTS_ENABLED: 'e621_queue_tag_scripts_enabled',\r\n    TAG_SCRIPT_QUEUE: 'e621_tag_script_queue',\r\n    QUEUE_TIMEOUT_UNTIL: 'e621_queue_timeout_until',\r\n    QUEUE_SLOT_TIMESTAMPS: 'e621_queue_slot_timestamps',\r\n\r\n    /* Preview & Tooltip suppression & Performance */\r\n    CTRL_PREVIEW_ENABLED: 'e621_ctrl_preview_enabled',\r\n    CTRL_PREVIEW_STICKY: 'e621_ctrl_preview_sticky',\r\n    CTRL_STICKY_ACTIVE: 'e621_ctrl_sticky_active',\r\n    HIDE_THUMB_TOOLTIPS: 'e621_hide_thumb_tooltips',\r\n    TRACKING_FPS: 'e621_tracking_fps',\r\n    VERBOSE_TOASTS: 'e621_verbose_toasts'\r\n  }),\r\n\r\n  ACTIONS: Object.freeze({\r\n    CHECK_AI_HEURISTICS: 'checkAiHeuristics',\r\n    BACKUP_BLACKLIST: 'backupBlacklist',\r\n    LOAD_DOWNVOTES: 'loadDownvotes',\r\n    UPLOAD_DOWNVOTES: 'uploadDownvotes',\r\n    UNLOAD_DOWNVOTES: 'unloadDownvotes',\r\n    SYNC_API: 'syncApi',\r\n    TOGGLE_AUTO_UPDATE: 'toggleAutoUpdate',\r\n    SHOW_POST_TREE: 'showPostTree',\r\n    FETCH_IMAGE: 'fetchImageAsDataUrl',\r\n    PROCESS_TAG_QUEUE: 'processTagQueue',\r\n    CLEAR_TAG_QUEUE: 'clearTagQueue',\r\n    ENQUEUE_TAG_SCRIPT: 'enqueueTagScript',\r\n    DEQUEUE_TAG_SCRIPT: 'dequeueTagScript',\r\n    SAVE_IMAGE: 'saveImage',\r\n    GET_IMAGE: 'getImage',\r\n    DELETE_IMAGE: 'deleteImage',\r\n    CLEAR_IMAGES: 'clearImages',\r\n    SET_CSRF_TOKEN: 'setCsrfToken',\r\n    TAG_SCRIPT_POST_STATUS: 'tagScriptPostStatus'\r\n  })\r\n});\n</script>\r\n  <script>\ndocument.addEventListener('DOMContentLoaded', async () => {\r\n  const { STORAGE_KEYS: KEYS, ACTIONS, VERSION } = E621_CONSTANTS;\r\n  const $ = (id) => document.getElementById(id);\r\n\r\n  const mainView = $('mainView');\r\n  const offlineView = $('offlineView');\r\n  const flagsView = $('flagsView');\r\n  const statusMsg = $('statusMessage');\r\n  const btnVersion = $('btnVersion');\r\n  const btnFlagsBack = $('btnFlagsBack');\r\n  const btnLegacyModeInline = $('btnLegacyModeInline');\r\n  const legacyModeInlineBadge = $('legacyModeInlineBadge');\r\n\r\n  const tabBtns = document.querySelectorAll('.tab-btn');\r\n  const tabs = {\r\n    main: $('tab-main'),\r\n    blck: $('tab-blck'),\r\n    tagscr: $('tab-tagscr'),\r\n    hz: $('tab-hz')\r\n  };\r\n\r\n  const autoUpdateSection = $('autoUpdateSection');\r\n  const autoUpdateState = $('autoUpdateState');\r\n  const btnSyncApi = $('btnSyncApi');\r\n  const manualActions = $('manualActions');\r\n  const btnBackup = $('btnBackup');\r\n  const showUploaderBadge = $('showUploaderBadge');\r\n  const inputTreePostId = $('inputTreePostId');\r\n\r\n  const manifestVersion = chrome.runtime?.getManifest?.()?.version || VERSION || '1.6.0';\r\n  if (btnVersion) {\r\n    btnVersion.textContent = `v${manifestVersion}`;\r\n  }\r\n\r\n  const setStatus = (text) => { statusMsg.textContent = text; };\r\n  const setButtonsDisabled = (disabled) =>\r\n    document.querySelectorAll('.btn').forEach(b => { b.disabled = disabled; });\r\n\r\n  const isUserscriptIframe = Boolean(window.parent && window.parent !== window);\r\n\r\n  btnVersion?.addEventListener('click', () => {\r\n    if (!isUserscriptIframe && typeof chrome?.tabs?.create === 'function' && typeof chrome?.runtime?.getURL === 'function') {\r\n      const url = chrome.runtime.getURL('flags.html');\r\n      if (url && !url.startsWith('http')) {\r\n        chrome.tabs.create({ url });\r\n        return;\r\n      }\r\n    }\r\n    if (flagsView) {\r\n      mainView.classList.add('hidden');\r\n      flagsView.classList.remove('hidden');\r\n    }\r\n  });\r\n\r\n  btnFlagsBack?.addEventListener('click', () => {\r\n    flagsView?.classList.add('hidden');\r\n    mainView.classList.remove('hidden');\r\n  });\r\n\r\n  btnLegacyModeInline?.addEventListener('click', async () => {\r\n    const data = await chrome.storage.local.get([KEYS.LEGACY_BLACKLIST_MODE]);\r\n    const next = !Boolean(data[KEYS.LEGACY_BLACKLIST_MODE]);\r\n    const patch = { [KEYS.LEGACY_BLACKLIST_MODE]: next };\r\n    if (next) patch[KEYS.AUTO_UPDATE] = false;\r\n    await chrome.storage.local.set(patch);\r\n    await refreshUI();\r\n  });\r\n\r\n  const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });\r\n  const isE621 = tab?.url && /^https:\\/\\/(e621|e926)\\.net\\//.test(tab.url);\r\n\r\n  if (!isE621) {\r\n    mainView.classList.add('hidden');\r\n    offlineView.classList.remove('hidden');\r\n    return;\r\n  }\r\n\r\n  function showTab(name) {\r\n    tabBtns.forEach(b => b.classList.toggle('active', b.dataset.tab === name));\r\n    Object.entries(tabs).forEach(([key, node]) => node.classList.toggle('hidden', key !== name));\r\n  }\r\n\r\n  tabBtns.forEach(btn => btn.addEventListener('click', () => {\r\n    showTab(btn.dataset.tab);\r\n    chrome.storage.local.set({ [KEYS.ACTIVE_POPUP_TAB]: btn.dataset.tab });\r\n  }));\r\n\r\n  const postMatch = tab.url.match(/\\/posts\\/(\\d+)/);\r\n  if (postMatch) inputTreePostId.value = postMatch[1];\r\n\r\n  const btnHzToggle = $('btnHzToggle');\r\n  const hzBadge = $('hzBadge');\r\n  const btnHzSampleToggle = $('btnHzSampleToggle');\r\n  const hzSampleBadge = $('hzSampleBadge');\r\n\r\n  const btnVerboseToastsToggle = $('btnVerboseToastsToggle');\r\n  const verboseToastsBadge = $('verboseToastsBadge');\r\n  const btnCtrlPreviewToggle = $('btnCtrlPreviewToggle');\r\n  const ctrlPreviewBadge = $('ctrlPreviewBadge');\r\n  const btnCtrlStickyToggle = $('btnCtrlStickyToggle');\r\n  const ctrlStickyBadge = $('ctrlStickyBadge');\r\n  const inputTrackingFps = $('inputTrackingFps');\r\n  const btnHideTooltipsToggle = $('btnHideTooltipsToggle');\r\n  const hideTooltipsBadge = $('hideTooltipsBadge');\r\n  const btnAiHeuristicsToggle = $('btnAiHeuristicsToggle');\r\n  const aiHeuristicsBadge = $('aiHeuristicsBadge');\r\n\r\n  const btnQueueToggle = $('btnQueueToggle');\r\n  const queueBadge = $('queueBadge');\r\n  const queueBlock = $('queueBlock');\r\n  const queueStatusText = $('queueStatusText');\r\n  const btnProcessQueue = $('btnProcessQueue');\r\n  const btnOpenTimeouted = $('btnOpenTimeouted');\r\n\r\n  if (btnOpenTimeouted && tab.url) {\r\n    const isE926 = /^https:\\/\\/e926\\.net/i.test(tab.url);\r\n    btnOpenTimeouted.href = isE926 ? 'https://e926.net/posts/timeouted' : 'https://e621.net/posts/timeouted';\r\n  }\r\n\r\n  function formatTime(ms) {\r\n    const totalSec = Math.ceil(ms / 1000);\r\n    const mins = Math.floor(totalSec / 60);\r\n    const secs = totalSec % 60;\r\n    return mins > 0 ? `${mins}m ${secs}s` : `${secs}s`;\r\n  }\r\n\r\n  async function refreshUI() {\r\n    const data = await chrome.storage.local.get([\r\n      KEYS.AUTO_UPDATE,\r\n      KEYS.LEGACY_BLACKLIST_MODE,\r\n      KEYS.BLACKLIST_LOCKED,\r\n      KEYS.SHOW_UPLOADER,\r\n      KEYS.AI_HEURISTICS_ENABLED,\r\n      KEYS.HZ_ENABLED,\r\n      KEYS.HZ_LOAD_SAMPLE,\r\n      KEYS.CTRL_PREVIEW_ENABLED,\r\n      KEYS.CTRL_PREVIEW_STICKY,\r\n      KEYS.TRACKING_FPS,\r\n      KEYS.HIDE_THUMB_TOOLTIPS,\r\n      KEYS.QUEUE_TAG_SCRIPTS_ENABLED,\r\n      KEYS.TAG_SCRIPT_QUEUE,\r\n      KEYS.QUEUE_TIMEOUT_UNTIL,\r\n      KEYS.QUEUE_SLOT_TIMESTAMPS,\r\n      KEYS.VERBOSE_TOASTS\r\n    ]);\r\n\r\n    const verbose = Boolean(data[KEYS.VERBOSE_TOASTS]);\r\n    if (verboseToastsBadge) {\r\n      verboseToastsBadge.textContent = verbose ? 'ON' : 'OFF';\r\n      verboseToastsBadge.classList.toggle('on', verbose);\r\n    }\r\n\r\n    const legacyMode = Boolean(data[KEYS.LEGACY_BLACKLIST_MODE]);\r\n    if (legacyModeInlineBadge) {\r\n      legacyModeInlineBadge.textContent = legacyMode ? 'ON' : 'OFF';\r\n      legacyModeInlineBadge.classList.toggle('on', legacyMode);\r\n    }\r\n\r\n    const isAuto = !legacyMode && Boolean(data[KEYS.AUTO_UPDATE]);\r\n    const isLocked = Boolean(data[KEYS.BLACKLIST_LOCKED]);\r\n\r\n    const hzEnabled = data[KEYS.HZ_ENABLED] !== false;\r\n    hzBadge.textContent = hzEnabled ? 'ON' : 'OFF';\r\n    hzBadge.classList.toggle('on', hzEnabled);\r\n\r\n    const hzSample = data[KEYS.HZ_LOAD_SAMPLE] !== false;\r\n    hzSampleBadge.textContent = hzSample ? 'ON' : 'OFF';\r\n    hzSampleBadge.classList.toggle('on', hzSample);\r\n\r\n    const ctrlPreview = data[KEYS.CTRL_PREVIEW_ENABLED] !== false;\r\n    ctrlPreviewBadge.textContent = ctrlPreview ? 'ON' : 'OFF';\r\n    ctrlPreviewBadge.classList.toggle('on', ctrlPreview);\r\n\r\n    const ctrlSticky = Boolean(data[KEYS.CTRL_PREVIEW_STICKY]);\r\n    ctrlStickyBadge.textContent = ctrlSticky ? 'ON' : 'OFF';\r\n    ctrlStickyBadge.classList.toggle('on', ctrlSticky);\r\n\r\n    if (inputTrackingFps && document.activeElement !== inputTrackingFps) {\r\n      inputTrackingFps.value = Number(data[KEYS.TRACKING_FPS]) || 0;\r\n    }\r\n\r\n    const hideTooltips = Boolean(data[KEYS.HIDE_THUMB_TOOLTIPS]);\r\n    hideTooltipsBadge.textContent = hideTooltips ? 'ON' : 'OFF';\r\n    hideTooltipsBadge.classList.toggle('on', hideTooltips);\r\n\r\n    const queueEnabled = Boolean(data[KEYS.QUEUE_TAG_SCRIPTS_ENABLED]);\r\n    queueBadge.textContent = queueEnabled ? 'ON' : 'OFF';\r\n    queueBadge.classList.toggle('on', queueEnabled);\r\n    queueBlock.classList.toggle('hidden', !queueEnabled);\r\n\r\n    const queue = data[KEYS.TAG_SCRIPT_QUEUE] || {};\r\n    const count = Object.keys(queue).length;\r\n    const slots = data[KEYS.QUEUE_SLOT_TIMESTAMPS] || [];\r\n    const timeoutUntil = Number(data[KEYS.QUEUE_TIMEOUT_UNTIL]) || 0;\r\n    const now = Date.now();\r\n\r\n    const nextSlot = slots[0] || timeoutUntil;\r\n    const isTimeout = nextSlot > now;\r\n\r\n    if (isTimeout && count > 0) {\r\n      const nextMs = Math.max(0, nextSlot - now);\r\n      const allSlotIdx = Math.min(count - 1, slots.length - 1);\r\n      const allSlot = slots[allSlotIdx] || nextSlot;\r\n      const allMs = Math.max(0, allSlot - now);\r\n\r\n      if (count > 1) {\r\n        queueStatusText.textContent = `${count} queued (next: ${formatTime(nextMs)}, all: ${formatTime(allMs)})`;\r\n      } else {\r\n        queueStatusText.textContent = `1 queued (ready in ${formatTime(nextMs)})`;\r\n      }\r\n    } else {\r\n      queueStatusText.textContent = `${count} posts queued (ready)`;\r\n    }\r\n\r\n    setButtonsDisabled(false);\r\n\r\n    if (legacyMode) {\r\n      autoUpdateSection?.classList.add('hidden');\r\n      manualActions.classList.remove('hidden');\r\n      btnBackup.disabled = isLocked;\r\n    } else {\r\n      autoUpdateSection?.classList.remove('hidden');\r\n      manualActions.classList.add('hidden');\r\n      autoUpdateState.textContent = isAuto ? 'ON' : 'OFF';\r\n      autoUpdateState.classList.toggle('on', isAuto);\r\n      btnSyncApi.classList.toggle('hidden', !isAuto);\r\n    }\r\n\r\n    const showUploader = data[KEYS.SHOW_UPLOADER] !== false;\r\n    showUploaderBadge.textContent = showUploader ? 'ON' : 'OFF';\r\n    showUploaderBadge.classList.toggle('on', showUploader);\r\n\r\n    const aiEnabled = data[KEYS.AI_HEURISTICS_ENABLED] !== false;\r\n    if (aiHeuristicsBadge) {\r\n      aiHeuristicsBadge.textContent = aiEnabled ? 'ON' : 'OFF';\r\n      aiHeuristicsBadge.classList.toggle('on', aiEnabled);\r\n    }\r\n  }\r\n\r\n  btnVerboseToastsToggle?.addEventListener('click', async () => {\r\n    const data = await chrome.storage.local.get([KEYS.VERBOSE_TOASTS]);\r\n    const current = Boolean(data[KEYS.VERBOSE_TOASTS]);\r\n    await chrome.storage.local.set({ [KEYS.VERBOSE_TOASTS]: !current });\r\n    await refreshUI();\r\n  });\r\n\r\n  btnHzToggle?.addEventListener('click', async () => {\r\n    const data = await chrome.storage.local.get([KEYS.HZ_ENABLED]);\r\n    await chrome.storage.local.set({ [KEYS.HZ_ENABLED]: data[KEYS.HZ_ENABLED] === false });\r\n    await refreshUI();\r\n  });\r\n\r\n  btnHzSampleToggle?.addEventListener('click', async () => {\r\n    const data = await chrome.storage.local.get([KEYS.HZ_LOAD_SAMPLE]);\r\n    const current = data[KEYS.HZ_LOAD_SAMPLE] !== false;\r\n    await chrome.storage.local.set({ [KEYS.HZ_LOAD_SAMPLE]: !current });\r\n    await refreshUI();\r\n  });\r\n\r\n  btnCtrlPreviewToggle?.addEventListener('click', async () => {\r\n    const data = await chrome.storage.local.get([KEYS.CTRL_PREVIEW_ENABLED]);\r\n    const current = data[KEYS.CTRL_PREVIEW_ENABLED] !== false;\r\n    await chrome.storage.local.set({ [KEYS.CTRL_PREVIEW_ENABLED]: !current });\r\n    if (current) {\r\n      await chrome.storage.local.set({ [KEYS.CTRL_STICKY_ACTIVE]: false });\r\n    }\r\n    await refreshUI();\r\n  });\r\n\r\n  btnCtrlStickyToggle?.addEventListener('click', async () => {\r\n    const data = await chrome.storage.local.get([KEYS.CTRL_PREVIEW_STICKY]);\r\n    const current = Boolean(data[KEYS.CTRL_PREVIEW_STICKY]);\r\n    await chrome.storage.local.set({ [KEYS.CTRL_PREVIEW_STICKY]: !current });\r\n    if (current) {\r\n      await chrome.storage.local.set({ [KEYS.CTRL_STICKY_ACTIVE]: false });\r\n    }\r\n    await refreshUI();\r\n  });\r\n\r\n  inputTrackingFps?.addEventListener('change', async () => {\r\n    let val = parseInt(inputTrackingFps.value, 10);\r\n    if (isNaN(val) || val < 0) val = 0;\r\n    if (val > 360) val = 360;\r\n    inputTrackingFps.value = val;\r\n    await chrome.storage.local.set({ [KEYS.TRACKING_FPS]: val });\r\n  });\r\n\r\n  inputTrackingFps?.addEventListener('keydown', (e) => {\r\n    if (e.key === 'Enter') inputTrackingFps.blur();\r\n  });\r\n\r\n  btnHideTooltipsToggle?.addEventListener('click', async () => {\r\n    const data = await chrome.storage.local.get([KEYS.HIDE_THUMB_TOOLTIPS]);\r\n    const current = Boolean(data[KEYS.HIDE_THUMB_TOOLTIPS]);\r\n    await chrome.storage.local.set({ [KEYS.HIDE_THUMB_TOOLTIPS]: !current });\r\n    await refreshUI();\r\n  });\r\n\r\n  btnAiHeuristicsToggle?.addEventListener('click', async () => {\r\n    const data = await chrome.storage.local.get([KEYS.AI_HEURISTICS_ENABLED]);\r\n    await chrome.storage.local.set({ [KEYS.AI_HEURISTICS_ENABLED]: data[KEYS.AI_HEURISTICS_ENABLED] === false });\r\n    await refreshUI();\r\n  });\r\n\r\n  btnQueueToggle?.addEventListener('click', async () => {\r\n    const data = await chrome.storage.local.get([KEYS.QUEUE_TAG_SCRIPTS_ENABLED]);\r\n    await chrome.storage.local.set({ [KEYS.QUEUE_TAG_SCRIPTS_ENABLED]: !data[KEYS.QUEUE_TAG_SCRIPTS_ENABLED] });\r\n    await refreshUI();\r\n  });\r\n\r\n  async function sendAction(action) {\r\n    const enabling = action === ACTIONS.TOGGLE_AUTO_UPDATE && autoUpdateState.textContent === 'OFF';\r\n    setStatus(enabling ? 'Syncing API & enabling...' : 'Processing...');\r\n    setButtonsDisabled(true);\r\n\r\n    try {\r\n      let response = null;\r\n\r\n      try {\r\n        response = await chrome.tabs.sendMessage(tab.id, { action });\r\n      } catch (err) {\r\n        console.debug('[popup] tabs.sendMessage fallback:', err?.message);\r\n      }\r\n\r\n      if (!response && window.parent && window.parent !== window) {\r\n        response = await new Promise((resolve) => {\r\n          const channel = new MessageChannel();\r\n          channel.port1.onmessage = (e) => resolve(e.data);\r\n          window.parent.postMessage({ fromE621Popup: true, action }, '*', [channel.port2]);\r\n          setTimeout(() => resolve(null), 5000);\r\n        });\r\n      }\r\n\r\n      setStatus(response?.status || (response?.ok === false ? 'Failed' : 'Done'));\r\n    } catch (err) {\r\n      const noReceiver = /Receiving end does not exist|message (channel|port) closed/i.test(err.message);\r\n      setStatus(noReceiver ? 'Error: Refresh the page' : `Error: ${err.message}`);\r\n    } finally {\r\n      await refreshUI();\r\n    }\r\n  }\r\n\r\n  $('btnAutoUpdate').addEventListener('click', () => sendAction(ACTIONS.TOGGLE_AUTO_UPDATE));\r\n  btnSyncApi.addEventListener('click', () => sendAction(ACTIONS.SYNC_API));\r\n  btnBackup.addEventListener('click', () => sendAction(ACTIONS.BACKUP_BLACKLIST));\r\n  $('btnLoadDownvotes').addEventListener('click', () => sendAction(ACTIONS.LOAD_DOWNVOTES));\r\n  $('btnUpload').addEventListener('click', () => sendAction(ACTIONS.UPLOAD_DOWNVOTES));\r\n  $('btnUnload').addEventListener('click', () => sendAction(ACTIONS.UNLOAD_DOWNVOTES));\r\n  btnProcessQueue?.addEventListener('click', () => sendAction(ACTIONS.PROCESS_TAG_QUEUE));\r\n\r\n  $('btnShowUploader').addEventListener('click', async () => {\r\n    const data = await chrome.storage.local.get([KEYS.SHOW_UPLOADER]);\r\n    await chrome.storage.local.set({ [KEYS.SHOW_UPLOADER]: data[KEYS.SHOW_UPLOADER] === false });\r\n    await refreshUI();\r\n  });\r\n\r\n  $('btnShowTreePopup').addEventListener('click', async () => {\r\n    const id = Number(inputTreePostId.value.trim());\r\n    if (!Number.isInteger(id) || id <= 0) return setStatus('Enter a valid post ID');\r\n    try {\r\n      await chrome.tabs.sendMessage(tab.id, { action: ACTIONS.SHOW_POST_TREE, postId: id });\r\n      window.close();\r\n    } catch (_) {\r\n      setStatus('Error: Refresh the page');\r\n    }\r\n  });\r\n\r\n  const stored = await chrome.storage.local.get([KEYS.ACTIVE_POPUP_TAB]);\r\n  const validTabs = ['main', 'blck', 'tagscr', 'hz'];\r\n  let initialTab = 'main';\r\n  if (stored[KEYS.ACTIVE_POPUP_TAB] === 'extra') {\r\n    initialTab = 'tagscr';\r\n  } else if (validTabs.includes(stored[KEYS.ACTIVE_POPUP_TAB])) {\r\n    initialTab = stored[KEYS.ACTIVE_POPUP_TAB];\r\n  }\r\n  showTab(initialTab);\r\n\r\n  await refreshUI();\r\n\r\n  let refreshInFlight = false;\r\n  const liveTimer = setInterval(async () => {\r\n    if (refreshInFlight) return;\r\n    refreshInFlight = true;\r\n    try {\r\n      await refreshUI();\r\n    } finally {\r\n      refreshInFlight = false;\r\n    }\r\n  }, 1000);\r\n  const stopTimer = () => clearInterval(liveTimer);\r\n  window.addEventListener('pagehide', stopTimer);\r\n  window.addEventListener('unload', stopTimer);\r\n});\n</script>\r\n</body>\r\n</html>"
 			};
 			
 // #endregion
@@ -1928,18 +1928,35 @@ console.log("Script start:",performance.now());const e=!0,t=e=>e,o="passthrough"
 	
 	const { ACTIONS, STORAGE_KEYS: KEYS } = E621_CONSTANTS;
 	const ALLOWED_HOST = /^(?:[a-z0-9-]+\.)*e(?:621|926)\.net$/i;
+	const DEFAULT_ORIGIN = 'https://e621.net';
 	const BASE64_CHUNK = 0x8000;
 	const HOURLY_EDIT_LIMIT = 150;
 	const ONE_HOUR_MS = 60 * 60 * 1000;
 	const CLOCK_BUFFER_MS = 3000;
+	
+	function resolveOrigin(rawHost) {
+	  if (!rawHost) return DEFAULT_ORIGIN;
+	  try {
+	    const url = new URL(rawHost.startsWith('http') ? rawHost : `https://${rawHost}`);
+	    if (url.protocol === 'https:' && ALLOWED_HOST.test(url.hostname)) {
+	      return url.origin;
+	    }
+	  } catch (_) {
+	    // Fallback to default origin
+	  }
+	  return DEFAULT_ORIGIN;
+	}
 	
 	// ---------- IndexedDB image store ----------
 	const DB_NAME = 'e621_extras_db';
 	const DB_VERSION = 1;
 	const STORE_NAME = 'post_images';
 	
+	let dbPromise = null;
+	
 	function openDatabase() {
-	  return new Promise((resolve, reject) => {
+	  if (dbPromise) return dbPromise;
+	  dbPromise = new Promise((resolve, reject) => {
 	    const req = indexedDB.open(DB_NAME, DB_VERSION);
 	    req.onupgradeneeded = () => {
 	      const db = req.result;
@@ -1947,9 +1964,21 @@ console.log("Script start:",performance.now());const e=!0,t=e=>e,o="passthrough"
 	        db.createObjectStore(STORE_NAME, { keyPath: 'postId' });
 	      }
 	    };
-	    req.onsuccess = () => resolve(req.result);
-	    req.onerror = () => reject(req.error);
+	    req.onsuccess = () => {
+	      const db = req.result;
+	      db.onclose = () => { dbPromise = null; };
+	      db.onversionchange = () => {
+	        db.close();
+	        dbPromise = null;
+	      };
+	      resolve(db);
+	    };
+	    req.onerror = () => {
+	      dbPromise = null;
+	      reject(req.error);
+	    };
 	  });
+	  return dbPromise;
 	}
 	
 	async function idbSaveImage(postId, dataUrl) {
@@ -2041,7 +2070,7 @@ console.log("Script start:",performance.now());const e=!0,t=e=>e,o="passthrough"
 	}
 	
 	// ---------- CSRF token management ----------
-	async function getCsrfToken(forceFresh = false) {
+	async function getCsrfToken(forceFresh = false, origin = DEFAULT_ORIGIN) {
 	  if (!forceFresh && chrome.storage?.session) {
 	    try {
 	      const data = await chrome.storage.session.get('csrfToken');
@@ -2053,10 +2082,11 @@ console.log("Script start:",performance.now());const e=!0,t=e=>e,o="passthrough"
 	
 	  try {
 	    // Lightweight fallback: root page HTML is significantly smaller than /posts
-	    const res = await fetch('https://e621.net/', { credentials: 'include' });
+	    const res = await fetch(`${origin}/`, { credentials: 'include' });
 	    if (!res.ok) return null;
 	    const html = await res.text();
-	    const match = html.match(/<meta\s+name=["']csrf-token["']\s+content=["']([^"']+)["']/i);
+	    const match = html.match(/<meta\s+name=["']csrf-token["']\s+content=["']([^"']+)["']/i)
+	      || html.match(/<meta\s+content=["']([^"']+)["']\s+name=["']csrf-token["']/i);
 	    if (match?.[1]) {
 	      const token = match[1];
 	      if (chrome.storage?.session) {
@@ -2105,14 +2135,18 @@ console.log("Script start:",performance.now());const e=!0,t=e=>e,o="passthrough"
 	  return Array.from(tokenMap.values()).join(' ');
 	}
 	
-	async function enqueuePost(postId, editData) {
+	async function enqueuePost(postId, editData = {}, senderOrigin = null) {
 	  const id = Number(postId);
+	  if (!Number.isInteger(id) || id <= 0) {
+	    throw new Error('Invalid post ID');
+	  }
 	  const data = await chrome.storage.local.get([KEYS.TAG_SCRIPT_QUEUE]);
 	  const queue = data[KEYS.TAG_SCRIPT_QUEUE] || {};
 	  const existing = queue[id];
 	
 	  queue[id] = {
 	    id,
+	    host: resolveOrigin(editData.host || senderOrigin || existing?.host),
 	    changes: existing ? mergeDiffs(existing.changes, editData.changes) : editData.changes,
 	    reason: editData.reason || existing?.reason || '',
 	    queuedAt: existing?.queuedAt || Date.now(),
@@ -2169,14 +2203,14 @@ console.log("Script start:",performance.now());const e=!0,t=e=>e,o="passthrough"
 	  return false;
 	}
 	
-	async function verifyHourlyLimitExceeded() {
+	async function verifyHourlyLimitExceeded(origin = DEFAULT_ORIGIN) {
 	  try {
-	    const meRes = await fetch('https://e621.net/users/me.json', { credentials: 'include' });
+	    const meRes = await fetch(`${origin}/users/me.json`, { credentials: 'include' });
 	    if (!meRes.ok) return { isLimit: false, nextAvailableMs: 0, slots: [] };
 	    const me = await meRes.json();
 	    if (!me?.id) return { isLimit: false, nextAvailableMs: 0, slots: [] };
 	
-	    const url = `https://e621.net/post_versions.json?search[updater_id]=${me.id}&limit=${HOURLY_EDIT_LIMIT}`;
+	    const url = `${origin}/post_versions.json?search[updater_id]=${me.id}&limit=${HOURLY_EDIT_LIMIT}`;
 	    const vRes = await fetch(url, { credentials: 'include' });
 	    if (!vRes.ok) return { isLimit: false, nextAvailableMs: 0, slots: [] };
 	    const list = await vRes.json();
@@ -2217,6 +2251,21 @@ console.log("Script start:",performance.now());const e=!0,t=e=>e,o="passthrough"
 	  }
 	}
 	
+	async function patchPostTags(origin, item, csrf) {
+	  return fetch(`${origin}/posts/${item.id}.json`, {
+	    method: 'PATCH',
+	    headers: {
+	      'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8',
+	      'X-CSRF-Token': csrf || ''
+	    },
+	    body: new URLSearchParams({
+	      'post[tag_string_diff]': item.changes,
+	      'post[edit_reason]': item.reason || ''
+	    }).toString(),
+	    credentials: 'include'
+	  });
+	}
+	
 	async function processQueueInBackground() {
 	  const data = await chrome.storage.local.get([
 	    KEYS.QUEUE_TAG_SCRIPTS_ENABLED,
@@ -2230,7 +2279,7 @@ console.log("Script start:",performance.now());const e=!0,t=e=>e,o="passthrough"
 	  }
 	
 	  const queue = data[KEYS.TAG_SCRIPT_QUEUE] || {};
-	  const items = Object.values(queue);
+	  const items = Object.values(queue).sort((a, b) => (a.queuedAt || 0) - (b.queuedAt || 0));
 	  if (!items.length) {
 	    await chrome.storage.local.set({
 	      [KEYS.QUEUE_SLOT_TIMESTAMPS]: [],
@@ -2240,7 +2289,7 @@ console.log("Script start:",performance.now());const e=!0,t=e=>e,o="passthrough"
 	  }
 	
 	  const now = Date.now();
-	  let slots = data[KEYS.QUEUE_SLOT_TIMESTAMPS] || [];
+	  const slots = data[KEYS.QUEUE_SLOT_TIMESTAMPS] || [];
 	  const scheduledTime = slots[0] || Number(data[KEYS.QUEUE_TIMEOUT_UNTIL]) || 0;
 	
 	  if (scheduledTime > now) {
@@ -2248,13 +2297,14 @@ console.log("Script start:",performance.now());const e=!0,t=e=>e,o="passthrough"
 	    return { total: items.length, updated: 0, errors: 0, hitLimit: true };
 	  }
 	
-	  let csrf = await getCsrfToken();
+	  let csrf = await getCsrfToken(false, resolveOrigin(items[0]?.host));
 	  let updated = 0;
 	  let errors = 0;
 	  let hitLimit = false;
 	
 	  for (let i = 0; i < items.length; i++) {
 	    const item = items[i];
+	    const origin = resolveOrigin(item.host);
 	    const currentSlots = (await chrome.storage.local.get([KEYS.QUEUE_SLOT_TIMESTAMPS]))[KEYS.QUEUE_SLOT_TIMESTAMPS] || [];
 	    const nextSlot = currentSlots[0] || 0;
 	
@@ -2266,33 +2316,11 @@ console.log("Script start:",performance.now());const e=!0,t=e=>e,o="passthrough"
 	    }
 	
 	    try {
-	      let res = await fetch(`https://e621.net/posts/${item.id}.json`, {
-	        method: 'PATCH',
-	        headers: {
-	          'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8',
-	          'X-CSRF-Token': csrf || ''
-	        },
-	        body: new URLSearchParams({
-	          'post[tag_string_diff]': item.changes,
-	          'post[edit_reason]': item.reason || ''
-	        }).toString(),
-	        credentials: 'include'
-	      });
+	      let res = await patchPostTags(origin, item, csrf);
 	
 	      if (res.status === 403) {
-	        csrf = await getCsrfToken(true);
-	        res = await fetch(`https://e621.net/posts/${item.id}.json`, {
-	          method: 'PATCH',
-	          headers: {
-	            'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8',
-	            'X-CSRF-Token': csrf || ''
-	          },
-	          body: new URLSearchParams({
-	            'post[tag_string_diff]': item.changes,
-	            'post[edit_reason]': item.reason || ''
-	          }).toString(),
-	          credentials: 'include'
-	        });
+	        csrf = await getCsrfToken(true, origin);
+	        res = await patchPostTags(origin, item, csrf);
 	      }
 	
 	      if (!res.ok) {
@@ -2305,7 +2333,7 @@ console.log("Script start:",performance.now());const e=!0,t=e=>e,o="passthrough"
 	        }
 	
 	        if (isHourlyLimitResponse(res.status, errorText)) {
-	          const check = await verifyHourlyLimitExceeded();
+	          const check = await verifyHourlyLimitExceeded(origin);
 	          const delay = check.isLimit ? check.nextAvailableMs : (res.status === 429 ? 60000 : 30000);
 	          const resumeAt = Date.now() + delay;
 	          await chrome.storage.local.set({ [KEYS.QUEUE_TIMEOUT_UNTIL]: resumeAt });
@@ -2391,7 +2419,7 @@ console.log("Script start:",performance.now());const e=!0,t=e=>e,o="passthrough"
 	      return true;
 	
 	    case ACTIONS.ENQUEUE_TAG_SCRIPT:
-	      runQueueOp(() => enqueuePost(msg.postId, msg.editData))
+	      runQueueOp(() => enqueuePost(msg.postId, msg.editData, sender?.tab?.url))
 	        .then(queue => sendResponse({ ok: true, queue }))
 	        .catch(err => sendResponse({ ok: false, error: err.message }));
 	      return true;
@@ -2469,8 +2497,14 @@ console.log("Script start:",performance.now());const e=!0,t=e=>e,o="passthrough"
    // #endregion
     // #region Orchestration Logic
 	// Other globals currently defined at this spot: SCRIPT_NAME, _log, _warn, _error
-	const INJECTED_MANIFEST = {"manifest_version":3,"name":"e621 extras","version":"1.5.5","description":"Downvotes-to-blacklist manager, post tree viewer, hover zoom and tag scripts for regular members of e621 and e926.","permissions":["storage","alarms","unlimitedStorage"],"optional_permissions":[],"content_scripts":[{"matches":["https://e621.net/*","https://e926.net/*"],"css":["styles/extras.css"],"js":["scripts/constants.js","scripts/core.js","scripts/selectors.js","scripts/utils.js","scripts/net.js","scripts/ui/dom.js","scripts/ui/layout.js","scripts/ui/thumbnail.js","scripts/ui/dtext.js","scripts/ui/tooltips.js","scripts/blacklist.js","scripts/uploader.js","scripts/user_edits.js","scripts/ai_heuristics.js","scripts/tree/data.js","scripts/tree/export.js","scripts/tree/modal.js","scripts/hover_zoom/data.js","scripts/hover_zoom/index.js","scripts/tag_script/engine.js","scripts/tag_script/queue.js","scripts/tag_script/timeouted_page.js","scripts/tag_script/logger.js","scripts/tag_script/storage.js","scripts/tag_script/runner.js","scripts/tag_script/preview.js","scripts/tag_script/index.js","scripts/content.js"],"run_at":"document_end"}],"options_ui":{},"browser_action":{},"page_action":{},"action":{"default_popup":"popup/popup.html","default_title":"e621 extras"},"icons":{},"web_accessible_resources":[],"background":{"service_worker":"background.js"},"_id":"e621-extras"};
+	const INJECTED_MANIFEST = {"manifest_version":3,"name":"e621 extras","version":"1.6.0","description":"Downvotes-to-blacklist manager, post tree viewer, hover zoom and tag scripts for regular members of e621 and e926.","permissions":["storage","alarms","unlimitedStorage"],"optional_permissions":[],"content_scripts":[{"matches":["https://e621.net/*","https://e926.net/*"],"css":["styles/extras.css"],"js":["scripts/constants.js","scripts/core.js","scripts/selectors.js","scripts/utils.js","scripts/net.js","scripts/ui/dom.js","scripts/ui/layout.js","scripts/ui/thumbnail.js","scripts/ui/dtext.js","scripts/ui/tooltips.js","scripts/blacklist.js","scripts/uploader.js","scripts/user_edits.js","scripts/ai_heuristics.js","scripts/tree/data.js","scripts/tree/export.js","scripts/tree/modal.js","scripts/hover_zoom/data.js","scripts/hover_zoom/index.js","scripts/tag_script/engine.js","scripts/tag_script/queue.js","scripts/tag_script/timeouted_page.js","scripts/tag_script/logger.js","scripts/tag_script/storage.js","scripts/tag_script/runner.js","scripts/tag_script/preview.js","scripts/tag_script/index.js","scripts/content.js"],"run_at":"document_end"},{"matches":["https://e621.net/*","https://e926.net/*"],"js":["scripts/blacklist_main.js"],"run_at":"document_start","world":"MAIN","css":[]}],"options_ui":{},"browser_action":{},"page_action":{},"action":{"default_popup":"popup/popup.html","default_title":"e621 extras"},"icons":{},"web_accessible_resources":[],"background":{"service_worker":"background.js"},"_id":"e621-extras"};
 	const CONTENT_SCRIPT_CONFIGS_FOR_MATCHING = [
+	  {
+	    "matches": [
+	      "https://e621.net/*",
+	      "https://e926.net/*"
+	    ]
+	  },
 	  {
 	    "matches": [
 	      "https://e621.net/*",
@@ -2481,7 +2515,7 @@ console.log("Script start:",performance.now());const e=!0,t=e=>e,o="passthrough"
 	const OPTIONS_PAGE_PATH = null;
 	const POPUP_PAGE_PATH = "popup/popup.html";
 	const EXTENSION_ICON = null;
-	const extensionCssData = {    "styles/extras.css": ":root {\r\n  --e621x-text-muted: #8a9ba8;\r\n  --e621x-border-subtle: #24416b;\r\n}\r\n\r\n/* ===== toast queue & items ===== */\r\n.e621x-toast-container {\r\n  position: fixed;\r\n  bottom: 24px;\r\n  right: 24px;\r\n  z-index: 999999;\r\n  display: flex;\r\n  flex-direction: column-reverse;\r\n  gap: 8px;\r\n  pointer-events: none;\r\n}\r\n.e621x-toast {\r\n  position: relative;\r\n  background: #000;\r\n  color: #fff;\r\n  border: 1px solid #444;\r\n  padding: 10px 16px;\r\n  font: 12px/1.4 -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif;\r\n  letter-spacing: 0.3px;\r\n  pointer-events: auto;\r\n  transition: opacity 0.3s ease, transform 0.3s ease;\r\n  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.6);\r\n  max-width: 380px;\r\n  word-break: break-word;\r\n}\r\n.e621x-toast--error {\r\n  background: #1a1a1a;\r\n  border-color: #ff4444;\r\n}\r\n.e621x-toast.is-hiding {\r\n  opacity: 0;\r\n  transform: translateY(6px);\r\n}\r\n\r\n/* ===== button modifiers ===== */\r\n.st-button--sm {\r\n  padding: 2px 8px !important;\r\n  font-size: 11px !important;\r\n  line-height: 1.4 !important;\r\n  cursor: pointer;\r\n  white-space: nowrap;\r\n}\r\n\r\n/* ===== thumbnail card (size/fit come from --e621x-* variables set on the container) ===== */\r\n.e621x-thumb {\r\n  margin: 0 !important; float: none !important; align-self: center !important;\r\n  width: var(--e621x-w, 160px) !important; height: var(--e621x-h, 210px) !important;\r\n  background: var(--color-section, #152f56) !important;\r\n  display: flex !important; flex-direction: column !important;\r\n  position: relative !important; overflow: visible !important;\r\n  z-index: 2; box-sizing: border-box !important;\r\n  transition: transform 0.15s ease, box-shadow 0.15s ease;\r\n}\r\n.e621x-thumb:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0, 0, 0, 0.6); }\r\n.e621x-thumb .thm-link {\r\n  flex: 1 1 auto !important; width: 100% !important; min-height: 0 !important;\r\n  position: relative !important; display: flex !important;\r\n  align-items: center !important; justify-content: center !important; overflow: hidden !important;\r\n}\r\n.e621x-thumb picture { display: flex; width: 100%; height: 100%; align-items: center; justify-content: center; overflow: hidden; }\r\n.e621x-thumb .thm-img-thumb { width: 100%; height: 100%; object-fit: var(--e621x-fit, cover); object-position: center; display: block; }\r\n.e621x-thumb .thm-desc {\r\n  width: 100% !important; max-width: 100% !important; box-sizing: border-box !important;\r\n  margin: 0 !important; align-self: stretch !important; flex-shrink: 0 !important;\r\n  border-radius: 0 0 4px 4px !important;\r\n}\r\n.e621x-pin {\r\n  position: absolute; left: 50%; transform: translateX(-50%);\r\n  width: 18px; height: 18px; border-radius: 50%; box-sizing: border-box;\r\n  background: #152f56; border: 2px solid #3b6aa0; color: #fff;\r\n  font-size: 10px; font-weight: bold; display: flex; align-items: center; justify-content: center;\r\n  z-index: 10; pointer-events: none;\r\n}\r\n.e621x-pin--top { top: -16px; }\r\n.e621x-pin--bottom { bottom: -16px; }\r\n\r\n/* ===== modals (tree & stats) ===== */\r\n.e621x-tree-overlay,\r\n.e621x-stats-overlay {\r\n  position: fixed;\r\n  inset: 0;\r\n  background: rgba(0, 0, 0, 0.75);\r\n  z-index: 1000000;\r\n  backdrop-filter: blur(2px);\r\n  display: flex;\r\n  align-items: center;\r\n  justify-content: center;\r\n}\r\n.e621x-tree-dialog,\r\n.e621x-stats-dialog {\r\n  position: fixed !important;\r\n  inset: 40px;\r\n  margin: 0;\r\n  padding: 0;\r\n  background: var(--color-section, #152f56);\r\n  border: 1px solid var(--color-section-border, #2a4c7e);\r\n  border-radius: 4px;\r\n  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8);\r\n  z-index: 1000001;\r\n  display: flex;\r\n  flex-direction: column;\r\n  overflow: hidden;\r\n  box-sizing: border-box;\r\n}\r\n.e621x-tree-titlebar,\r\n.e621x-stats-header {\r\n  display: flex;\r\n  justify-content: space-between;\r\n  align-items: center;\r\n  padding: 8px 16px;\r\n  background: #0a1b32;\r\n  border-bottom: 1px solid var(--color-section-border, #2a4c7e);\r\n}\r\n.e621x-tree-toolbar { display: flex; gap: 8px; align-items: center; }\r\n.e621x-tree-close,\r\n.e621x-modal-close {\r\n  font-size: 20px;\r\n  line-height: 1;\r\n  padding: 2px 8px;\r\n  cursor: pointer;\r\n}\r\n.e621x-tree-content { flex: 1; overflow: auto; position: relative; padding: 0; width: 100%; box-sizing: border-box; }\r\n.e621x-tree-message { margin: 40px auto; text-align: center; color: var(--e621x-text-muted); }\r\n.e621x-tree-message--error { color: #ff5555; }\r\n.e621x-tree { position: relative; display: flex; flex-direction: column; align-items: center; width: 100%; min-width: 100%; margin: 0 auto; padding: 30px 24px 0; box-sizing: border-box; }\r\n.e621x-tree-lines { position: absolute; top: 0; left: 0; pointer-events: none; z-index: 1; overflow: visible; }\r\n.e621x-tree-line { stroke: rgba(255, 255, 255, 0.22); stroke-width: 1.5; fill: none; transition: stroke 0.15s ease, stroke-width 0.15s ease, opacity 0.15s ease; }\r\n.e621x-tree-line.is-active { stroke: #3b82f6; stroke-width: 2.5; }\r\n.e621x-tree-line.is-dim { opacity: 0.12; }\r\n.e621x-tree-tier { display: flex; flex-direction: column; align-items: center; width: 100%; max-width: 100%; margin-bottom: 50px; position: relative; z-index: 2; box-sizing: border-box; }\r\n.e621x-tree-divider { display: flex; align-items: center; width: 100%; margin-bottom: 24px; user-select: none; }\r\n.e621x-tree-divider-line { flex: 1; height: 1px; background: rgba(255, 255, 255, 0.08); }\r\n.e621x-tree-divider-label {\r\n  padding: 2px 14px;\r\n  margin: 0 16px;\r\n  font-size: 10px;\r\n  font-weight: 700;\r\n  letter-spacing: 1.2px;\r\n  text-transform: uppercase;\r\n  color: var(--e621x-text-muted);\r\n  background: #0c1a2f;\r\n  border: 1px solid var(--e621x-border-subtle);\r\n  border-radius: 10px;\r\n}\r\n.e621x-tree-cards { display: flex; flex-flow: row wrap; justify-content: center; align-items: flex-start; gap: 36px 24px; width: 100%; max-width: 100%; box-sizing: border-box; }\r\n.e621x-tree-spacer { width: 100%; height: 60px; flex-shrink: 0; pointer-events: none; }\r\n\r\n/* ===== \"show post tree\" button / notices ===== */\r\n.e621x-notice-row { display: flex !important; align-items: center !important; flex-wrap: wrap !important; gap: 8px !important; }\r\n.e621x-notice-inline { display: inline-flex !important; align-items: center !important; gap: 6px !important; min-height: 32px !important; line-height: normal !important; margin: 0 !important; vertical-align: middle !important; }\r\n.e621x-tree-btn { margin-left: 8px; vertical-align: middle; }\r\n\r\n/* ===== Post Mode Background for Extension Tag Script ===== */\r\n#page[data-mode-menu=\"tag-script-ext\"] .content {\r\n  background-color: #402769 !important;\r\n}\r\n\r\n/* ===== tag script panel ===== */\r\n#e621x-tag-script-ui { display: none; margin-top: 0.5em; flex-direction: column; gap: 6px; }\r\n#e621x-tag-script-ui.is-visible { display: flex; }\r\n.e621x-ts-input { width: 100%; min-width: 0; box-sizing: border-box; font-size: 12px; padding: 4px 6px; }\r\n.e621x-ts-grow { flex: 1 1 0; min-width: 0; width: auto; }\r\n.e621x-ts-all { padding: 4px 10px; font-size: 12px; cursor: pointer; flex-shrink: 0; }\r\n.e621x-ts-btn { padding: 4px 6px; font-size: 12px; cursor: pointer; white-space: nowrap; flex-shrink: 0; }\r\n.e621x-ts-row { display: flex; gap: 4px; align-items: center; width: 100%; box-sizing: border-box; }\r\n.e621x-ts-row--spread { justify-content: space-between; padding: 0px 0; font-size: 11px; }\r\n.e621x-ts-label { display: flex; align-items: center; gap: 6px; cursor: pointer; user-select: none; color: var(--e621x-text-muted); }\r\n\r\n/* ===== Hover Zoom ===== */\r\n.e621x-zoom {\r\n  position: fixed;\r\n  z-index: 10000002;\r\n  pointer-events: none;\r\n  padding: 0 !important;\r\n  margin: 0 !important;\r\n  line-height: 0 !important;\r\n  font-size: 0 !important;\r\n  border: 1px solid rgba(255, 255, 255, 0.45);\r\n  background: transparent !important;\r\n  border-radius: 4px;\r\n  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.9);\r\n  overflow: hidden;\r\n  box-sizing: content-box !important;\r\n  display: block;\r\n}\r\n\r\n.e621x-zoom.is-hidden {\r\n  display: none !important;\r\n}\r\n\r\n.e621x-zoom-media {\r\n  display: block !important;\r\n  margin: 0 !important;\r\n  padding: 0 !important;\r\n  border: none !important;\r\n  outline: none !important;\r\n}\r\n\r\n/* ===== Queued Tag Scripts (3px Clean Yellow Outline outside thumbnail) ===== */\r\n.e621x-thumb-queued {\r\n  outline: 3px solid #ffff00 !important;\r\n  outline-offset: 0 !important;\r\n  box-shadow: none !important;\r\n  position: relative !important;\r\n  z-index: 5 !important;\r\n}\r\n\r\n/* ===== Successfully Updated Tag Scripts (3px Clean Green Outline) ===== */\r\n.e621x-thumb-updated {\r\n  outline: 3px solid #22c55e !important;\r\n  outline-offset: 0 !important;\r\n  box-shadow: none !important;\r\n  position: relative !important;\r\n  z-index: 5 !important;\r\n}\r\n\r\n/* ===== Locked Tag Scripts (3px Clean Red Outline) ===== */\r\n.e621x-thumb-locked {\r\n  outline: 3px solid #ef4444 !important;\r\n  outline-offset: 0 !important;\r\n  box-shadow: none !important;\r\n  position: relative !important;\r\n  z-index: 5 !important;\r\n}\r\n\r\n.e621x-ts-queue-link {\r\n  font-size: 11px;\r\n  color: #ffff00 !important;\r\n  font-weight: bold;\r\n  text-decoration: underline;\r\n  margin-left: auto;\r\n  margin-right: 8px;\r\n}\r\n.e621x-ts-queue-link:hover {\r\n  color: #ffffff !important;\r\n}\r\n\r\n/* ===== /posts/timeouted page ===== */\r\n.e621x-queue-page {\r\n  width: 100%;\r\n  max-width: 1600px;\r\n  margin: 20px auto;\r\n  padding: 0 20px 60px;\r\n  box-sizing: border-box;\r\n}\r\n\r\n.e621x-queue-header {\r\n  background: var(--color-section, #152f56);\r\n  border: 1px solid var(--color-section-border, #2a4c7e);\r\n  border-radius: 4px;\r\n  padding: 16px 20px;\r\n  margin-bottom: 24px;\r\n  display: flex;\r\n  flex-wrap: wrap;\r\n  justify-content: space-between;\r\n  align-items: center;\r\n  gap: 16px;\r\n}\r\n\r\n.e621x-queue-title-area h2 {\r\n  margin: 0 0 4px 0;\r\n  font-size: 18px;\r\n  color: #ffffff;\r\n  display: flex;\r\n  align-items: center;\r\n  gap: 10px;\r\n}\r\n\r\n.e621x-queue-badge {\r\n  background: #ffff00;\r\n  color: #000000;\r\n  font-size: 11px;\r\n  font-weight: 700;\r\n  padding: 2px 8px;\r\n  border-radius: 10px;\r\n}\r\n\r\n.e621x-queue-subtitle {\r\n  font-size: 12px;\r\n  color: var(--e621x-text-muted);\r\n}\r\n\r\n.e621x-queue-actions {\r\n  display: flex;\r\n  gap: 10px;\r\n  align-items: center;\r\n}\r\n\r\n.e621x-queue-status-pill {\r\n  font-size: 12px;\r\n  padding: 6px 12px;\r\n  background: #0a1b32;\r\n  border: 1px solid var(--e621x-border-subtle);\r\n  border-radius: 4px;\r\n  color: #ffffff;\r\n}\r\n.e621x-queue-status-pill.is-timeout {\r\n  border-color: #eab308;\r\n  color: #fef08a;\r\n}\r\n.e621x-queue-status-pill.is-ready {\r\n  border-color: #22c55e;\r\n  color: #86efac;\r\n}\r\n\r\n.e621x-queue-card-wrap {\r\n  position: relative;\r\n  display: flex;\r\n  flex-direction: column;\r\n  align-items: center;\r\n  gap: 6px;\r\n}\r\n\r\n.e621x-queue-card-meta {\r\n  width: var(--e621x-w, 160px);\r\n  background: #0a1b32;\r\n  border: 1px solid var(--e621x-border-subtle);\r\n  border-radius: 4px;\r\n  padding: 6px 8px;\r\n  box-sizing: border-box;\r\n  font-size: 11px;\r\n  color: #ffffff;\r\n  display: flex;\r\n  flex-direction: column;\r\n  gap: 4px;\r\n}\r\n\r\n.e621x-queue-diff {\r\n  word-break: break-all;\r\n  font-family: monospace;\r\n  font-size: 10px;\r\n  color: #fef08a;\r\n  max-height: 48px;\r\n  overflow-y: auto;\r\n}\r\n\r\n.e621x-queue-card-actions {\r\n  display: flex;\r\n  justify-content: space-between;\r\n  align-items: center;\r\n  margin-top: 2px;\r\n}\r\n\r\n.e621x-queue-remove-btn {\r\n  background: transparent;\r\n  border: 1px solid #ef4444;\r\n  color: #ef4444;\r\n  font-size: 10px;\r\n  padding: 2px 6px;\r\n  border-radius: 2px;\r\n  cursor: pointer;\r\n  transition: all 0.15s;\r\n}\r\n.e621x-queue-remove-btn:hover {\r\n  background: #ef4444;\r\n  color: #ffffff;\r\n}\r\n\r\n.e621x-queue-empty {\r\n  text-align: center;\r\n  padding: 60px 20px;\r\n  background: var(--color-section, #152f56);\r\n  border: 1px solid var(--color-section-border, #2a4c7e);\r\n  border-radius: 4px;\r\n  color: var(--e621x-text-muted);\r\n}\r\n.e621x-queue-empty h3 {\r\n  color: #ffffff;\r\n  margin-bottom: 8px;\r\n}\r\n\r\n.hidden {\r\n  display: none !important;\r\n}\r\n\r\n/* ===== Tag Script Ctrl Preview Tooltip ===== */\r\n.e621x-ts-preview {\r\n  position: fixed;\r\n  z-index: 10000005;\r\n  pointer-events: none;\r\n  background: #000000;\r\n  border: 1px solid #ffffff;\r\n  border-radius: 2px;\r\n  padding: 8px 12px;\r\n  color: #ffffff;\r\n  font-family: -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif;\r\n  font-size: 13px;\r\n  line-height: 1.5;\r\n  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.85);\r\n  white-space: nowrap;\r\n  display: flex;\r\n  flex-direction: column;\r\n  gap: 2px;\r\n}\r\n\r\n.e621x-ts-preview.is-hidden {\r\n  display: none !important;\r\n}\r\n\r\n.e621x-ts-preview-line {\r\n  display: block;\r\n}\r\n\r\n.e621x-ts-preview-bullet {\r\n  color: #ffffff;\r\n  margin-right: 6px;\r\n  user-select: none;\r\n}\r\n\r\n/* Tag type colors matching e621 categories */\r\n.e621x-tag-type-0, .e621x-tag-type-general { color: #7eb3e6; }\r\n.e621x-tag-type-1, .e621x-tag-type-artist { color: #f2ac08; }\r\n.e621x-tag-type-2, .e621x-tag-type-contributor { color: #00aa00; }\r\n.e621x-tag-type-3, .e621x-tag-type-copyright { color: #dd00aa; }\r\n.e621x-tag-type-4, .e621x-tag-type-character { color: #00aa00; }\r\n.e621x-tag-type-5, .e621x-tag-type-species { color: #ed5d1f; }\r\n.e621x-tag-type-6, .e621x-tag-type-invalid { color: #ff3333; }\r\n.e621x-tag-type-7, .e621x-tag-type-meta { color: #ffffff; }\r\n.e621x-tag-type-8, .e621x-tag-type-lore { color: #2e8b57; }\r\n.e621x-tag-type-command { color: #fef08a; }\r\n.e621x-tag-type-prefix { color: var(--e621x-text-muted); }\r\n\r\n/* ===== Specific Post Edits Filter ===== */\r\n.e621x-specific-edits-wrapper {\r\n  margin-top: 10px;\r\n  width: 100%;\r\n  display: flex;\r\n  flex-direction: column;\r\n  align-items: center;\r\n  text-align: center;\r\n}\r\n\r\n.e621x-specific-edits-trigger {\r\n  font-size: 11px;\r\n  color: #ffff00 !important;\r\n  font-weight: bold;\r\n  text-decoration: underline;\r\n  cursor: pointer;\r\n  display: inline-block;\r\n  text-align: center;\r\n  margin: 6px auto;\r\n  user-select: none;\r\n  transition: color 0.15s ease;\r\n}\r\n\r\n.e621x-specific-edits-trigger:hover {\r\n  color: #ffffff !important;\r\n}\r\n\r\n.e621x-specific-edits-panel {\r\n  background: var(--color-section, #152f56);\r\n  border: 1px solid var(--color-section-border, #2a4c7e);\r\n  border-radius: 4px;\r\n  padding: 12px 14px;\r\n  margin: 8px auto 0 auto;\r\n  width: 100%;\r\n  max-width: 480px;\r\n  box-sizing: border-box;\r\n  display: flex;\r\n  flex-direction: column;\r\n  gap: 10px;\r\n  font-size: 12px;\r\n  text-align: left;\r\n}\r\n\r\n.e621x-specific-edits-panel.is-hidden {\r\n  display: none !important;\r\n}\r\n\r\n.e621x-specific-edits-header {\r\n  display: flex;\r\n  justify-content: space-between;\r\n  align-items: center;\r\n  border-bottom: 1px solid rgba(255, 255, 255, 0.12);\r\n  padding-bottom: 6px;\r\n}\r\n\r\n.e621x-specific-edits-title {\r\n  font-weight: bold;\r\n  color: #ffffff;\r\n  font-size: 12px;\r\n  letter-spacing: 0.3px;\r\n}\r\n\r\n.e621x-specific-edits-close {\r\n  background: transparent;\r\n  border: none;\r\n  color: var(--e621x-text-muted);\r\n  font-size: 16px;\r\n  line-height: 1;\r\n  cursor: pointer;\r\n  padding: 0 4px;\r\n}\r\n\r\n.e621x-specific-edits-close:hover {\r\n  color: #ffffff;\r\n}\r\n\r\n.e621x-specific-edits-fields {\r\n  display: flex;\r\n  flex-direction: column;\r\n  gap: 8px;\r\n}\r\n\r\n.e621x-specific-edits-field {\r\n  display: flex;\r\n  flex-direction: column;\r\n  gap: 3px;\r\n}\r\n\r\n.e621x-specific-edits-field label {\r\n  font-size: 11px;\r\n  color: var(--e621x-text-muted);\r\n  font-weight: 600;\r\n}\r\n\r\n.e621x-specific-edits-input {\r\n  width: 100%;\r\n  box-sizing: border-box;\r\n  font-size: 12px;\r\n  padding: 6px 8px;\r\n  background-color: #ffffff !important;\r\n  color: #000000 !important;\r\n  border: 1px solid #cccccc;\r\n  border-radius: 2px;\r\n  outline: none;\r\n  transition: background-color 0.15s ease, border-color 0.15s ease;\r\n}\r\n\r\n.e621x-specific-edits-input::placeholder {\r\n  color: #777777 !important;\r\n}\r\n\r\n.e621x-specific-edits-input:focus {\r\n  background-color: #ffffcc !important;\r\n  border-color: #777777 !important;\r\n  outline: none !important;\r\n  color: #000000 !important;\r\n}\r\n\r\n.e621x-specific-edits-actions {\r\n  display: flex;\r\n  gap: 6px;\r\n  align-items: center;\r\n  flex-wrap: wrap;\r\n  margin-top: 4px;\r\n}\r\n\r\n.e621x-specific-edits-status {\r\n  font-size: 11px;\r\n  color: #fef08a;\r\n  background: #0a1b32;\r\n  border: 1px solid var(--e621x-border-subtle);\r\n  border-radius: 3px;\r\n  padding: 6px 10px;\r\n  line-height: 1.4;\r\n  word-break: break-word;\r\n}\r\n\r\n.e621x-specific-edits-status.is-error {\r\n  color: #ff6b6b;\r\n  border-color: #7f1d1d;\r\n}\r\n\r\n.e621x-specific-edits-status a {\r\n  color: #ffff00;\r\n  text-decoration: underline;\r\n  margin-left: 4px;\r\n  font-weight: 600;\r\n}\r\n\r\n/* ===== Tag Update Statistics Modal & Table ===== */\r\n.e621x-specific-edits-triggers-row {\r\n  display: flex;\r\n  gap: 10px;\r\n  align-items: center;\r\n  justify-content: center;\r\n  margin: 6px auto;\r\n}\r\n\r\n.e621x-trigger-sep {\r\n  color: var(--e621x-text-muted);\r\n  font-size: 13px;\r\n  user-select: none;\r\n}\r\n\r\n.e621x-stats-title {\r\n  font-size: 15px;\r\n  font-weight: 700;\r\n  color: #ffffff;\r\n  letter-spacing: 0.4px;\r\n}\r\n\r\n/* Progress Box */\r\n.e621x-stats-progress-box {\r\n  padding: 30px 24px;\r\n  display: flex;\r\n  flex-direction: column;\r\n  align-items: center;\r\n  gap: 16px;\r\n  background: rgba(10, 27, 50, 0.5);\r\n}\r\n\r\n.e621x-stats-progress-text {\r\n  font-size: 14px;\r\n  color: #fef08a;\r\n  font-weight: 600;\r\n  text-align: center;\r\n}\r\n\r\n.e621x-stats-progress-track {\r\n  width: 100%;\r\n  max-width: 500px;\r\n  height: 8px;\r\n  background: #0a1b32;\r\n  border: 1px solid var(--e621x-border-subtle);\r\n  border-radius: 4px;\r\n  overflow: hidden;\r\n}\r\n\r\n.e621x-stats-progress-fill {\r\n  height: 100%;\r\n  width: 0%;\r\n  background: #3b82f6;\r\n  transition: width 0.25s ease;\r\n}\r\n\r\n.e621x-stats-progress-actions {\r\n  display: flex;\r\n  gap: 12px;\r\n}\r\n\r\n/* Summary Bar */\r\n.e621x-stats-summary-bar {\r\n  display: grid;\r\n  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));\r\n  gap: 10px;\r\n  padding: 12px 18px;\r\n  background: #0e223d;\r\n  border-bottom: 1px solid var(--color-section-border, #2a4c7e);\r\n}\r\n\r\n.e621x-stats-summary-card {\r\n  display: flex;\r\n  flex-direction: column;\r\n  align-items: center;\r\n  justify-content: center;\r\n  background: #0a1b32;\r\n  border: 1px solid var(--e621x-border-subtle);\r\n  border-radius: 4px;\r\n  padding: 8px 10px;\r\n  text-align: center;\r\n}\r\n\r\n.e621x-stats-summary-num {\r\n  font-size: 18px;\r\n  font-weight: 700;\r\n  color: #ffffff;\r\n}\r\n\r\n.e621x-stats-summary-lbl {\r\n  font-size: 10px;\r\n  text-transform: uppercase;\r\n  color: var(--e621x-text-muted);\r\n  letter-spacing: 0.8px;\r\n  margin-top: 2px;\r\n}\r\n\r\n.e621x-color-add {\r\n  color: #22c55e !important;\r\n}\r\n\r\n.e621x-color-rem {\r\n  color: #ef4444 !important;\r\n}\r\n\r\n/* Toolbar */\r\n.e621x-stats-toolbar {\r\n  display: flex;\r\n  flex-wrap: wrap;\r\n  justify-content: space-between;\r\n  align-items: center;\r\n  gap: 10px;\r\n  padding: 10px 18px;\r\n  background: #0c1c30;\r\n  border-bottom: 1px solid var(--e621x-border-subtle);\r\n}\r\n\r\n.e621x-stats-toolbar-group {\r\n  display: flex;\r\n  align-items: center;\r\n  gap: 8px;\r\n  flex-wrap: wrap;\r\n}\r\n\r\n.e621x-stats-search {\r\n  width: 190px;\r\n  background: #ffffff !important;\r\n  color: #000000 !important;\r\n  padding: 5px 8px;\r\n  font-size: 12px;\r\n  border-radius: 2px;\r\n}\r\n\r\n.e621x-stats-select {\r\n  padding: 5px 8px;\r\n  font-size: 12px;\r\n  background: #0a1b32;\r\n  color: #ffffff;\r\n  border: 1px solid var(--e621x-border-subtle);\r\n  border-radius: 2px;\r\n  outline: none;\r\n  cursor: pointer;\r\n}\r\n\r\n/* Table Area */\r\n.e621x-stats-table-wrap {\r\n  flex: 1;\r\n  overflow-y: auto;\r\n  padding: 0;\r\n  background: #0a1728;\r\n}\r\n\r\n.e621x-stats-table {\r\n  width: 100%;\r\n  border-collapse: collapse;\r\n  font-size: 12px;\r\n  text-align: left;\r\n}\r\n\r\n.e621x-stats-table th {\r\n  position: sticky;\r\n  top: 0;\r\n  background: #0a1b32;\r\n  color: var(--e621x-text-muted);\r\n  font-size: 11px;\r\n  text-transform: uppercase;\r\n  letter-spacing: 0.6px;\r\n  padding: 9px 14px;\r\n  border-bottom: 1px solid var(--e621x-border-subtle);\r\n  z-index: 2;\r\n}\r\n\r\n.e621x-stats-table td {\r\n  padding: 7px 14px;\r\n  border-bottom: 1px solid rgba(255, 255, 255, 0.05);\r\n  color: #ffffff;\r\n}\r\n\r\n.e621x-stats-row:hover {\r\n  background: rgba(255, 255, 255, 0.04);\r\n}\r\n\r\n.e621x-stats-tag-link {\r\n  font-weight: 600;\r\n  text-decoration: none;\r\n  display: inline-block;\r\n  transition: opacity 0.15s;\r\n}\r\n\r\n.e621x-stats-tag-link:hover {\r\n  text-decoration: underline;\r\n  opacity: 0.85;\r\n}\r\n\r\n.e621x-cat-badge {\r\n  display: inline-block;\r\n  font-size: 9px;\r\n  font-weight: 700;\r\n  text-transform: uppercase;\r\n  letter-spacing: 0.6px;\r\n  padding: 1px 6px;\r\n  border-radius: 10px;\r\n  border: 1px solid currentColor;\r\n  background: rgba(0, 0, 0, 0.3);\r\n}\r\n\r\n.e621x-cat-badge.e621x-tag-type-0,\r\n.e621x-cat-badge.e621x-tag-type-general {\r\n  color: var(--e621x-text-muted);\r\n  border-color: rgba(138, 155, 168, 0.4);\r\n}\r\n\r\n.e621x-stats-count-link {\r\n  font-weight: 700;\r\n  text-decoration: none;\r\n  cursor: pointer;\r\n}\r\n\r\n.e621x-stats-count-link:hover {\r\n  text-decoration: underline;\r\n}\r\n\r\n.e621x-stats-count-zero {\r\n  color: var(--e621x-text-muted);\r\n}\r\n\r\n.e621x-stats-date {\r\n  color: var(--e621x-text-muted);\r\n  font-family: monospace;\r\n  font-size: 11px;\r\n}\r\n\r\n.e621x-stats-empty {\r\n  text-align: center;\r\n  padding: 40px 10px;\r\n  color: var(--e621x-text-muted);\r\n  font-size: 13px;\r\n}\r\n\r\n/* Pagination Bar */\r\n.e621x-stats-pagination {\r\n  display: flex;\r\n  justify-content: space-between;\r\n  align-items: center;\r\n  padding: 8px 18px;\r\n  background: #0a1b32;\r\n  border-top: 1px solid var(--e621x-border-subtle);\r\n}\r\n\r\n.e621x-stats-page-info {\r\n  font-size: 11px;\r\n  color: var(--e621x-text-muted);\r\n}\r\n\r\n.e621x-stats-pagination-buttons {\r\n  display: flex;\r\n  gap: 8px;\r\n}\r\n\r\n.hidden,\r\n.e621x-stats-progress-box.hidden {\r\n  display: none !important;\r\n}\r\n\r\n/* ===== Staff AI Heuristics ===== */\r\n.e621x-ai-row {\r\n  margin-top: 6px !important;\r\n  display: flex !important;\r\n  flex-direction: column !important;\r\n  gap: 4px !important;\r\n}\r\n\r\n.e621x-ai-label {\r\n  font-weight: 600;\r\n  color: var(--e621x-text-muted);\r\n}\r\n\r\n.e621x-ai-badge {\r\n  display: inline-block;\r\n  padding: 2px 8px;\r\n  border-radius: 4px;\r\n  font-size: 11px;\r\n  font-weight: bold;\r\n  letter-spacing: 0.3px;\r\n  width: fit-content;\r\n}\r\n\r\n.e621x-ai-badge--loading {\r\n  background: #334155;\r\n  color: var(--e621x-text-muted);\r\n}\r\n\r\n.e621x-ai-badge--clean {\r\n  background: rgba(34, 197, 94, 0.15);\r\n  border: 1px solid #22c55e;\r\n  color: #86efac;\r\n}\r\n\r\n.e621x-ai-badge--warning {\r\n  background: rgba(234, 179, 8, 0.15);\r\n  border: 1px solid #eab308;\r\n  color: #fef08a;\r\n}\r\n\r\n.e621x-ai-badge--danger {\r\n  background: rgba(239, 68, 68, 0.2);\r\n  border: 1px solid #ef4444;\r\n  color: #fca5a5;\r\n  animation: pulse-danger 2s infinite ease-in-out;\r\n}\r\n\r\n.e621x-ai-badge--flagged {\r\n  background: rgba(138, 155, 168, 0.15);\r\n  border: 1px solid var(--e621x-text-muted);\r\n  color: #d1d5db;\r\n}\r\n\r\n@keyframes pulse-danger {\r\n  0%, 100% { opacity: 1; }\r\n  50% { opacity: 0.8; }\r\n}\r\n\r\n.e621x-ai-reasons {\r\n  font-size: 10px;\r\n  color: var(--e621x-text-muted);\r\n  word-break: break-word;\r\n  line-height: 1.3;\r\n}\r\n\r\n.e621x-ai-actions {\r\n  display: flex;\r\n  gap: 6px;\r\n  margin-top: 4px;\r\n}\r\n\r\n.e621x-ai-raw {\r\n  max-height: 140px;\r\n  overflow-y: auto;\r\n  background: #0a1b32;\r\n  border: 1px solid var(--e621x-border-subtle);\r\n  border-radius: 3px;\r\n  padding: 6px;\r\n  font-size: 9px;\r\n  color: var(--e621x-text-muted);\r\n  white-space: pre-wrap;\r\n  word-break: break-all;\r\n}"};
+	const extensionCssData = {    "styles/extras.css": ":root {\r\n  --e621x-text-muted: #8a9ba8;\r\n  --e621x-border-subtle: #24416b;\r\n}\r\n\r\n/* ===== toast queue & items ===== */\r\n.e621x-toast-container {\r\n  position: fixed;\r\n  bottom: 24px;\r\n  right: 24px;\r\n  z-index: 999999;\r\n  display: flex;\r\n  flex-direction: column-reverse;\r\n  gap: 8px;\r\n  pointer-events: none;\r\n}\r\n.e621x-toast {\r\n  position: relative;\r\n  background: #000;\r\n  color: #fff;\r\n  border: 1px solid #444;\r\n  padding: 10px 16px;\r\n  font: 12px/1.4 -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif;\r\n  letter-spacing: 0.3px;\r\n  pointer-events: auto;\r\n  transition: opacity 0.3s ease, transform 0.3s ease;\r\n  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.6);\r\n  max-width: 380px;\r\n  word-break: break-word;\r\n}\r\n.e621x-toast--error {\r\n  background: #1a1a1a;\r\n  border-color: #ff4444;\r\n}\r\n.e621x-toast.is-hiding {\r\n  opacity: 0;\r\n  transform: translateY(6px);\r\n}\r\n\r\n/* ===== button modifiers ===== */\r\n.st-button--sm {\r\n  padding: 2px 8px !important;\r\n  font-size: 11px !important;\r\n  line-height: 1.4 !important;\r\n  cursor: pointer;\r\n  white-space: nowrap;\r\n}\r\n\r\n/* ===== thumbnail card (size/fit come from --e621x-* variables set on the container) ===== */\r\n.e621x-thumb {\r\n  margin: 0 !important; float: none !important; align-self: center !important;\r\n  width: var(--e621x-w, 160px) !important; height: var(--e621x-h, 210px) !important;\r\n  background: var(--color-section, #152f56) !important;\r\n  display: flex !important; flex-direction: column !important;\r\n  position: relative !important; overflow: visible !important;\r\n  z-index: 2; box-sizing: border-box !important;\r\n  transition: transform 0.15s ease, box-shadow 0.15s ease;\r\n}\r\n.e621x-thumb:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0, 0, 0, 0.6); }\r\n.e621x-thumb .thm-link {\r\n  flex: 1 1 auto !important; width: 100% !important; min-height: 0 !important;\r\n  position: relative !important; display: flex !important;\r\n  align-items: center !important; justify-content: center !important; overflow: hidden !important;\r\n}\r\n.e621x-thumb picture { display: flex; width: 100%; height: 100%; align-items: center; justify-content: center; overflow: hidden; }\r\n.e621x-thumb .thm-img-thumb { width: 100%; height: 100%; object-fit: var(--e621x-fit, cover); object-position: center; display: block; }\r\n.e621x-thumb .thm-desc {\r\n  width: 100% !important; max-width: 100% !important; box-sizing: border-box !important;\r\n  margin: 0 !important; align-self: stretch !important; flex-shrink: 0 !important;\r\n  border-radius: 0 0 4px 4px !important;\r\n}\r\n.e621x-pin {\r\n  position: absolute; left: 50%; transform: translateX(-50%);\r\n  width: 18px; height: 18px; border-radius: 50%; box-sizing: border-box;\r\n  background: #152f56; border: 2px solid #3b6aa0; color: #fff;\r\n  font-size: 10px; font-weight: bold; display: flex; align-items: center; justify-content: center;\r\n  z-index: 10; pointer-events: none;\r\n}\r\n.e621x-pin--top { top: -16px; }\r\n.e621x-pin--bottom { bottom: -16px; }\r\n\r\n/* ===== modals (tree & stats) ===== */\r\n.e621x-tree-overlay,\r\n.e621x-stats-overlay {\r\n  position: fixed;\r\n  inset: 0;\r\n  background: rgba(0, 0, 0, 0.75);\r\n  z-index: 1000000;\r\n  backdrop-filter: blur(2px);\r\n  display: flex;\r\n  align-items: center;\r\n  justify-content: center;\r\n}\r\n.e621x-tree-dialog,\r\n.e621x-stats-dialog {\r\n  position: fixed !important;\r\n  inset: 40px;\r\n  margin: 0;\r\n  padding: 0;\r\n  background: var(--color-section, #152f56);\r\n  border: 1px solid var(--color-section-border, #2a4c7e);\r\n  border-radius: 4px;\r\n  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8);\r\n  z-index: 1000001;\r\n  display: flex;\r\n  flex-direction: column;\r\n  overflow: hidden;\r\n  box-sizing: border-box;\r\n}\r\n.e621x-tree-titlebar,\r\n.e621x-stats-header {\r\n  display: flex;\r\n  justify-content: space-between;\r\n  align-items: center;\r\n  padding: 8px 16px;\r\n  background: #0a1b32;\r\n  border-bottom: 1px solid var(--color-section-border, #2a4c7e);\r\n}\r\n.e621x-tree-toolbar { display: flex; gap: 8px; align-items: center; }\r\n.e621x-tree-close,\r\n.e621x-modal-close {\r\n  font-size: 20px;\r\n  line-height: 1;\r\n  padding: 2px 8px;\r\n  cursor: pointer;\r\n}\r\n.e621x-tree-content { flex: 1; overflow: auto; position: relative; padding: 0; width: 100%; box-sizing: border-box; }\r\n.e621x-tree-message { margin: 40px auto; text-align: center; color: var(--e621x-text-muted); }\r\n.e621x-tree-message--error { color: #ff5555; }\r\n.e621x-tree { position: relative; display: flex; flex-direction: column; align-items: center; width: 100%; min-width: 100%; margin: 0 auto; padding: 30px 24px 0; box-sizing: border-box; }\r\n.e621x-tree-lines { position: absolute; top: 0; left: 0; pointer-events: none; z-index: 1; overflow: visible; }\r\n.e621x-tree-line { stroke: rgba(255, 255, 255, 0.22); stroke-width: 1.5; fill: none; transition: stroke 0.15s ease, stroke-width 0.15s ease, opacity 0.15s ease; }\r\n.e621x-tree-line.is-active { stroke: #3b82f6; stroke-width: 2.5; }\r\n.e621x-tree-line.is-dim { opacity: 0.12; }\r\n.e621x-tree-tier { display: flex; flex-direction: column; align-items: center; width: 100%; max-width: 100%; margin-bottom: 50px; position: relative; z-index: 2; box-sizing: border-box; }\r\n.e621x-tree-divider { display: flex; align-items: center; width: 100%; margin-bottom: 24px; user-select: none; }\r\n.e621x-tree-divider-line { flex: 1; height: 1px; background: rgba(255, 255, 255, 0.08); }\r\n.e621x-tree-divider-label {\r\n  padding: 2px 14px;\r\n  margin: 0 16px;\r\n  font-size: 10px;\r\n  font-weight: 700;\r\n  letter-spacing: 1.2px;\r\n  text-transform: uppercase;\r\n  color: var(--e621x-text-muted);\r\n  background: #0c1a2f;\r\n  border: 1px solid var(--e621x-border-subtle);\r\n  border-radius: 10px;\r\n}\r\n.e621x-tree-cards { display: flex; flex-flow: row wrap; justify-content: center; align-items: flex-start; gap: 36px 24px; width: 100%; max-width: 100%; box-sizing: border-box; }\r\n.e621x-tree-spacer { width: 100%; height: 60px; flex-shrink: 0; pointer-events: none; }\r\n\r\n/* ===== \"show post tree\" button / notices ===== */\r\n.e621x-notice-row { display: flex !important; align-items: center !important; flex-wrap: wrap !important; gap: 8px !important; }\r\n.e621x-notice-inline { display: inline-flex !important; align-items: center !important; gap: 6px !important; min-height: 32px !important; line-height: normal !important; margin: 0 !important; vertical-align: middle !important; }\r\n.e621x-tree-btn { margin-left: 8px; vertical-align: middle; }\r\n\r\n/* ===== Post Mode Background for Extension Tag Script ===== */\r\n#page[data-mode-menu=\"tag-script-ext\"] .content {\r\n  background-color: #402769 !important;\r\n}\r\n\r\n/* ===== tag script panel ===== */\r\n#e621x-tag-script-ui { display: none; margin-top: 0.5em; flex-direction: column; gap: 6px; }\r\n#e621x-tag-script-ui.is-visible { display: flex; }\r\n.e621x-ts-input { width: 100%; min-width: 0; box-sizing: border-box; font-size: 12px; padding: 4px 6px; }\r\n.e621x-ts-grow { flex: 1 1 0; min-width: 0; width: auto; }\r\n.e621x-ts-all { padding: 4px 10px; font-size: 12px; cursor: pointer; flex-shrink: 0; }\r\n.e621x-ts-btn { padding: 4px 6px; font-size: 12px; cursor: pointer; white-space: nowrap; flex-shrink: 0; }\r\n.e621x-ts-row { display: flex; gap: 4px; align-items: center; width: 100%; box-sizing: border-box; }\r\n.e621x-ts-row--spread { justify-content: space-between; padding: 0px 0; font-size: 11px; }\r\n.e621x-ts-label { display: flex; align-items: center; gap: 6px; cursor: pointer; user-select: none; color: var(--e621x-text-muted); }\r\n\r\n/* ===== Hover Zoom ===== */\r\n.e621x-zoom {\r\n  position: fixed;\r\n  z-index: 10000002;\r\n  pointer-events: none;\r\n  padding: 0 !important;\r\n  margin: 0 !important;\r\n  line-height: 0 !important;\r\n  font-size: 0 !important;\r\n  border: 1px solid rgba(255, 255, 255, 0.45);\r\n  background: transparent !important;\r\n  border-radius: 4px;\r\n  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.9);\r\n  overflow: hidden;\r\n  box-sizing: content-box !important;\r\n  display: block;\r\n}\r\n\r\n.e621x-zoom.is-hidden {\r\n  display: none !important;\r\n}\r\n\r\n.e621x-zoom-media {\r\n  display: block !important;\r\n  margin: 0 !important;\r\n  padding: 0 !important;\r\n  border: none !important;\r\n  outline: none !important;\r\n}\r\n\r\n/* ===== Queued Tag Scripts (3px Clean Yellow Outline outside thumbnail) ===== */\r\n.e621x-thumb-queued {\r\n  outline: 3px solid #ffff00 !important;\r\n  outline-offset: 0 !important;\r\n  box-shadow: none !important;\r\n  position: relative !important;\r\n  z-index: 5 !important;\r\n}\r\n\r\n/* ===== Successfully Updated Tag Scripts (3px Clean Green Outline) ===== */\r\n.e621x-thumb-updated {\r\n  outline: 3px solid #22c55e !important;\r\n  outline-offset: 0 !important;\r\n  box-shadow: none !important;\r\n  position: relative !important;\r\n  z-index: 5 !important;\r\n}\r\n\r\n/* ===== Locked Tag Scripts (3px Clean Red Outline) ===== */\r\n.e621x-thumb-locked {\r\n  outline: 3px solid #ef4444 !important;\r\n  outline-offset: 0 !important;\r\n  box-shadow: none !important;\r\n  position: relative !important;\r\n  z-index: 5 !important;\r\n}\r\n\r\n.e621x-ts-queue-link {\r\n  font-size: 11px;\r\n  color: #ffff00 !important;\r\n  font-weight: bold;\r\n  text-decoration: underline;\r\n  margin-left: auto;\r\n  margin-right: 8px;\r\n}\r\n.e621x-ts-queue-link:hover {\r\n  color: #ffffff !important;\r\n}\r\n\r\n/* ===== /posts/timeouted page ===== */\r\n.e621x-queue-page {\r\n  width: 100%;\r\n  max-width: 1600px;\r\n  margin: 20px auto;\r\n  padding: 0 20px 60px;\r\n  box-sizing: border-box;\r\n}\r\n\r\n.e621x-queue-header {\r\n  background: var(--color-section, #152f56);\r\n  border: 1px solid var(--color-section-border, #2a4c7e);\r\n  border-radius: 4px;\r\n  padding: 16px 20px;\r\n  margin-bottom: 24px;\r\n  display: flex;\r\n  flex-wrap: wrap;\r\n  justify-content: space-between;\r\n  align-items: center;\r\n  gap: 16px;\r\n}\r\n\r\n.e621x-queue-title-area h2 {\r\n  margin: 0 0 4px 0;\r\n  font-size: 18px;\r\n  color: #ffffff;\r\n  display: flex;\r\n  align-items: center;\r\n  gap: 10px;\r\n}\r\n\r\n.e621x-queue-badge {\r\n  background: #ffff00;\r\n  color: #000000;\r\n  font-size: 11px;\r\n  font-weight: 700;\r\n  padding: 2px 8px;\r\n  border-radius: 10px;\r\n}\r\n\r\n.e621x-queue-subtitle {\r\n  font-size: 12px;\r\n  color: var(--e621x-text-muted);\r\n}\r\n\r\n.e621x-queue-actions {\r\n  display: flex;\r\n  gap: 10px;\r\n  align-items: center;\r\n}\r\n\r\n.e621x-queue-status-pill {\r\n  font-size: 12px;\r\n  padding: 6px 12px;\r\n  background: #0a1b32;\r\n  border: 1px solid var(--e621x-border-subtle);\r\n  border-radius: 4px;\r\n  color: #ffffff;\r\n}\r\n.e621x-queue-status-pill.is-timeout {\r\n  border-color: #eab308;\r\n  color: #fef08a;\r\n}\r\n.e621x-queue-status-pill.is-ready {\r\n  border-color: #22c55e;\r\n  color: #86efac;\r\n}\r\n\r\n.e621x-queue-card-wrap {\r\n  position: relative;\r\n  display: flex;\r\n  flex-direction: column;\r\n  align-items: center;\r\n  gap: 6px;\r\n}\r\n\r\n.e621x-queue-card-meta {\r\n  width: var(--e621x-w, 160px);\r\n  background: #0a1b32;\r\n  border: 1px solid var(--e621x-border-subtle);\r\n  border-radius: 4px;\r\n  padding: 6px 8px;\r\n  box-sizing: border-box;\r\n  font-size: 11px;\r\n  color: #ffffff;\r\n  display: flex;\r\n  flex-direction: column;\r\n  gap: 4px;\r\n}\r\n\r\n.e621x-queue-diff {\r\n  word-break: break-all;\r\n  font-family: monospace;\r\n  font-size: 10px;\r\n  color: #fef08a;\r\n  max-height: 48px;\r\n  overflow-y: auto;\r\n}\r\n\r\n.e621x-queue-card-actions {\r\n  display: flex;\r\n  justify-content: space-between;\r\n  align-items: center;\r\n  margin-top: 2px;\r\n}\r\n\r\n.e621x-queue-remove-btn {\r\n  background: transparent;\r\n  border: 1px solid #ef4444;\r\n  color: #ef4444;\r\n  font-size: 10px;\r\n  padding: 2px 6px;\r\n  border-radius: 2px;\r\n  cursor: pointer;\r\n  transition: all 0.15s;\r\n}\r\n.e621x-queue-remove-btn:hover {\r\n  background: #ef4444;\r\n  color: #ffffff;\r\n}\r\n\r\n.e621x-queue-empty {\r\n  text-align: center;\r\n  padding: 60px 20px;\r\n  background: var(--color-section, #152f56);\r\n  border: 1px solid var(--color-section-border, #2a4c7e);\r\n  border-radius: 4px;\r\n  color: var(--e621x-text-muted);\r\n}\r\n.e621x-queue-empty h3 {\r\n  color: #ffffff;\r\n  margin-bottom: 8px;\r\n}\r\n\r\n.hidden {\r\n  display: none !important;\r\n}\r\n\r\n/* ===== Tag Script Ctrl Preview Tooltip ===== */\r\n.e621x-ts-preview {\r\n  position: fixed;\r\n  z-index: 10000005;\r\n  pointer-events: none;\r\n  background: #000000;\r\n  border: 1px solid #ffffff;\r\n  border-radius: 2px;\r\n  padding: 8px 12px;\r\n  color: #ffffff;\r\n  font-family: -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif;\r\n  font-size: 13px;\r\n  line-height: 1.5;\r\n  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.85);\r\n  white-space: nowrap;\r\n  display: flex;\r\n  flex-direction: column;\r\n  gap: 2px;\r\n}\r\n\r\n.e621x-ts-preview.is-hidden {\r\n  display: none !important;\r\n}\r\n\r\n.e621x-ts-preview-line {\r\n  display: block;\r\n}\r\n\r\n.e621x-ts-preview-bullet {\r\n  color: #ffffff;\r\n  margin-right: 6px;\r\n  user-select: none;\r\n}\r\n\r\n/* Tag type colors matching e621 categories */\r\n.e621x-tag-type-0, .e621x-tag-type-general { color: #7eb3e6; }\r\n.e621x-tag-type-1, .e621x-tag-type-artist { color: #f2ac08; }\r\n.e621x-tag-type-2, .e621x-tag-type-contributor { color: #00aa00; }\r\n.e621x-tag-type-3, .e621x-tag-type-copyright { color: #dd00aa; }\r\n.e621x-tag-type-4, .e621x-tag-type-character { color: #00aa00; }\r\n.e621x-tag-type-5, .e621x-tag-type-species { color: #ed5d1f; }\r\n.e621x-tag-type-6, .e621x-tag-type-invalid { color: #ff3333; }\r\n.e621x-tag-type-7, .e621x-tag-type-meta { color: #ffffff; }\r\n.e621x-tag-type-8, .e621x-tag-type-lore { color: #2e8b57; }\r\n.e621x-tag-type-command { color: #fef08a; }\r\n.e621x-tag-type-prefix { color: var(--e621x-text-muted); }\r\n\r\n/* ===== Specific Post Edits Filter ===== */\r\n.e621x-specific-edits-wrapper {\r\n  margin-top: 10px;\r\n  width: 100%;\r\n  display: flex;\r\n  flex-direction: column;\r\n  align-items: center;\r\n  text-align: center;\r\n}\r\n\r\n.e621x-specific-edits-trigger {\r\n  font-size: 11px;\r\n  color: #ffff00 !important;\r\n  font-weight: bold;\r\n  text-decoration: underline;\r\n  cursor: pointer;\r\n  display: inline-block;\r\n  text-align: center;\r\n  margin: 6px auto;\r\n  user-select: none;\r\n  transition: color 0.15s ease;\r\n}\r\n\r\n.e621x-specific-edits-trigger:hover {\r\n  color: #ffffff !important;\r\n}\r\n\r\n.e621x-specific-edits-panel {\r\n  background: var(--color-section, #152f56);\r\n  border: 1px solid var(--color-section-border, #2a4c7e);\r\n  border-radius: 4px;\r\n  padding: 12px 14px;\r\n  margin: 8px auto 0 auto;\r\n  width: 100%;\r\n  max-width: 480px;\r\n  box-sizing: border-box;\r\n  display: flex;\r\n  flex-direction: column;\r\n  gap: 10px;\r\n  font-size: 12px;\r\n  text-align: left;\r\n}\r\n\r\n.e621x-specific-edits-panel.is-hidden {\r\n  display: none !important;\r\n}\r\n\r\n.e621x-specific-edits-header {\r\n  display: flex;\r\n  justify-content: space-between;\r\n  align-items: center;\r\n  border-bottom: 1px solid rgba(255, 255, 255, 0.12);\r\n  padding-bottom: 6px;\r\n}\r\n\r\n.e621x-specific-edits-title {\r\n  font-weight: bold;\r\n  color: #ffffff;\r\n  font-size: 12px;\r\n  letter-spacing: 0.3px;\r\n}\r\n\r\n.e621x-specific-edits-close {\r\n  background: transparent;\r\n  border: none;\r\n  color: var(--e621x-text-muted);\r\n  font-size: 16px;\r\n  line-height: 1;\r\n  cursor: pointer;\r\n  padding: 0 4px;\r\n}\r\n\r\n.e621x-specific-edits-close:hover {\r\n  color: #ffffff;\r\n}\r\n\r\n.e621x-specific-edits-fields {\r\n  display: flex;\r\n  flex-direction: column;\r\n  gap: 8px;\r\n}\r\n\r\n.e621x-specific-edits-field {\r\n  display: flex;\r\n  flex-direction: column;\r\n  gap: 3px;\r\n}\r\n\r\n.e621x-specific-edits-field label {\r\n  font-size: 11px;\r\n  color: var(--e621x-text-muted);\r\n  font-weight: 600;\r\n}\r\n\r\n.e621x-specific-edits-input {\r\n  width: 100%;\r\n  box-sizing: border-box;\r\n  font-size: 12px;\r\n  padding: 6px 8px;\r\n  background-color: #ffffff !important;\r\n  color: #000000 !important;\r\n  border: 1px solid #cccccc;\r\n  border-radius: 2px;\r\n  outline: none;\r\n  transition: background-color 0.15s ease, border-color 0.15s ease;\r\n}\r\n\r\n.e621x-specific-edits-input::placeholder {\r\n  color: #777777 !important;\r\n}\r\n\r\n.e621x-specific-edits-input:focus {\r\n  background-color: #ffffcc !important;\r\n  border-color: #777777 !important;\r\n  outline: none !important;\r\n  color: #000000 !important;\r\n}\r\n\r\n.e621x-specific-edits-actions {\r\n  display: flex;\r\n  gap: 6px;\r\n  align-items: center;\r\n  flex-wrap: wrap;\r\n  margin-top: 4px;\r\n}\r\n\r\n.e621x-specific-edits-status {\r\n  font-size: 11px;\r\n  color: #fef08a;\r\n  background: #0a1b32;\r\n  border: 1px solid var(--e621x-border-subtle);\r\n  border-radius: 3px;\r\n  padding: 6px 10px;\r\n  line-height: 1.4;\r\n  word-break: break-word;\r\n}\r\n\r\n.e621x-specific-edits-status.is-error {\r\n  color: #ff6b6b;\r\n  border-color: #7f1d1d;\r\n}\r\n\r\n.e621x-specific-edits-status a {\r\n  color: #ffff00;\r\n  text-decoration: underline;\r\n  margin-left: 4px;\r\n  font-weight: 600;\r\n}\r\n\r\n/* ===== Tag Update Statistics Modal & Table ===== */\r\n.e621x-specific-edits-triggers-row {\r\n  display: flex;\r\n  gap: 10px;\r\n  align-items: center;\r\n  justify-content: center;\r\n  margin: 6px auto;\r\n}\r\n\r\n.e621x-trigger-sep {\r\n  color: var(--e621x-text-muted);\r\n  font-size: 13px;\r\n  user-select: none;\r\n}\r\n\r\n.e621x-stats-title {\r\n  font-size: 15px;\r\n  font-weight: 700;\r\n  color: #ffffff;\r\n  letter-spacing: 0.4px;\r\n}\r\n\r\n/* Progress Box */\r\n.e621x-stats-progress-box {\r\n  padding: 30px 24px;\r\n  display: flex;\r\n  flex-direction: column;\r\n  align-items: center;\r\n  gap: 16px;\r\n  background: rgba(10, 27, 50, 0.5);\r\n}\r\n\r\n.e621x-stats-progress-text {\r\n  font-size: 14px;\r\n  color: #fef08a;\r\n  font-weight: 600;\r\n  text-align: center;\r\n}\r\n\r\n.e621x-stats-progress-track {\r\n  width: 100%;\r\n  max-width: 500px;\r\n  height: 8px;\r\n  background: #0a1b32;\r\n  border: 1px solid var(--e621x-border-subtle);\r\n  border-radius: 4px;\r\n  overflow: hidden;\r\n}\r\n\r\n.e621x-stats-progress-fill {\r\n  height: 100%;\r\n  width: 0%;\r\n  background: #3b82f6;\r\n  transition: width 0.25s ease;\r\n}\r\n\r\n.e621x-stats-progress-actions {\r\n  display: flex;\r\n  gap: 12px;\r\n}\r\n\r\n/* Summary Bar */\r\n.e621x-stats-summary-bar {\r\n  display: grid;\r\n  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));\r\n  gap: 10px;\r\n  padding: 12px 18px;\r\n  background: #0e223d;\r\n  border-bottom: 1px solid var(--color-section-border, #2a4c7e);\r\n}\r\n\r\n.e621x-stats-summary-card {\r\n  display: flex;\r\n  flex-direction: column;\r\n  align-items: center;\r\n  justify-content: center;\r\n  background: #0a1b32;\r\n  border: 1px solid var(--e621x-border-subtle);\r\n  border-radius: 4px;\r\n  padding: 8px 10px;\r\n  text-align: center;\r\n}\r\n\r\n.e621x-stats-summary-num {\r\n  font-size: 18px;\r\n  font-weight: 700;\r\n  color: #ffffff;\r\n}\r\n\r\n.e621x-stats-summary-lbl {\r\n  font-size: 10px;\r\n  text-transform: uppercase;\r\n  color: var(--e621x-text-muted);\r\n  letter-spacing: 0.8px;\r\n  margin-top: 2px;\r\n}\r\n\r\n.e621x-color-add {\r\n  color: #22c55e !important;\r\n}\r\n\r\n.e621x-color-rem {\r\n  color: #ef4444 !important;\r\n}\r\n\r\n/* Toolbar */\r\n.e621x-stats-toolbar {\r\n  display: flex;\r\n  flex-wrap: wrap;\r\n  justify-content: space-between;\r\n  align-items: center;\r\n  gap: 10px;\r\n  padding: 10px 18px;\r\n  background: #0c1c30;\r\n  border-bottom: 1px solid var(--e621x-border-subtle);\r\n}\r\n\r\n.e621x-stats-toolbar-group {\r\n  display: flex;\r\n  align-items: center;\r\n  gap: 8px;\r\n  flex-wrap: wrap;\r\n}\r\n\r\n.e621x-stats-search {\r\n  width: 190px;\r\n  background: #ffffff !important;\r\n  color: #000000 !important;\r\n  padding: 5px 8px;\r\n  font-size: 12px;\r\n  border-radius: 2px;\r\n}\r\n\r\n.e621x-stats-select {\r\n  padding: 5px 8px;\r\n  font-size: 12px;\r\n  background: #0a1b32;\r\n  color: #ffffff;\r\n  border: 1px solid var(--e621x-border-subtle);\r\n  border-radius: 2px;\r\n  outline: none;\r\n  cursor: pointer;\r\n}\r\n\r\n/* Table Area */\r\n.e621x-stats-table-wrap {\r\n  flex: 1;\r\n  overflow-y: auto;\r\n  padding: 0;\r\n  background: #0a1728;\r\n}\r\n\r\n.e621x-stats-table {\r\n  width: 100%;\r\n  border-collapse: collapse;\r\n  font-size: 12px;\r\n  text-align: left;\r\n}\r\n\r\n.e621x-stats-table th {\r\n  position: sticky;\r\n  top: 0;\r\n  background: #0a1b32;\r\n  color: var(--e621x-text-muted);\r\n  font-size: 11px;\r\n  text-transform: uppercase;\r\n  letter-spacing: 0.6px;\r\n  padding: 9px 14px;\r\n  border-bottom: 1px solid var(--e621x-border-subtle);\r\n  z-index: 2;\r\n}\r\n\r\n.e621x-stats-table td {\r\n  padding: 7px 14px;\r\n  border-bottom: 1px solid rgba(255, 255, 255, 0.05);\r\n  color: #ffffff;\r\n}\r\n\r\n.e621x-stats-row:hover {\r\n  background: rgba(255, 255, 255, 0.04);\r\n}\r\n\r\n.e621x-stats-tag-link {\r\n  font-weight: 600;\r\n  text-decoration: none;\r\n  display: inline-block;\r\n  transition: opacity 0.15s;\r\n}\r\n\r\n.e621x-stats-tag-link:hover {\r\n  text-decoration: underline;\r\n  opacity: 0.85;\r\n}\r\n\r\n.e621x-cat-badge {\r\n  display: inline-block;\r\n  font-size: 9px;\r\n  font-weight: 700;\r\n  text-transform: uppercase;\r\n  letter-spacing: 0.6px;\r\n  padding: 1px 6px;\r\n  border-radius: 10px;\r\n  border: 1px solid currentColor;\r\n  background: rgba(0, 0, 0, 0.3);\r\n}\r\n\r\n.e621x-cat-badge.e621x-tag-type-0,\r\n.e621x-cat-badge.e621x-tag-type-general {\r\n  color: var(--e621x-text-muted);\r\n  border-color: rgba(138, 155, 168, 0.4);\r\n}\r\n\r\n.e621x-stats-count-link {\r\n  font-weight: 700;\r\n  text-decoration: none;\r\n  cursor: pointer;\r\n}\r\n\r\n.e621x-stats-count-link:hover {\r\n  text-decoration: underline;\r\n}\r\n\r\n.e621x-stats-count-zero {\r\n  color: var(--e621x-text-muted);\r\n}\r\n\r\n.e621x-stats-date {\r\n  color: var(--e621x-text-muted);\r\n  font-family: monospace;\r\n  font-size: 11px;\r\n}\r\n\r\n.e621x-stats-empty {\r\n  text-align: center;\r\n  padding: 40px 10px;\r\n  color: var(--e621x-text-muted);\r\n  font-size: 13px;\r\n}\r\n\r\n/* Pagination Bar */\r\n.e621x-stats-pagination {\r\n  display: flex;\r\n  justify-content: space-between;\r\n  align-items: center;\r\n  padding: 8px 18px;\r\n  background: #0a1b32;\r\n  border-top: 1px solid var(--e621x-border-subtle);\r\n}\r\n\r\n.e621x-stats-page-info {\r\n  font-size: 11px;\r\n  color: var(--e621x-text-muted);\r\n}\r\n\r\n.e621x-stats-pagination-buttons {\r\n  display: flex;\r\n  gap: 8px;\r\n}\r\n\r\n.hidden,\r\n.e621x-stats-progress-box.hidden {\r\n  display: none !important;\r\n}\r\n\r\n/* ===== Staff AI Heuristics ===== */\r\n.e621x-ai-row {\r\n  margin-top: 6px !important;\r\n  display: flex !important;\r\n  flex-direction: column !important;\r\n  gap: 4px !important;\r\n}\r\n\r\n.e621x-ai-label {\r\n  font-weight: 600;\r\n  color: var(--e621x-text-muted);\r\n}\r\n\r\n.e621x-ai-badge {\r\n  display: inline-block;\r\n  padding: 2px 8px;\r\n  border-radius: 4px;\r\n  font-size: 11px;\r\n  font-weight: bold;\r\n  letter-spacing: 0.3px;\r\n  width: fit-content;\r\n}\r\n\r\n.e621x-ai-badge--loading {\r\n  background: #334155;\r\n  color: var(--e621x-text-muted);\r\n}\r\n\r\n.e621x-ai-badge--clean {\r\n  background: rgba(34, 197, 94, 0.15);\r\n  border: 1px solid #22c55e;\r\n  color: #86efac;\r\n}\r\n\r\n.e621x-ai-badge--warning {\r\n  background: rgba(234, 179, 8, 0.15);\r\n  border: 1px solid #eab308;\r\n  color: #fef08a;\r\n}\r\n\r\n.e621x-ai-badge--danger {\r\n  background: rgba(239, 68, 68, 0.2);\r\n  border: 1px solid #ef4444;\r\n  color: #fca5a5;\r\n  animation: pulse-danger 2s infinite ease-in-out;\r\n}\r\n\r\n.e621x-ai-badge--flagged {\r\n  background: rgba(138, 155, 168, 0.15);\r\n  border: 1px solid var(--e621x-text-muted);\r\n  color: #d1d5db;\r\n}\r\n\r\n@keyframes pulse-danger {\r\n  0%, 100% { opacity: 1; }\r\n  50% { opacity: 0.8; }\r\n}\r\n\r\n.e621x-ai-reasons {\r\n  font-size: 10px;\r\n  color: var(--e621x-text-muted);\r\n  word-break: break-word;\r\n  line-height: 1.3;\r\n}\r\n\r\n.e621x-ai-actions {\r\n  display: flex;\r\n  gap: 6px;\r\n  margin-top: 4px;\r\n}\r\n\r\n.e621x-ai-raw {\r\n  max-height: 140px;\r\n  overflow-y: auto;\r\n  background: #0a1b32;\r\n  border: 1px solid var(--e621x-border-subtle);\r\n  border-radius: 3px;\r\n  padding: 6px;\r\n  font-size: 9px;\r\n  color: var(--e621x-text-muted);\r\n  white-space: pre-wrap;\r\n  word-break: break-all;\r\n}\r\n\r\n/* ===== Protected Downvoted Blacklist UI ===== */\r\n.blacklist-ui .blacklist-filters li.e621x-blacklist-protected {\r\n  position: relative !important;\r\n  pointer-events: none !important;\r\n  cursor: default !important;\r\n}\r\n\r\n.blacklist-ui .blacklist-filters li.e621x-blacklist-protected::after {\r\n  content: \"\";\r\n  position: absolute;\r\n  inset: 0;\r\n  background: rgba(0, 0, 0, 0.7);\r\n  pointer-events: none;\r\n  z-index: 2;\r\n}\r\n\r\n.blacklist-ui .blacklist-footer button.blacklist-toggle-all.e621x-hidden {\r\n  display: none !important;\r\n}\r\n\r\n#image-container.blacklisted.e621x-downvoted-blacklisted {\r\n  cursor: default;\r\n}\r\n\r\n#image-container.blacklisted.e621x-downvoted-blacklisted img,\r\n#image-container.blacklisted.e621x-downvoted-blacklisted video {\r\n  background-image: none !important;\r\n}\r\n\r\n#image-container.blacklisted.e621x-downvoted-blacklisted::after {\r\n  content: \"downvoted\";\r\n  position: absolute;\r\n  inset: 0;\r\n  display: flex;\r\n  align-items: center;\r\n  justify-content: center;\r\n  font-family: Roboto, Verdana, Geneva, sans-serif;\r\n  font-size: 24px;\r\n  font-weight: 400;\r\n  color: rgba(255, 255, 255, 0.35);\r\n  pointer-events: none;\r\n  user-select: none;\r\n}\r\n\r\n@media not all and (min-width: 50rem) {\r\n  #image-container.blacklisted.e621x-downvoted-blacklisted::after {\r\n    font-size: 16px;\r\n  }\r\n}\r\n\r\narticle.thumbnail.blacklisted.e621x-downvoted-blacklisted a.thm-link:before {\r\n  content: \"downvoted\";\r\n}"};
 	
 	const LOCALE_KEYS = {};
 	const USED_LOCALE = "en";
@@ -2768,13 +2802,372 @@ console.log("Script start:",performance.now());const e=!0,t=e=>e,o="passthrough"
 			  if (typeof document !== 'undefined') {
 			    _log(`Executing document-start phase...`);
 			    
-			    const scriptPaths = [];
+			    const scriptPaths = ["scripts/blacklist_main.js"];
 			   _log(`  Executing JS (start): ${scriptPaths}`);
 			
 			   try {
 			       // Keep variables from being redeclared for global scope, but also make them apply to global scope. (Theoretically)
 			      with (globalThis){;
+			// START: scripts/blacklist_main.js
+			/* Page-world (MAIN) helper for e621ng Blacklist protection.
+			 * Runs at document_start to clean protected downvoted id:N rules from localStorage
+			 * before site modules evaluate, and patches window.E621.Blacklist & Blacklist UI. */
+			(function () {
+			  'use strict';
 			
+			  const FLAG_KEY = '__e621xBlacklistMainInit';
+			  const pageWin = (typeof globalThis.unsafeWindow !== 'undefined' && globalThis.unsafeWindow) || window;
+			  if (pageWin[FLAG_KEY]) return;
+			  pageWin[FLAG_KEY] = true;
+			
+			  const PROTECTION_CACHE_KEY = 'e621x_downvote_protection';
+			  const FILTER_STATE_LS_KEY = 'e6.blk.filters';
+			  const PROTECTED_LI_CLASS = 'e621x-blacklist-protected';
+			  const DOWNVOTED_POST_CLASS = 'e621x-downvoted-blacklisted';
+			  const TOGGLE_HIDDEN_CLASS = 'e621x-hidden';
+			
+			  const state = {
+			    active: false,
+			    ids: new Set()
+			  };
+			
+			  let isSyncing = false;
+			  let uiObserver = null;
+			  let retryCount = 0;
+			
+			  function idFromRule(rule) {
+			    const m = String(rule || '').trim().match(/^id:(\d+)$/i);
+			    return m ? Number(m[1]) : null;
+			  }
+			
+			  function loadCachedProtection() {
+			    try {
+			      const raw = localStorage.getItem(PROTECTION_CACHE_KEY);
+			      if (!raw) return;
+			      const parsed = JSON.parse(raw);
+			      state.active = Boolean(parsed?.active);
+			      state.ids = new Set(
+			        Array.isArray(parsed?.ids)
+			          ? parsed.ids.map(Number).filter(n => Number.isInteger(n) && n > 0)
+			          : []
+			      );
+			    } catch (_) {
+			      // Ignore malformed protection cache
+			    }
+			  }
+			
+			  function isProtectionActive() {
+			    return state.active && state.ids.size > 0;
+			  }
+			
+			  function isProtectedRuleText(text) {
+			    if (!isProtectionActive()) return false;
+			    const id = idFromRule(text);
+			    return id !== null && state.ids.has(id);
+			  }
+			
+			  function isProtectedEntry(entry) {
+			    return Boolean(entry && isProtectedRuleText(entry.text));
+			  }
+			
+			  function cleanFilterStateFromLocalStorage() {
+			    if (!isProtectionActive()) return false;
+			    try {
+			      const raw = localStorage.getItem(FILTER_STATE_LS_KEY);
+			      if (!raw) return false;
+			      const parsed = JSON.parse(raw);
+			      if (!Array.isArray(parsed)) return false;
+			      const filtered = parsed.filter(rule => !isProtectedRuleText(rule));
+			      if (filtered.length === parsed.length) return false;
+			      if (filtered.length) localStorage.setItem(FILTER_STATE_LS_KEY, JSON.stringify(filtered));
+			      else localStorage.removeItem(FILTER_STATE_LS_KEY);
+			      return true;
+			    } catch (_) {
+			      return false;
+			    }
+			  }
+			
+			  function getE621() {
+			    return pageWin.E621 || pageWin.Danbooru || null;
+			  }
+			
+			  function getBlacklist() {
+			    return getE621()?.Blacklist || null;
+			  }
+			
+			  function getLocalFilterState() {
+			    return getE621()?.Storage?.Local?.Blacklist?.FilterState || null;
+			  }
+			
+			  function wrapEntryEnabled(entry) {
+			    if (!entry || entry.__e621xWrapped) return;
+			    const proto = Object.getPrototypeOf(entry);
+			    const desc = proto ? Object.getOwnPropertyDescriptor(proto, 'enabled') : null;
+			    if (!desc?.get || !desc?.set) return;
+			
+			    Object.defineProperty(entry, 'enabled', {
+			      configurable: true,
+			      enumerable: desc.enumerable,
+			      get() {
+			        if (isProtectedEntry(this)) return true;
+			        return desc.get.call(this);
+			      },
+			      set(val) {
+			        if (isProtectedEntry(this) && !val) return;
+			        desc.set.call(this, val);
+			      }
+			    });
+			    entry.__e621xWrapped = true;
+			  }
+			
+			  function enforceProtection(blk) {
+			    if (!blk?.filters) return false;
+			    let changed = false;
+			    const filterState = getLocalFilterState();
+			
+			    for (const entry of Object.values(blk.filters)) {
+			      wrapEntryEnabled(entry);
+			      if (isProtectedEntry(entry)) {
+			        if (filterState && filterState.has(entry.text)) {
+			          filterState.delete(entry.text);
+			          changed = true;
+			        }
+			        if (!entry._enabled) {
+			          entry.setEnabledWithoutSaving(true);
+			          changed = true;
+			        }
+			      }
+			    }
+			
+			    if (isProtectionActive() && blk.revealed?.size) {
+			      for (const id of state.ids) {
+			        if (blk.revealed.delete(id)) changed = true;
+			      }
+			    }
+			
+			    return changed;
+			  }
+			
+			  function patchBlacklistInstance() {
+			    const blk = getBlacklist();
+			    if (!blk) return null;
+			    if (blk.__e621xPatched) return blk;
+			    blk.__e621xPatched = true;
+			
+			    const origSetAllEnabled = blk.setAllEnabled.bind(blk);
+			    blk.setAllEnabled = function (enabled) {
+			      if (!isProtectionActive()) {
+			        return origSetAllEnabled(enabled);
+			      }
+			
+			      const disabledSet = new Set();
+			      for (const entry of Object.values(this.filters || {})) {
+			        wrapEntryEnabled(entry);
+			        if (isProtectedEntry(entry)) {
+			          entry.setEnabledWithoutSaving(true);
+			          continue;
+			        }
+			        entry.setEnabledWithoutSaving(enabled);
+			        if (!enabled) disabledSet.add(entry.text);
+			      }
+			
+			      const localBlacklist = getE621()?.Storage?.Local?.Blacklist;
+			      if (localBlacklist) {
+			        localBlacklist.FilterState = disabledSet;
+			      }
+			      this.invalidate();
+			    };
+			
+			    const origReveal = blk.reveal.bind(blk);
+			    blk.reveal = function (postId) {
+			      const id = Number(postId);
+			      if (isProtectionActive() && state.ids.has(id)) {
+			        return;
+			      }
+			      return origReveal(postId);
+			    };
+			
+			    const origRegenerate = blk.regenerateFilters.bind(blk);
+			    blk.regenerateFilters = function () {
+			      origRegenerate();
+			      enforceProtection(this);
+			    };
+			
+			    return blk;
+			  }
+			
+			  function extractRuleFromItem(li) {
+			    const link = li.querySelector('a[href]');
+			    if (!link) return '';
+			    try {
+			      const url = new URL(link.getAttribute('href'), location.origin);
+			      return url.searchParams.get('tags') || '';
+			    } catch (_) {
+			      return '';
+			    }
+			  }
+			
+			  function observeFilterLists() {
+			    if (!uiObserver && typeof MutationObserver !== 'undefined') {
+			      uiObserver = new MutationObserver(() => {
+			        if (!isSyncing) {
+			          queueMicrotask(syncUiOnly);
+			        }
+			      });
+			    }
+			    if (!uiObserver) return;
+			    document.querySelectorAll('section.blacklist-ui .blacklist-filters').forEach(list => {
+			      uiObserver.observe(list, { childList: true });
+			    });
+			  }
+			
+			  function syncBlacklistUi() {
+			    const active = isProtectionActive();
+			    const widgets = document.querySelectorAll('section.blacklist-ui');
+			
+			    for (const widget of widgets) {
+			      const items = widget.querySelectorAll('.blacklist-filters li');
+			      const toggleBtn = widget.querySelector('.blacklist-footer button.blacklist-toggle-all');
+			      let totalCount = 0;
+			      let protectedCount = 0;
+			      let normalDisabledCount = 0;
+			
+			      for (const li of items) {
+			        totalCount++;
+			        const link = li.querySelector('a[href]');
+			        const ruleText = extractRuleFromItem(li);
+			        const protectedRow = active && isProtectedRuleText(ruleText);
+			
+			        if (protectedRow) {
+			          protectedCount++;
+			          li.setAttribute('enabled', 'true');
+			          li.classList.add(PROTECTED_LI_CLASS);
+			          li.setAttribute('aria-disabled', 'true');
+			          if (link) link.setAttribute('tabindex', '-1');
+			        } else {
+			          li.classList.remove(PROTECTED_LI_CLASS);
+			          li.removeAttribute('aria-disabled');
+			          if (link) link.removeAttribute('tabindex');
+			          if (li.getAttribute('enabled') === 'false') {
+			            normalDisabledCount++;
+			          }
+			        }
+			      }
+			
+			      if (toggleBtn) {
+			        if (active && totalCount > 0 && protectedCount === totalCount) {
+			          toggleBtn.classList.add(TOGGLE_HIDDEN_CLASS);
+			        } else {
+			          toggleBtn.classList.remove(TOGGLE_HIDDEN_CLASS);
+			          if (active) {
+			            const isEnabling = normalDisabledCount > 0;
+			            const label = isEnabling ? 'Enable All Filters' : 'Disable All Filters';
+			            toggleBtn.textContent = label;
+			            toggleBtn.setAttribute('is-enabling', String(isEnabling));
+			            toggleBtn.setAttribute('aria-label', label);
+			          }
+			        }
+			      }
+			    }
+			
+			    observeFilterLists();
+			  }
+			
+			  function syncHiddenPostOverlays() {
+			    const active = isProtectionActive();
+			
+			    const imageContainer = document.getElementById('image-container');
+			    if (imageContainer) {
+			      const id = Number(imageContainer.dataset?.id || 0);
+			      const isDownvotedBlocked = active &&
+			        imageContainer.classList.contains('blacklisted') &&
+			        state.ids.has(id);
+			      imageContainer.classList.toggle(DOWNVOTED_POST_CLASS, isDownvotedBlocked);
+			    }
+			
+			    document.querySelectorAll('article.thumbnail[data-id]').forEach(thumb => {
+			      const id = Number(thumb.dataset.id || 0);
+			      const isDownvotedBlocked = active &&
+			        thumb.classList.contains('blacklisted') &&
+			        state.ids.has(id);
+			      thumb.classList.toggle(DOWNVOTED_POST_CLASS, isDownvotedBlocked);
+			    });
+			  }
+			
+			  function syncUiOnly() {
+			    if (isSyncing) return;
+			    isSyncing = true;
+			    try {
+			      syncBlacklistUi();
+			      syncHiddenPostOverlays();
+			    } finally {
+			      isSyncing = false;
+			    }
+			  }
+			
+			  function syncAll(invalidateIfClean = false) {
+			    cleanFilterStateFromLocalStorage();
+			    const blk = patchBlacklistInstance();
+			
+			    if (blk) {
+			      const changed = enforceProtection(blk);
+			      if (changed || invalidateIfClean) {
+			        blk.invalidate();
+			        blk.flush();
+			      }
+			    } else if (document.readyState !== 'loading' && retryCount < 20) {
+			      retryCount++;
+			      setTimeout(() => syncAll(invalidateIfClean), 50);
+			    }
+			
+			    syncUiOnly();
+			  }
+			
+			  // Synchronously sanitize FilterState before site modules initialize
+			  loadCachedProtection();
+			  cleanFilterStateFromLocalStorage();
+			
+			  document.addEventListener('click', (e) => {
+			    if (!isProtectionActive()) return;
+			    const protectedItem = e.target?.closest?.(`li.${PROTECTED_LI_CLASS}`);
+			    if (protectedItem) {
+			      e.preventDefault();
+			      e.stopPropagation();
+			      e.stopImmediatePropagation();
+			    }
+			  }, true);
+			
+			  document.addEventListener('e621:blacklist:changed', () => {
+			    queueMicrotask(() => {
+			      patchBlacklistInstance();
+			      syncUiOnly();
+			    });
+			  });
+			
+			  document.addEventListener('e621x:protection:sync', (e) => {
+			    const prevActive = isProtectionActive();
+			    const detail = e.detail || {};
+			    state.active = Boolean(detail.active);
+			    state.ids = new Set(
+			      Array.isArray(detail.ids)
+			        ? detail.ids.map(Number).filter(n => Number.isInteger(n) && n > 0)
+			        : []
+			    );
+			    const nextActive = isProtectionActive();
+			    syncAll(prevActive && !nextActive);
+			  });
+			
+			  if (document.readyState === 'loading') {
+			    document.addEventListener('DOMContentLoaded', () => {
+			      queueMicrotask(() => syncAll(false));
+			    });
+			  } else {
+			    queueMicrotask(() => syncAll(false));
+			  }
+			
+			  pageWin.addEventListener('load', () => syncAll(false));
+			})();
+			// END: scripts/blacklist_main.js
 			;}
 			   } catch(e) { _error(`  Error executing scripts ${scriptPaths}`, e); }
 			  
@@ -2818,6 +3211,7 @@ console.log("Script start:",performance.now());const e=!0,t=e=>e,o="passthrough"
 			// START: scripts/constants.js
 			/* Shared by content scripts, popup and background — single source of truth for keys and message names. */
 			globalThis.E621_CONSTANTS = Object.freeze({
+			  VERSION: '1.6.0',
 			  SCHEMA_VERSION: 1,
 			
 			  STORAGE_KEYS: Object.freeze({
@@ -2827,6 +3221,7 @@ console.log("Script start:",performance.now());const e=!0,t=e=>e,o="passthrough"
 			    BLACKLIST_BACKUP: 'e621_clean_blacklist_backup',
 			    BLACKLIST_LOCKED: 'e621_load_blacklist_disabled',
 			    AUTO_UPDATE: 'e621_auto_update_enabled',
+			    LEGACY_BLACKLIST_MODE: 'e621_legacy_blacklist_mode',
 			    SHOW_UPLOADER: 'e621_extra_show_uploader',
 			    ACTIVE_POPUP_TAB: 'e621_active_popup_tab',
 			
@@ -2851,7 +3246,7 @@ console.log("Script start:",performance.now());const e=!0,t=e=>e,o="passthrough"
 			    CTRL_STICKY_ACTIVE: 'e621_ctrl_sticky_active',
 			    HIDE_THUMB_TOOLTIPS: 'e621_hide_thumb_tooltips',
 			    TRACKING_FPS: 'e621_tracking_fps',
-			    SLOT_NOTIFICATIONS: 'e621_slot_notifications_enabled'
+			    VERBOSE_TOASTS: 'e621_verbose_toasts'
 			  }),
 			
 			  ACTIONS: Object.freeze({
@@ -2951,7 +3346,8 @@ console.log("Script start:",performance.now());const e=!0,t=e=>e,o="passthrough"
 			E621X.define('utils', ['selectors'], (SEL) => {
 			  'use strict';
 			  const { STORAGE_KEYS, SCHEMA_VERSION } = E621_CONSTANTS;
-			  const TOAST_ID = 'e621-extras-toast';
+			
+			  let verboseToasts = false;
 			
 			  const logWarn = (scope, err) => {
 			    if (err && /Extension context invalidated/i.test(err.message || String(err))) return;
@@ -3021,6 +3417,9 @@ console.log("Script start:",performance.now());const e=!0,t=e=>e,o="passthrough"
 			  const TOAST_CONTAINER_ID = 'e621x-toast-container';
 			
 			  function showToast(message, isError = false) {
+			    // Suppress non-error and non-warning toasts when verbose mode is off
+			    if (!verboseToasts && !isError) return;
+			
 			    let container = document.getElementById(TOAST_CONTAINER_ID);
 			    if (!container) {
 			      container = document.createElement('div');
@@ -3113,6 +3512,95 @@ console.log("Script start:",performance.now());const e=!0,t=e=>e,o="passthrough"
 			    return '';
 			  }
 			
+			  function getPostExt(post) {
+			    return post?.files?.meta?.ext || post?.file?.ext || post?.file_ext || post?.fileExt || 'jpg';
+			  }
+			
+			  function getPostPreviewUrl(post) {
+			    return post?.files?.preview?.jpg ||
+			      post?.files?.preview?.webp ||
+			      post?.files?.preview?.url ||
+			      post?.preview?.url ||
+			      post?.preview_url ||
+			      post?.previewUrl ||
+			      '';
+			  }
+			
+			  function getPostPreviewWebp(post) {
+			    return post?.files?.preview?.webp || post?.preview_webp || post?.previewWebp || '';
+			  }
+			
+			  function getPostSampleUrl(post) {
+			    return post?.files?.sample?.jpg ||
+			      post?.files?.sample?.webp ||
+			      post?.files?.sample?.url ||
+			      post?.sample?.url ||
+			      post?.sample_url ||
+			      '';
+			  }
+			
+			  function getPostFileUrl(post) {
+			    return post?.files?.original?.url || post?.file?.url || post?.file_url || '';
+			  }
+			
+			  function getPostDimensions(post) {
+			    return {
+			      width: post?.files?.original?.width ?? post?.file?.width ?? post?.width ?? 0,
+			      height: post?.files?.original?.height ?? post?.file?.height ?? post?.height ?? 0,
+			      size: post?.files?.meta?.size ?? post?.file?.size ?? post?.size ?? 0,
+			      md5: post?.files?.meta?.md5 || post?.file?.md5 || post?.md5 || ''
+			    };
+			  }
+			
+			  function getPostScore(post) {
+			    const raw = post?.stats?.score ?? post?.score;
+			    return (typeof raw === 'object' && raw !== null) ? (raw.total ?? 0) : (Number(raw) || 0);
+			  }
+			
+			  function getPostFavCount(post) {
+			    return post?.stats?.fav_count ?? post?.fav_count ?? post?.favCount ?? 0;
+			  }
+			
+			  function getPostCommentCount(post) {
+			    return post?.stats?.comment_count ?? post?.comment_count ?? post?.commentCount ?? 0;
+			  }
+			
+			  function getPostVote(post) {
+			    return post?.stats?.vote ?? post?.own_vote ?? post?.vote ?? 0;
+			  }
+			
+			  function getPostIsFavorited(post) {
+			    return Boolean(post?.stats?.is_favorited ?? post?.is_favorited);
+			  }
+			
+			  function getPostFlagsString(post) {
+			    if (!post?.flags) return '';
+			    if (Array.isArray(post.flags)) return post.flags.join(' ');
+			    if (typeof post.flags === 'string') return post.flags;
+			    if (typeof post.flags === 'object') {
+			      return Object.entries(post.flags).filter(([, v]) => Boolean(v)).map(([k]) => k).join(' ');
+			    }
+			    return '';
+			  }
+			
+			  function getPostHasParent(post) {
+			    return Boolean(post?.has?.parent ?? post?.relationships?.parent_id ?? post?.has_parent ?? post?.hasParent);
+			  }
+			
+			  function getPostHasChildren(post) {
+			    return Boolean(
+			      post?.has?.children ??
+			      post?.relationships?.has_children ??
+			      (post?.relationships?.children?.length > 0 ? true : undefined) ??
+			      post?.has_children ??
+			      post?.hasChildren
+			    );
+			  }
+			
+			  function getPostUploader(post) {
+			    return post?.uploader_name || post?.uploader || '';
+			  }
+			
 			  // ---------- concurrency ----------
 			  /* Runs tasks strictly one after another; a failed task does not block the next ones. */
 			  function createQueue() {
@@ -3156,11 +3644,27 @@ console.log("Script start:",performance.now());const e=!0,t=e=>e,o="passthrough"
 			    };
 			  }
 			
+			  storageGet(STORAGE_KEYS.VERBOSE_TOASTS, false).then(val => {
+			    verboseToasts = Boolean(val);
+			  });
+			
+			  if (extensionAlive() && globalThis.chrome?.storage?.onChanged) {
+			    chrome.storage.onChanged.addListener((changes, area) => {
+			      if (area === 'local' && changes[STORAGE_KEYS.VERBOSE_TOASTS] !== undefined) {
+			        verboseToasts = Boolean(changes[STORAGE_KEYS.VERBOSE_TOASTS].newValue);
+			      }
+			    });
+			  }
+			
 			  return {
 			    logWarn, sleep, ok, fail,
 			    storageGet, storageSet, ensureStorageSchema,
 			    showToast, downloadBlob,
 			    getCurrentUser, getCsrfToken, siteUrl, getPostIdFromPage, getPostTagString,
+			    getPostExt, getPostPreviewUrl, getPostPreviewWebp, getPostSampleUrl, getPostFileUrl,
+			    getPostDimensions, getPostScore, getPostFavCount, getPostCommentCount,
+			    getPostVote, getPostIsFavorited, getPostFlagsString, getPostHasParent,
+			    getPostHasChildren, getPostUploader,
 			    createQueue, mapLimit, createDisposer
 			  };
 			});
@@ -3207,7 +3711,7 @@ console.log("Script start:",performance.now());const e=!0,t=e=>e,o="passthrough"
 			      let res = null;
 			      try {
 			        res = await fetch(url, init);
-			      } catch (err) {
+			      } catch (_) {
 			        if (attempt >= retries) throw new HttpError(0, url);
 			      }
 			      if (res && !RETRY_STATUSES.has(res.status)) return res;
@@ -3306,6 +3810,7 @@ console.log("Script start:",performance.now());const e=!0,t=e=>e,o="passthrough"
 			  function formatCount(num) {
 			    if (num === null || num === undefined) return '0';
 			    const n = Number(num);
+			    if (!Number.isFinite(n)) return '0';
 			    if (Math.abs(n) >= 1000000) return (n / 1000000).toFixed(1).replace(/\.0$/, '') + 'm';
 			    if (Math.abs(n) >= 1000) return (n / 1000).toFixed(1).replace(/\.0$/, '') + 'k';
 			    return String(n);
@@ -3441,37 +3946,32 @@ console.log("Script start:",performance.now());const e=!0,t=e=>e,o="passthrough"
 			    const rating = (post.rating || 's').toLowerCase();
 			    const ratingClass = rating === 's' ? 'rating-safe' : (rating === 'q' ? 'rating-questionable' : 'rating-explicit');
 			    const allTags = U.getPostTagString(post);
-			    let flagsStr = '';
-			    if (Array.isArray(post.flags)) {
-			      flagsStr = post.flags.join(' ');
-			    } else if (typeof post.flags === 'string') {
-			      flagsStr = post.flags;
-			    } else if (post.flags && typeof post.flags === 'object') {
-			      flagsStr = Object.entries(post.flags).filter(([, v]) => Boolean(v)).map(([k]) => k).join(' ');
-			    }
+			    const flagsStr = U.getPostFlagsString(post);
 			
-			    const ext = post.file?.ext || post.file_ext || post.fileExt || 'jpg';
+			    const ext = U.getPostExt(post);
 			    const fallbackUrl = U.siteUrl('/images/download-preview.png');
-			    const rawPreviewUrl = post.preview?.url || post.preview_url || post.previewUrl || '';
+			    const rawPreviewUrl = U.getPostPreviewUrl(post);
 			    const hasPreview = Boolean(rawPreviewUrl && ext !== 'swf');
 			    const previewUrl = hasPreview ? rawPreviewUrl : fallbackUrl;
 			    const isDataUrl = previewUrl.startsWith('data:');
-			    const previewWebp = (hasPreview && !isDataUrl) ? previewUrl.replace(/\.[a-zA-Z0-9]+$/, '.webp') : null;
+			    const explicitWebp = U.getPostPreviewWebp(post);
+			    const previewWebp = (hasPreview && !isDataUrl)
+			      ? (explicitWebp || previewUrl.replace(/\.[a-zA-Z0-9]+$/, '.webp'))
+			      : null;
 			
-			    const score = (typeof post.score === 'object' && post.score !== null)
-			      ? (post.score.total ?? 0)
-			      : (Number(post.score) || 0);
-			    const favCount = post.fav_count ?? post.favCount ?? 0;
-			    const commentCount = post.comment_count ?? post.commentCount ?? 0;
+			    const score = U.getPostScore(post);
+			    const favCount = U.getPostFavCount(post);
+			    const commentCount = U.getPostCommentCount(post);
+			    const dims = U.getPostDimensions(post);
 			
 			    const isDeleted = flagsStr.includes('deleted');
 			    const isFlagged = flagsStr.includes('flagged');
 			    const isPending = flagsStr.includes('pending');
 			    const statusStr = isDeleted ? 'deleted' : (isFlagged ? 'flagged' : (isPending ? 'pending' : 'active'));
-			    const vote = post.own_vote ?? post.vote ?? 0;
+			    const vote = U.getPostVote(post);
 			
-			    const hasParentPost = hasParent || Boolean(post.relationships?.parent_id || post.has_parent || post.hasParent);
-			    const hasChildrenPost = hasChildren || Boolean(post.relationships?.has_children || post.has_children || post.hasChildren);
+			    const hasParentPost = hasParent || U.getPostHasParent(post);
+			    const hasChildrenPost = hasChildren || U.getPostHasChildren(post);
 			
 			    const hoverText = `Rating: ${rating}\nID: ${post.id}\nDate: ${formatDate(post.created_at)}\nStatus: ${statusStr}\nScore: ${score}\n\n${allTags}`;
 			
@@ -3490,7 +3990,8 @@ console.log("Script start:",performance.now());const e=!0,t=e=>e,o="passthrough"
 			      pictureChildren.push(el('source', { type: 'image/webp', srcset: previewWebp }));
 			    }
 			    if (!isDataUrl) {
-			      pictureChildren.push(el('source', { type: `image/${ext === 'png' ? 'png' : 'jpeg'}`, srcset: previewUrl }));
+			      const isPngPreview = /\.png(?:\?|$)/i.test(previewUrl);
+			      pictureChildren.push(el('source', { type: isPngPreview ? 'image/png' : 'image/jpeg', srcset: previewUrl }));
 			    }
 			    pictureChildren.push(img);
 			
@@ -3519,7 +4020,7 @@ console.log("Script start:",performance.now());const e=!0,t=e=>e,o="passthrough"
 			        createStat('thm-favorites', 'star', formatCount(favCount)),
 			        createStat('thm-comments', 'messages_square', formatCount(commentCount))
 			      ]),
-			      el('span', { class: 'thm-desc-b thm-rating', text: rating.toUpperCase() })
+			      el('span', { class: `thm-desc-b thm-rating`, text: rating.toUpperCase() })
 			    ]);
 			
 			    return el('article', {
@@ -3529,25 +4030,25 @@ console.log("Script start:",performance.now());const e=!0,t=e=>e,o="passthrough"
 			      'data-tags': allTags,
 			      'data-rating': rating,
 			      'data-file-ext': ext,
-			      'data-width': post.file?.width ?? post.width ?? 0,
-			      'data-height': post.file?.height ?? post.height ?? 0,
-			      'data-size': post.file?.size ?? post.size ?? 0,
+			      'data-width': dims.width,
+			      'data-height': dims.height,
+			      'data-size': dims.size,
 			      'data-created-at': JSON.stringify(post.created_at || ''),
-			      'data-uploader': post.uploader || '',
+			      'data-uploader': U.getPostUploader(post),
 			      'data-uploader-id': post.uploader_id ?? post.uploaderId ?? '',
 			      'data-score': score,
 			      'data-fav-count': favCount,
-			      'data-is-favorited': String(Boolean(post.is_favorited)),
+			      'data-is-favorited': String(U.getPostIsFavorited(post)),
 			      'data-vote': String(vote),
 			      'data-comment-count': commentCount,
 			      'data-pools': Array.isArray(post.pools) ? post.pools.join(' ') : (post.pools || ''),
-			      'data-md5': post.file?.md5 || post.md5 || '',
+			      'data-md5': dims.md5,
 			      'data-preview-url': previewUrl,
 			      'data-preview-webp': previewWebp || '',
-			      'data-sample-url': post.sample?.url || post.sample_url || '',
-			      'data-file-url': post.file?.url || post.file_url || '',
-			      'data-preview-width': post.preview?.width ?? 0,
-			      'data-preview-height': post.preview?.height ?? 0
+			      'data-sample-url': U.getPostSampleUrl(post),
+			      'data-file-url': U.getPostFileUrl(post),
+			      'data-preview-width': post.files?.preview?.width ?? post.preview?.width ?? post.preview_width ?? 0,
+			      'data-preview-height': post.files?.preview?.height ?? post.preview?.height ?? post.preview_height ?? 0
 			    }, [
 			      enablePins && hasParentPost && createPin('top', gen),
 			      enablePins && hasChildrenPost && createPin('bottom', gen),
@@ -5805,8 +6306,9 @@ console.log("Script start:",performance.now());const e=!0,t=e=>e,o="passthrough"
 			          className: 'st-button--sm',
 			          title: 'Copy AI detection note to clipboard',
 			          onClick: () => {
-			            navigator.clipboard.writeText(`AI score: ${result.score}%\n${result.reason}`);
-			            U.showToast('AI note copied to clipboard!');
+			            navigator.clipboard.writeText(`AI score: ${result.score}%\n${result.reason}`)
+			              .then(() => U.showToast('AI note copied to clipboard!'))
+			              .catch(() => U.showToast('Failed to copy to clipboard', true));
 			          }
 			        });
 			        actions.appendChild(btnCopy);
@@ -5845,6 +6347,10 @@ console.log("Script start:",performance.now());const e=!0,t=e=>e,o="passthrough"
 			      }
 			    } catch (err) {
 			      U.logWarn('AI Heuristics check error', err);
+			      li.replaceChildren(
+			        D.el('span', { class: 'e621x-ai-label', text: 'AI Check: ' }),
+			        D.el('span', { class: 'e621x-ai-badge e621x-ai-badge--error', text: 'Analysis failed' })
+			      );
 			    }
 			  }
 			
@@ -5915,7 +6421,12 @@ console.log("Script start:",performance.now());const e=!0,t=e=>e,o="passthrough"
 			
 			    while (queue.length) {
 			      const current = queue.shift();
-			      if (!current.relationships?.has_children) continue;
+			      const hasChildren = Boolean(
+			        current.has?.children ??
+			        current.relationships?.has_children ??
+			        (current.relationships?.children?.length > 0)
+			      );
+			      if (!hasChildren) continue;
 			
 			      const declared = current.relationships.children || [];
 			      const idsToFetch = declared.filter(id => !seen.has(id));
@@ -5985,12 +6496,12 @@ console.log("Script start:",performance.now());const e=!0,t=e=>e,o="passthrough"
 			    const serialize = (n) => ({
 			      id: n.post.id,
 			      rating: n.post.rating,
-			      score: n.post.score?.total || 0,
-			      fav_count: n.post.fav_count || 0,
-			      comment_count: n.post.comment_count || 0,
+			      score: U.getPostScore(n.post),
+			      fav_count: U.getPostFavCount(n.post),
+			      comment_count: U.getPostCommentCount(n.post),
 			      tags: n.post.tags,
-			      file: n.post.file,
-			      preview: n.post.preview,
+			      file: n.post.files || n.post.file,
+			      preview: n.post.files?.preview || n.post.preview,
 			      relationships: n.post.relationships,
 			      children: n.children.map(serialize)
 			    });
@@ -6042,7 +6553,8 @@ console.log("Script start:",performance.now());const e=!0,t=e=>e,o="passthrough"
 			  function renderCard({ post, gen, hasParent, hasChildren }, rect, imageHref, preserveAspect) {
 			    const { x, y, w, h } = rect;
 			    const imgH = h - DESC_HEIGHT;
-			    const score = post.score?.total || 0;
+			    const score = U.getPostScore(post);
+			    const favCount = U.getPostFavCount(post);
 			    const rating = (post.rating || 's').toUpperCase();
 			    const ratingColor = RATING_COLORS[rating] || RATING_COLORS.S;
 			    const postUrl = U.siteUrl(`/posts/${post.id}`);
@@ -6054,7 +6566,7 @@ console.log("Script start:",performance.now());const e=!0,t=e=>e,o="passthrough"
 			      svg += `      <image href="${esc(imageHref)}" x="${x}" y="${y}" width="${w}" height="${imgH}" preserveAspectRatio="${preserveAspect}" />\n`;
 			    }
 			    svg += `      <rect class="tree-desc-bg" x="${x}" y="${y + imgH}" width="${w}" height="${DESC_HEIGHT}" />\n`;
-			    svg += `      <text class="tree-text" x="${x + 8}" y="${y + imgH + 18}" font-size="11">▲ ${score}  ★ ${post.fav_count || 0}</text>\n`;
+			    svg += `      <text class="tree-text" x="${x + 8}" y="${y + imgH + 18}" font-size="11">▲ ${score}  ★ ${favCount}</text>\n`;
 			    svg += `      <rect x="${x + w - 22}" y="${y + imgH + 6}" width="16" height="16" rx="2" fill="${ratingColor}" />\n`;
 			    svg += `      <text x="${x + w - 14}" y="${y + imgH + 18}" font-size="10" font-weight="bold" fill="#000" text-anchor="middle">${esc(rating)}</text>\n`;
 			    svg += `    </a>\n`;
@@ -6811,7 +7323,9 @@ console.log("Script start:",performance.now());const e=!0,t=e=>e,o="passthrough"
 			  function postDataFromApi(post) {
 			    const tagString = typeof post.tag_string === 'string'
 			      ? post.tag_string
-			      : Object.values(post.tags || {}).flat().join(' ');
+			      : (Array.isArray(post.tags)
+			          ? post.tags.join(' ')
+			          : Object.values(post.tags || {}).flat().join(' '));
 			
 			    return {
 			      id: Number(post.id),
@@ -7162,7 +7676,9 @@ console.log("Script start:",performance.now());const e=!0,t=e=>e,o="passthrough"
 			        if (Array.isArray(data.errors)) return data.errors.join('; ');
 			      }
 			      if (data.message) return data.message;
-			    } catch (_) {}
+			    } catch (_) {
+			      return `HTTP ${res.status}`;
+			    }
 			    return `HTTP ${res.status}`;
 			  }
 			
@@ -7420,7 +7936,7 @@ console.log("Script start:",performance.now());const e=!0,t=e=>e,o="passthrough"
 			          const posts = await TreeData.fetchByIds(missingIds);
 			          for (const p of posts) {
 			            fetchedMap.set(p.id, p);
-			            const previewUrl = p.preview?.url || '';
+			            const previewUrl = U.getPostPreviewUrl(p);
 			            if (previewUrl) {
 			              const b64 = await Queue.fetchImageAsBase64(previewUrl);
 			              if (b64) await Queue.saveImage(p.id, b64);
@@ -8242,7 +8758,7 @@ console.log("Script start:",performance.now());const e=!0,t=e=>e,o="passthrough"
 			      U.showToast(`Applying ${i + 1}/${items.length}...`);
 			      try {
 			        const data = await sendTagScript(id, changes, reason);
-			        refreshThumbnail(thumb, id, data);
+			        refreshThumbnail(thumb, id, data, changes);
 			        thumb.classList.remove('e621x-thumb-queued', 'e621x-thumb-locked');
 			        thumb.classList.add('e621x-thumb-updated');
 			        try {
@@ -8792,12 +9308,9 @@ console.log("Script start:",performance.now());const e=!0,t=e=>e,o="passthrough"
 			    queueLink: 'e621x-tag-script-queue-link'
 			  };
 			
-			  const { STORAGE_KEYS: KEYS } = E621_CONSTANTS;
 			  const MODE_VALUE = 'tag-script-ext';
 			
-			  let usesNative = false;
 			  let isProgrammaticInput = false;
-			  let slotNotificationsEnabled = false;
 			
 			  const getModeSelect = () => document.querySelector(SEL.modeSelect);
 			  const isTagScriptMode = () => getModeSelect()?.value === MODE_VALUE;
@@ -9078,8 +9591,6 @@ console.log("Script start:",performance.now());const e=!0,t=e=>e,o="passthrough"
 			    const select = getModeSelect();
 			    if (!modeBox || !select) return;
 			
-			    usesNative = Boolean(document.querySelector(SEL.nativeTagScriptField));
-			
 			    if (!Array.from(select.options).some(o => o.value === MODE_VALUE)) {
 			      select.append(new Option('Tag Script (extension)', MODE_VALUE));
 			    }
@@ -9202,9 +9713,7 @@ console.log("Script start:",performance.now());const e=!0,t=e=>e,o="passthrough"
 			          setFieldDisplayValue(scriptVal, 'mode-box switch to tag-script');
 			          const field = Runner.getScriptField();
 			          if (field) field.focus();
-			          if (slotNotificationsEnabled) {
-			            U.showToast(`Switched to tag script #${validId}. Use 1-9 keys to switch.`);
-			          }
+			          U.showToast(`Switched to tag script #${validId}. Use 1-9 keys to switch.`);
 			          Log.add('ACTION', 'syncMode', `Activated tag-script mode on slot #${validId}`);
 			        }
 			        Preview.syncPreview();
@@ -9262,9 +9771,7 @@ console.log("Script start:",performance.now());const e=!0,t=e=>e,o="passthrough"
 			          Storage.setActiveStickySlots([], 'hotkey [Escape]');
 			          syncStickyUi();
 			          Preview.syncPreview();
-			          if (slotNotificationsEnabled) {
-			            U.showToast('All slots deselected');
-			          }
+			          U.showToast('All slots deselected');
 			          Log.key(e, 'Escape pressed -> Deselected all active sticky slots');
 			          return;
 			        }
@@ -9282,15 +9789,11 @@ console.log("Script start:",performance.now());const e=!0,t=e=>e,o="passthrough"
 			        let activeSlots = Storage.getActiveStickySlots();
 			        if (activeSlots.includes(newId)) {
 			          activeSlots = activeSlots.filter(id => id !== newId);
-			          if (slotNotificationsEnabled) {
-			            U.showToast(`Slot #${newId} disabled`);
-			          }
+			          U.showToast(`Slot #${newId} disabled`);
 			        } else {
 			          if (!Storage.getStoredScript(newId).trim()) return;
 			          activeSlots.push(newId);
-			          if (slotNotificationsEnabled) {
-			            U.showToast(`Slot #${newId} enabled`);
-			          }
+			          U.showToast(`Slot #${newId} enabled`);
 			        }
 			        Storage.setActiveStickySlots(activeSlots, `hotkey [${newId}] toggle`);
 			        syncStickyUi();
@@ -9304,18 +9807,12 @@ console.log("Script start:",performance.now());const e=!0,t=e=>e,o="passthrough"
 			        setFieldDisplayValue(scriptVal, `hotkey [${newId}]`);
 			        Preview.syncPreview();
 			
-			        if (slotNotificationsEnabled) {
-			          U.showToast(`Switched to tag script #${newId}. Use 1-9 keys to switch.`);
-			        }
+			        U.showToast(`Switched to tag script #${newId}. Use 1-9 keys to switch.`);
 			      }
 			    }, true);
 			  }
 			
 			  function init() {
-			    U.storageGet(KEYS.SLOT_NOTIFICATIONS, false).then(val => {
-			      slotNotificationsEnabled = Boolean(val);
-			    });
-			
 			    [injectUI, setupThumbnailClickListener, setupHotkeys, Preview.init, Runner.syncQueuedOutlines].forEach(feature => {
 			      try {
 			        Promise.resolve(feature()).catch(err => U.logWarn(`tagScript.${feature.name}`, err));
@@ -9325,13 +9822,8 @@ console.log("Script start:",performance.now());const e=!0,t=e=>e,o="passthrough"
 			    });
 			
 			    chrome.storage.onChanged.addListener((changes, area) => {
-			      if (area === 'local') {
-			        if (changes[KEYS.SLOT_NOTIFICATIONS] !== undefined) {
-			          slotNotificationsEnabled = Boolean(changes[KEYS.SLOT_NOTIFICATIONS].newValue);
-			        }
-			        if (changes[KEYS.TAG_SCRIPT_QUEUE] || changes[KEYS.QUEUE_TAG_SCRIPTS_ENABLED]) {
-			          Runner.syncQueuedOutlines();
-			        }
+			      if (area === 'local' && (changes[E621_CONSTANTS.STORAGE_KEYS.TAG_SCRIPT_QUEUE] || changes[E621_CONSTANTS.STORAGE_KEYS.QUEUE_TAG_SCRIPTS_ENABLED])) {
+			        Runner.syncQueuedOutlines();
 			      }
 			    });
 			  }

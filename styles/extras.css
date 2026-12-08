@@ -921,3 +921,93 @@
   white-space: pre-wrap;
   word-break: break-all;
 }
+
+/* ===== Protected Downvoted Blacklist UI ===== */
+.blacklist-ui:not(.blacklist-inline) .blacklist-filters.e621x-has-protected {
+  margin-left: -4px;
+  padding-left: 4px;
+  padding-bottom: 2px;
+}
+
+.blacklist-ui .blacklist-filters li.e621x-blacklist-protected-group {
+  display: block !important;
+  align-self: flex-start;
+  max-width: calc(100% + 4px);
+  margin: 0 0 0 -4px;
+  padding: 4px 3px;
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-sizing: border-box;
+  pointer-events: none !important;
+  cursor: default !important;
+}
+
+.blacklist-ui .blacklist-filters li.e621x-blacklist-protected-group::before {
+  content: none !important;
+  display: none !important;
+}
+
+.blacklist-ui .blacklist-filters ul.e621x-blacklist-protected-list {
+  display: flex;
+  flex-flow: column;
+  gap: 0.1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.blacklist-ui .blacklist-filters li.e621x-blacklist-protected {
+  pointer-events: none !important;
+  cursor: default !important;
+  opacity: 0.72;
+}
+
+.blacklist-ui.blacklist-inline .blacklist-filters li.e621x-blacklist-protected-group {
+  display: inline-flex !important;
+  max-width: 100%;
+  margin: 0;
+  padding: 4px 3px;
+}
+
+.blacklist-ui.blacklist-inline .blacklist-filters ul.e621x-blacklist-protected-list {
+  flex-flow: row wrap;
+  gap: 0.125rem 0.5rem;
+}
+
+.blacklist-ui .blacklist-footer button.blacklist-toggle-all.e621x-hidden {
+  display: none !important;
+}
+
+#image-container.blacklisted.e621x-downvoted-blacklisted {
+  cursor: default;
+}
+
+#image-container.blacklisted.e621x-downvoted-blacklisted img,
+#image-container.blacklisted.e621x-downvoted-blacklisted video {
+  background-image: none !important;
+}
+
+#image-container.blacklisted.e621x-downvoted-blacklisted::after {
+  content: "downvoted";
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: Roboto, Verdana, Geneva, sans-serif;
+  font-size: 24px;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.35);
+  pointer-events: none;
+  user-select: none;
+}
+
+@media not all and (min-width: 50rem) {
+  #image-container.blacklisted.e621x-downvoted-blacklisted::after {
+    font-size: 16px;
+  }
+}
+
+article.thumbnail.blacklisted.e621x-downvoted-blacklisted a.thm-link:before {
+  content: "downvoted";
+}

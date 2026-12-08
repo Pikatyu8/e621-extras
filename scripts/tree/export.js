@@ -13,12 +13,12 @@ E621X.define('treeExport', ['utils', 'dom'], (U, D) => {
     const serialize = (n) => ({
       id: n.post.id,
       rating: n.post.rating,
-      score: n.post.score?.total || 0,
-      fav_count: n.post.fav_count || 0,
-      comment_count: n.post.comment_count || 0,
+      score: U.getPostScore(n.post),
+      fav_count: U.getPostFavCount(n.post),
+      comment_count: U.getPostCommentCount(n.post),
       tags: n.post.tags,
-      file: n.post.file,
-      preview: n.post.preview,
+      file: n.post.files || n.post.file,
+      preview: n.post.files?.preview || n.post.preview,
       relationships: n.post.relationships,
       children: n.children.map(serialize)
     });
@@ -70,7 +70,8 @@ E621X.define('treeExport', ['utils', 'dom'], (U, D) => {
   function renderCard({ post, gen, hasParent, hasChildren }, rect, imageHref, preserveAspect) {
     const { x, y, w, h } = rect;
     const imgH = h - DESC_HEIGHT;
-    const score = post.score?.total || 0;
+    const score = U.getPostScore(post);
+    const favCount = U.getPostFavCount(post);
     const rating = (post.rating || 's').toUpperCase();
     const ratingColor = RATING_COLORS[rating] || RATING_COLORS.S;
     const postUrl = U.siteUrl(`/posts/${post.id}`);
@@ -82,7 +83,7 @@ E621X.define('treeExport', ['utils', 'dom'], (U, D) => {
       svg += `      <image href="${esc(imageHref)}" x="${x}" y="${y}" width="${w}" height="${imgH}" preserveAspectRatio="${preserveAspect}" />\n`;
     }
     svg += `      <rect class="tree-desc-bg" x="${x}" y="${y + imgH}" width="${w}" height="${DESC_HEIGHT}" />\n`;
-    svg += `      <text class="tree-text" x="${x + 8}" y="${y + imgH + 18}" font-size="11">▲ ${score}  ★ ${post.fav_count || 0}</text>\n`;
+    svg += `      <text class="tree-text" x="${x + 8}" y="${y + imgH + 18}" font-size="11">▲ ${score}  ★ ${favCount}</text>\n`;
     svg += `      <rect x="${x + w - 22}" y="${y + imgH + 6}" width="16" height="16" rx="2" fill="${ratingColor}" />\n`;
     svg += `      <text x="${x + w - 14}" y="${y + imgH + 18}" font-size="10" font-weight="bold" fill="#000" text-anchor="middle">${esc(rating)}</text>\n`;
     svg += `    </a>\n`;

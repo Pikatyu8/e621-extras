@@ -67,3 +67,39 @@ test('treeData.fetchFullTree records warnings on partial child fetch failure', a
   assert.equal(result.warnings.length, 1);
   assert.match(result.warnings[0], /children of #10: HTTP 503/);
 });
+
+test('treeData.fetchFullTree handles e621ng BasicPost has.children schema', async () => {
+  const db = {
+    6416898: {
+      id: 6416898,
+      has: { parent: false, children: true },
+      relationships: { parent_id: null, children: [6416900] }
+    },
+    6416900: {
+      id: 6416900,
+      has: { parent: true, children: false },
+      relationships: { parent_id: 6416898, children: [] }
+    }
+  };
+
+  const mockNet = {
+    async fetchJson(url) {
+      if (url.startsWith('/posts/')) {
+        const id = Number(url.match(/\/posts\/(\d+)\.json/)[1]);
+        return db[id];
+      }
+      if (url.includes('tags=id:')) {
+        const ids = url.match(/tags=id:([^&]+)/)[1].split(',').map(Number);
+        return ids.map(id => db[id]).filter(Boolean);
+      }
+      return [];
+    }
+  };
+
+  const TreeData = loadModule('scripts/tree/data.js', { net: mockNet });
+  const result = await TreeData.fetchFullTree(6416898);
+
+  assert.equal(result.rootId, 6416898);
+  assert.deepEqual([...result.postsMap.keys()].sort((a, b) => a - b), [6416898, 6416900]);
+  assert.deepEqual(result.warnings, []);
+});
