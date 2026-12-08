@@ -2515,7 +2515,7 @@ console.log("Script start:",performance.now());const e=!0,t=e=>e,o="passthrough"
 	const OPTIONS_PAGE_PATH = null;
 	const POPUP_PAGE_PATH = "popup/popup.html";
 	const EXTENSION_ICON = null;
-	const extensionCssData = {    "styles/extras.css": ":root {\r\n  --e621x-text-muted: #8a9ba8;\r\n  --e621x-border-subtle: #24416b;\r\n}\r\n\r\n/* ===== toast queue & items ===== */\r\n.e621x-toast-container {\r\n  position: fixed;\r\n  bottom: 24px;\r\n  right: 24px;\r\n  z-index: 999999;\r\n  display: flex;\r\n  flex-direction: column-reverse;\r\n  gap: 8px;\r\n  pointer-events: none;\r\n}\r\n.e621x-toast {\r\n  position: relative;\r\n  background: #000;\r\n  color: #fff;\r\n  border: 1px solid #444;\r\n  padding: 10px 16px;\r\n  font: 12px/1.4 -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif;\r\n  letter-spacing: 0.3px;\r\n  pointer-events: auto;\r\n  transition: opacity 0.3s ease, transform 0.3s ease;\r\n  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.6);\r\n  max-width: 380px;\r\n  word-break: break-word;\r\n}\r\n.e621x-toast--error {\r\n  background: #1a1a1a;\r\n  border-color: #ff4444;\r\n}\r\n.e621x-toast.is-hiding {\r\n  opacity: 0;\r\n  transform: translateY(6px);\r\n}\r\n\r\n/* ===== button modifiers ===== */\r\n.st-button--sm {\r\n  padding: 2px 8px !important;\r\n  font-size: 11px !important;\r\n  line-height: 1.4 !important;\r\n  cursor: pointer;\r\n  white-space: nowrap;\r\n}\r\n\r\n/* ===== thumbnail card (size/fit come from --e621x-* variables set on the container) ===== */\r\n.e621x-thumb {\r\n  margin: 0 !important; float: none !important; align-self: center !important;\r\n  width: var(--e621x-w, 160px) !important; height: var(--e621x-h, 210px) !important;\r\n  background: var(--color-section, #152f56) !important;\r\n  display: flex !important; flex-direction: column !important;\r\n  position: relative !important; overflow: visible !important;\r\n  z-index: 2; box-sizing: border-box !important;\r\n  transition: transform 0.15s ease, box-shadow 0.15s ease;\r\n}\r\n.e621x-thumb:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0, 0, 0, 0.6); }\r\n.e621x-thumb .thm-link {\r\n  flex: 1 1 auto !important; width: 100% !important; min-height: 0 !important;\r\n  position: relative !important; display: flex !important;\r\n  align-items: center !important; justify-content: center !important; overflow: hidden !important;\r\n}\r\n.e621x-thumb picture { display: flex; width: 100%; height: 100%; align-items: center; justify-content: center; overflow: hidden; }\r\n.e621x-thumb .thm-img-thumb { width: 100%; height: 100%; object-fit: var(--e621x-fit, cover); object-position: center; display: block; }\r\n.e621x-thumb .thm-desc {\r\n  width: 100% !important; max-width: 100% !important; box-sizing: border-box !important;\r\n  margin: 0 !important; align-self: stretch !important; flex-shrink: 0 !important;\r\n  border-radius: 0 0 4px 4px !important;\r\n}\r\n.e621x-pin {\r\n  position: absolute; left: 50%; transform: translateX(-50%);\r\n  width: 18px; height: 18px; border-radius: 50%; box-sizing: border-box;\r\n  background: #152f56; border: 2px solid #3b6aa0; color: #fff;\r\n  font-size: 10px; font-weight: bold; display: flex; align-items: center; justify-content: center;\r\n  z-index: 10; pointer-events: none;\r\n}\r\n.e621x-pin--top { top: -16px; }\r\n.e621x-pin--bottom { bottom: -16px; }\r\n\r\n/* ===== modals (tree & stats) ===== */\r\n.e621x-tree-overlay,\r\n.e621x-stats-overlay {\r\n  position: fixed;\r\n  inset: 0;\r\n  background: rgba(0, 0, 0, 0.75);\r\n  z-index: 1000000;\r\n  backdrop-filter: blur(2px);\r\n  display: flex;\r\n  align-items: center;\r\n  justify-content: center;\r\n}\r\n.e621x-tree-dialog,\r\n.e621x-stats-dialog {\r\n  position: fixed !important;\r\n  inset: 40px;\r\n  margin: 0;\r\n  padding: 0;\r\n  background: var(--color-section, #152f56);\r\n  border: 1px solid var(--color-section-border, #2a4c7e);\r\n  border-radius: 4px;\r\n  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8);\r\n  z-index: 1000001;\r\n  display: flex;\r\n  flex-direction: column;\r\n  overflow: hidden;\r\n  box-sizing: border-box;\r\n}\r\n.e621x-tree-titlebar,\r\n.e621x-stats-header {\r\n  display: flex;\r\n  justify-content: space-between;\r\n  align-items: center;\r\n  padding: 8px 16px;\r\n  background: #0a1b32;\r\n  border-bottom: 1px solid var(--color-section-border, #2a4c7e);\r\n}\r\n.e621x-tree-toolbar { display: flex; gap: 8px; align-items: center; }\r\n.e621x-tree-close,\r\n.e621x-modal-close {\r\n  font-size: 20px;\r\n  line-height: 1;\r\n  padding: 2px 8px;\r\n  cursor: pointer;\r\n}\r\n.e621x-tree-content { flex: 1; overflow: auto; position: relative; padding: 0; width: 100%; box-sizing: border-box; }\r\n.e621x-tree-message { margin: 40px auto; text-align: center; color: var(--e621x-text-muted); }\r\n.e621x-tree-message--error { color: #ff5555; }\r\n.e621x-tree { position: relative; display: flex; flex-direction: column; align-items: center; width: 100%; min-width: 100%; margin: 0 auto; padding: 30px 24px 0; box-sizing: border-box; }\r\n.e621x-tree-lines { position: absolute; top: 0; left: 0; pointer-events: none; z-index: 1; overflow: visible; }\r\n.e621x-tree-line { stroke: rgba(255, 255, 255, 0.22); stroke-width: 1.5; fill: none; transition: stroke 0.15s ease, stroke-width 0.15s ease, opacity 0.15s ease; }\r\n.e621x-tree-line.is-active { stroke: #3b82f6; stroke-width: 2.5; }\r\n.e621x-tree-line.is-dim { opacity: 0.12; }\r\n.e621x-tree-tier { display: flex; flex-direction: column; align-items: center; width: 100%; max-width: 100%; margin-bottom: 50px; position: relative; z-index: 2; box-sizing: border-box; }\r\n.e621x-tree-divider { display: flex; align-items: center; width: 100%; margin-bottom: 24px; user-select: none; }\r\n.e621x-tree-divider-line { flex: 1; height: 1px; background: rgba(255, 255, 255, 0.08); }\r\n.e621x-tree-divider-label {\r\n  padding: 2px 14px;\r\n  margin: 0 16px;\r\n  font-size: 10px;\r\n  font-weight: 700;\r\n  letter-spacing: 1.2px;\r\n  text-transform: uppercase;\r\n  color: var(--e621x-text-muted);\r\n  background: #0c1a2f;\r\n  border: 1px solid var(--e621x-border-subtle);\r\n  border-radius: 10px;\r\n}\r\n.e621x-tree-cards { display: flex; flex-flow: row wrap; justify-content: center; align-items: flex-start; gap: 36px 24px; width: 100%; max-width: 100%; box-sizing: border-box; }\r\n.e621x-tree-spacer { width: 100%; height: 60px; flex-shrink: 0; pointer-events: none; }\r\n\r\n/* ===== \"show post tree\" button / notices ===== */\r\n.e621x-notice-row { display: flex !important; align-items: center !important; flex-wrap: wrap !important; gap: 8px !important; }\r\n.e621x-notice-inline { display: inline-flex !important; align-items: center !important; gap: 6px !important; min-height: 32px !important; line-height: normal !important; margin: 0 !important; vertical-align: middle !important; }\r\n.e621x-tree-btn { margin-left: 8px; vertical-align: middle; }\r\n\r\n/* ===== Post Mode Background for Extension Tag Script ===== */\r\n#page[data-mode-menu=\"tag-script-ext\"] .content {\r\n  background-color: #402769 !important;\r\n}\r\n\r\n/* ===== tag script panel ===== */\r\n#e621x-tag-script-ui { display: none; margin-top: 0.5em; flex-direction: column; gap: 6px; }\r\n#e621x-tag-script-ui.is-visible { display: flex; }\r\n.e621x-ts-input { width: 100%; min-width: 0; box-sizing: border-box; font-size: 12px; padding: 4px 6px; }\r\n.e621x-ts-grow { flex: 1 1 0; min-width: 0; width: auto; }\r\n.e621x-ts-all { padding: 4px 10px; font-size: 12px; cursor: pointer; flex-shrink: 0; }\r\n.e621x-ts-btn { padding: 4px 6px; font-size: 12px; cursor: pointer; white-space: nowrap; flex-shrink: 0; }\r\n.e621x-ts-row { display: flex; gap: 4px; align-items: center; width: 100%; box-sizing: border-box; }\r\n.e621x-ts-row--spread { justify-content: space-between; padding: 0px 0; font-size: 11px; }\r\n.e621x-ts-label { display: flex; align-items: center; gap: 6px; cursor: pointer; user-select: none; color: var(--e621x-text-muted); }\r\n\r\n/* ===== Hover Zoom ===== */\r\n.e621x-zoom {\r\n  position: fixed;\r\n  z-index: 10000002;\r\n  pointer-events: none;\r\n  padding: 0 !important;\r\n  margin: 0 !important;\r\n  line-height: 0 !important;\r\n  font-size: 0 !important;\r\n  border: 1px solid rgba(255, 255, 255, 0.45);\r\n  background: transparent !important;\r\n  border-radius: 4px;\r\n  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.9);\r\n  overflow: hidden;\r\n  box-sizing: content-box !important;\r\n  display: block;\r\n}\r\n\r\n.e621x-zoom.is-hidden {\r\n  display: none !important;\r\n}\r\n\r\n.e621x-zoom-media {\r\n  display: block !important;\r\n  margin: 0 !important;\r\n  padding: 0 !important;\r\n  border: none !important;\r\n  outline: none !important;\r\n}\r\n\r\n/* ===== Queued Tag Scripts (3px Clean Yellow Outline outside thumbnail) ===== */\r\n.e621x-thumb-queued {\r\n  outline: 3px solid #ffff00 !important;\r\n  outline-offset: 0 !important;\r\n  box-shadow: none !important;\r\n  position: relative !important;\r\n  z-index: 5 !important;\r\n}\r\n\r\n/* ===== Successfully Updated Tag Scripts (3px Clean Green Outline) ===== */\r\n.e621x-thumb-updated {\r\n  outline: 3px solid #22c55e !important;\r\n  outline-offset: 0 !important;\r\n  box-shadow: none !important;\r\n  position: relative !important;\r\n  z-index: 5 !important;\r\n}\r\n\r\n/* ===== Locked Tag Scripts (3px Clean Red Outline) ===== */\r\n.e621x-thumb-locked {\r\n  outline: 3px solid #ef4444 !important;\r\n  outline-offset: 0 !important;\r\n  box-shadow: none !important;\r\n  position: relative !important;\r\n  z-index: 5 !important;\r\n}\r\n\r\n.e621x-ts-queue-link {\r\n  font-size: 11px;\r\n  color: #ffff00 !important;\r\n  font-weight: bold;\r\n  text-decoration: underline;\r\n  margin-left: auto;\r\n  margin-right: 8px;\r\n}\r\n.e621x-ts-queue-link:hover {\r\n  color: #ffffff !important;\r\n}\r\n\r\n/* ===== /posts/timeouted page ===== */\r\n.e621x-queue-page {\r\n  width: 100%;\r\n  max-width: 1600px;\r\n  margin: 20px auto;\r\n  padding: 0 20px 60px;\r\n  box-sizing: border-box;\r\n}\r\n\r\n.e621x-queue-header {\r\n  background: var(--color-section, #152f56);\r\n  border: 1px solid var(--color-section-border, #2a4c7e);\r\n  border-radius: 4px;\r\n  padding: 16px 20px;\r\n  margin-bottom: 24px;\r\n  display: flex;\r\n  flex-wrap: wrap;\r\n  justify-content: space-between;\r\n  align-items: center;\r\n  gap: 16px;\r\n}\r\n\r\n.e621x-queue-title-area h2 {\r\n  margin: 0 0 4px 0;\r\n  font-size: 18px;\r\n  color: #ffffff;\r\n  display: flex;\r\n  align-items: center;\r\n  gap: 10px;\r\n}\r\n\r\n.e621x-queue-badge {\r\n  background: #ffff00;\r\n  color: #000000;\r\n  font-size: 11px;\r\n  font-weight: 700;\r\n  padding: 2px 8px;\r\n  border-radius: 10px;\r\n}\r\n\r\n.e621x-queue-subtitle {\r\n  font-size: 12px;\r\n  color: var(--e621x-text-muted);\r\n}\r\n\r\n.e621x-queue-actions {\r\n  display: flex;\r\n  gap: 10px;\r\n  align-items: center;\r\n}\r\n\r\n.e621x-queue-status-pill {\r\n  font-size: 12px;\r\n  padding: 6px 12px;\r\n  background: #0a1b32;\r\n  border: 1px solid var(--e621x-border-subtle);\r\n  border-radius: 4px;\r\n  color: #ffffff;\r\n}\r\n.e621x-queue-status-pill.is-timeout {\r\n  border-color: #eab308;\r\n  color: #fef08a;\r\n}\r\n.e621x-queue-status-pill.is-ready {\r\n  border-color: #22c55e;\r\n  color: #86efac;\r\n}\r\n\r\n.e621x-queue-card-wrap {\r\n  position: relative;\r\n  display: flex;\r\n  flex-direction: column;\r\n  align-items: center;\r\n  gap: 6px;\r\n}\r\n\r\n.e621x-queue-card-meta {\r\n  width: var(--e621x-w, 160px);\r\n  background: #0a1b32;\r\n  border: 1px solid var(--e621x-border-subtle);\r\n  border-radius: 4px;\r\n  padding: 6px 8px;\r\n  box-sizing: border-box;\r\n  font-size: 11px;\r\n  color: #ffffff;\r\n  display: flex;\r\n  flex-direction: column;\r\n  gap: 4px;\r\n}\r\n\r\n.e621x-queue-diff {\r\n  word-break: break-all;\r\n  font-family: monospace;\r\n  font-size: 10px;\r\n  color: #fef08a;\r\n  max-height: 48px;\r\n  overflow-y: auto;\r\n}\r\n\r\n.e621x-queue-card-actions {\r\n  display: flex;\r\n  justify-content: space-between;\r\n  align-items: center;\r\n  margin-top: 2px;\r\n}\r\n\r\n.e621x-queue-remove-btn {\r\n  background: transparent;\r\n  border: 1px solid #ef4444;\r\n  color: #ef4444;\r\n  font-size: 10px;\r\n  padding: 2px 6px;\r\n  border-radius: 2px;\r\n  cursor: pointer;\r\n  transition: all 0.15s;\r\n}\r\n.e621x-queue-remove-btn:hover {\r\n  background: #ef4444;\r\n  color: #ffffff;\r\n}\r\n\r\n.e621x-queue-empty {\r\n  text-align: center;\r\n  padding: 60px 20px;\r\n  background: var(--color-section, #152f56);\r\n  border: 1px solid var(--color-section-border, #2a4c7e);\r\n  border-radius: 4px;\r\n  color: var(--e621x-text-muted);\r\n}\r\n.e621x-queue-empty h3 {\r\n  color: #ffffff;\r\n  margin-bottom: 8px;\r\n}\r\n\r\n.hidden {\r\n  display: none !important;\r\n}\r\n\r\n/* ===== Tag Script Ctrl Preview Tooltip ===== */\r\n.e621x-ts-preview {\r\n  position: fixed;\r\n  z-index: 10000005;\r\n  pointer-events: none;\r\n  background: #000000;\r\n  border: 1px solid #ffffff;\r\n  border-radius: 2px;\r\n  padding: 8px 12px;\r\n  color: #ffffff;\r\n  font-family: -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif;\r\n  font-size: 13px;\r\n  line-height: 1.5;\r\n  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.85);\r\n  white-space: nowrap;\r\n  display: flex;\r\n  flex-direction: column;\r\n  gap: 2px;\r\n}\r\n\r\n.e621x-ts-preview.is-hidden {\r\n  display: none !important;\r\n}\r\n\r\n.e621x-ts-preview-line {\r\n  display: block;\r\n}\r\n\r\n.e621x-ts-preview-bullet {\r\n  color: #ffffff;\r\n  margin-right: 6px;\r\n  user-select: none;\r\n}\r\n\r\n/* Tag type colors matching e621 categories */\r\n.e621x-tag-type-0, .e621x-tag-type-general { color: #7eb3e6; }\r\n.e621x-tag-type-1, .e621x-tag-type-artist { color: #f2ac08; }\r\n.e621x-tag-type-2, .e621x-tag-type-contributor { color: #00aa00; }\r\n.e621x-tag-type-3, .e621x-tag-type-copyright { color: #dd00aa; }\r\n.e621x-tag-type-4, .e621x-tag-type-character { color: #00aa00; }\r\n.e621x-tag-type-5, .e621x-tag-type-species { color: #ed5d1f; }\r\n.e621x-tag-type-6, .e621x-tag-type-invalid { color: #ff3333; }\r\n.e621x-tag-type-7, .e621x-tag-type-meta { color: #ffffff; }\r\n.e621x-tag-type-8, .e621x-tag-type-lore { color: #2e8b57; }\r\n.e621x-tag-type-command { color: #fef08a; }\r\n.e621x-tag-type-prefix { color: var(--e621x-text-muted); }\r\n\r\n/* ===== Specific Post Edits Filter ===== */\r\n.e621x-specific-edits-wrapper {\r\n  margin-top: 10px;\r\n  width: 100%;\r\n  display: flex;\r\n  flex-direction: column;\r\n  align-items: center;\r\n  text-align: center;\r\n}\r\n\r\n.e621x-specific-edits-trigger {\r\n  font-size: 11px;\r\n  color: #ffff00 !important;\r\n  font-weight: bold;\r\n  text-decoration: underline;\r\n  cursor: pointer;\r\n  display: inline-block;\r\n  text-align: center;\r\n  margin: 6px auto;\r\n  user-select: none;\r\n  transition: color 0.15s ease;\r\n}\r\n\r\n.e621x-specific-edits-trigger:hover {\r\n  color: #ffffff !important;\r\n}\r\n\r\n.e621x-specific-edits-panel {\r\n  background: var(--color-section, #152f56);\r\n  border: 1px solid var(--color-section-border, #2a4c7e);\r\n  border-radius: 4px;\r\n  padding: 12px 14px;\r\n  margin: 8px auto 0 auto;\r\n  width: 100%;\r\n  max-width: 480px;\r\n  box-sizing: border-box;\r\n  display: flex;\r\n  flex-direction: column;\r\n  gap: 10px;\r\n  font-size: 12px;\r\n  text-align: left;\r\n}\r\n\r\n.e621x-specific-edits-panel.is-hidden {\r\n  display: none !important;\r\n}\r\n\r\n.e621x-specific-edits-header {\r\n  display: flex;\r\n  justify-content: space-between;\r\n  align-items: center;\r\n  border-bottom: 1px solid rgba(255, 255, 255, 0.12);\r\n  padding-bottom: 6px;\r\n}\r\n\r\n.e621x-specific-edits-title {\r\n  font-weight: bold;\r\n  color: #ffffff;\r\n  font-size: 12px;\r\n  letter-spacing: 0.3px;\r\n}\r\n\r\n.e621x-specific-edits-close {\r\n  background: transparent;\r\n  border: none;\r\n  color: var(--e621x-text-muted);\r\n  font-size: 16px;\r\n  line-height: 1;\r\n  cursor: pointer;\r\n  padding: 0 4px;\r\n}\r\n\r\n.e621x-specific-edits-close:hover {\r\n  color: #ffffff;\r\n}\r\n\r\n.e621x-specific-edits-fields {\r\n  display: flex;\r\n  flex-direction: column;\r\n  gap: 8px;\r\n}\r\n\r\n.e621x-specific-edits-field {\r\n  display: flex;\r\n  flex-direction: column;\r\n  gap: 3px;\r\n}\r\n\r\n.e621x-specific-edits-field label {\r\n  font-size: 11px;\r\n  color: var(--e621x-text-muted);\r\n  font-weight: 600;\r\n}\r\n\r\n.e621x-specific-edits-input {\r\n  width: 100%;\r\n  box-sizing: border-box;\r\n  font-size: 12px;\r\n  padding: 6px 8px;\r\n  background-color: #ffffff !important;\r\n  color: #000000 !important;\r\n  border: 1px solid #cccccc;\r\n  border-radius: 2px;\r\n  outline: none;\r\n  transition: background-color 0.15s ease, border-color 0.15s ease;\r\n}\r\n\r\n.e621x-specific-edits-input::placeholder {\r\n  color: #777777 !important;\r\n}\r\n\r\n.e621x-specific-edits-input:focus {\r\n  background-color: #ffffcc !important;\r\n  border-color: #777777 !important;\r\n  outline: none !important;\r\n  color: #000000 !important;\r\n}\r\n\r\n.e621x-specific-edits-actions {\r\n  display: flex;\r\n  gap: 6px;\r\n  align-items: center;\r\n  flex-wrap: wrap;\r\n  margin-top: 4px;\r\n}\r\n\r\n.e621x-specific-edits-status {\r\n  font-size: 11px;\r\n  color: #fef08a;\r\n  background: #0a1b32;\r\n  border: 1px solid var(--e621x-border-subtle);\r\n  border-radius: 3px;\r\n  padding: 6px 10px;\r\n  line-height: 1.4;\r\n  word-break: break-word;\r\n}\r\n\r\n.e621x-specific-edits-status.is-error {\r\n  color: #ff6b6b;\r\n  border-color: #7f1d1d;\r\n}\r\n\r\n.e621x-specific-edits-status a {\r\n  color: #ffff00;\r\n  text-decoration: underline;\r\n  margin-left: 4px;\r\n  font-weight: 600;\r\n}\r\n\r\n/* ===== Tag Update Statistics Modal & Table ===== */\r\n.e621x-specific-edits-triggers-row {\r\n  display: flex;\r\n  gap: 10px;\r\n  align-items: center;\r\n  justify-content: center;\r\n  margin: 6px auto;\r\n}\r\n\r\n.e621x-trigger-sep {\r\n  color: var(--e621x-text-muted);\r\n  font-size: 13px;\r\n  user-select: none;\r\n}\r\n\r\n.e621x-stats-title {\r\n  font-size: 15px;\r\n  font-weight: 700;\r\n  color: #ffffff;\r\n  letter-spacing: 0.4px;\r\n}\r\n\r\n/* Progress Box */\r\n.e621x-stats-progress-box {\r\n  padding: 30px 24px;\r\n  display: flex;\r\n  flex-direction: column;\r\n  align-items: center;\r\n  gap: 16px;\r\n  background: rgba(10, 27, 50, 0.5);\r\n}\r\n\r\n.e621x-stats-progress-text {\r\n  font-size: 14px;\r\n  color: #fef08a;\r\n  font-weight: 600;\r\n  text-align: center;\r\n}\r\n\r\n.e621x-stats-progress-track {\r\n  width: 100%;\r\n  max-width: 500px;\r\n  height: 8px;\r\n  background: #0a1b32;\r\n  border: 1px solid var(--e621x-border-subtle);\r\n  border-radius: 4px;\r\n  overflow: hidden;\r\n}\r\n\r\n.e621x-stats-progress-fill {\r\n  height: 100%;\r\n  width: 0%;\r\n  background: #3b82f6;\r\n  transition: width 0.25s ease;\r\n}\r\n\r\n.e621x-stats-progress-actions {\r\n  display: flex;\r\n  gap: 12px;\r\n}\r\n\r\n/* Summary Bar */\r\n.e621x-stats-summary-bar {\r\n  display: grid;\r\n  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));\r\n  gap: 10px;\r\n  padding: 12px 18px;\r\n  background: #0e223d;\r\n  border-bottom: 1px solid var(--color-section-border, #2a4c7e);\r\n}\r\n\r\n.e621x-stats-summary-card {\r\n  display: flex;\r\n  flex-direction: column;\r\n  align-items: center;\r\n  justify-content: center;\r\n  background: #0a1b32;\r\n  border: 1px solid var(--e621x-border-subtle);\r\n  border-radius: 4px;\r\n  padding: 8px 10px;\r\n  text-align: center;\r\n}\r\n\r\n.e621x-stats-summary-num {\r\n  font-size: 18px;\r\n  font-weight: 700;\r\n  color: #ffffff;\r\n}\r\n\r\n.e621x-stats-summary-lbl {\r\n  font-size: 10px;\r\n  text-transform: uppercase;\r\n  color: var(--e621x-text-muted);\r\n  letter-spacing: 0.8px;\r\n  margin-top: 2px;\r\n}\r\n\r\n.e621x-color-add {\r\n  color: #22c55e !important;\r\n}\r\n\r\n.e621x-color-rem {\r\n  color: #ef4444 !important;\r\n}\r\n\r\n/* Toolbar */\r\n.e621x-stats-toolbar {\r\n  display: flex;\r\n  flex-wrap: wrap;\r\n  justify-content: space-between;\r\n  align-items: center;\r\n  gap: 10px;\r\n  padding: 10px 18px;\r\n  background: #0c1c30;\r\n  border-bottom: 1px solid var(--e621x-border-subtle);\r\n}\r\n\r\n.e621x-stats-toolbar-group {\r\n  display: flex;\r\n  align-items: center;\r\n  gap: 8px;\r\n  flex-wrap: wrap;\r\n}\r\n\r\n.e621x-stats-search {\r\n  width: 190px;\r\n  background: #ffffff !important;\r\n  color: #000000 !important;\r\n  padding: 5px 8px;\r\n  font-size: 12px;\r\n  border-radius: 2px;\r\n}\r\n\r\n.e621x-stats-select {\r\n  padding: 5px 8px;\r\n  font-size: 12px;\r\n  background: #0a1b32;\r\n  color: #ffffff;\r\n  border: 1px solid var(--e621x-border-subtle);\r\n  border-radius: 2px;\r\n  outline: none;\r\n  cursor: pointer;\r\n}\r\n\r\n/* Table Area */\r\n.e621x-stats-table-wrap {\r\n  flex: 1;\r\n  overflow-y: auto;\r\n  padding: 0;\r\n  background: #0a1728;\r\n}\r\n\r\n.e621x-stats-table {\r\n  width: 100%;\r\n  border-collapse: collapse;\r\n  font-size: 12px;\r\n  text-align: left;\r\n}\r\n\r\n.e621x-stats-table th {\r\n  position: sticky;\r\n  top: 0;\r\n  background: #0a1b32;\r\n  color: var(--e621x-text-muted);\r\n  font-size: 11px;\r\n  text-transform: uppercase;\r\n  letter-spacing: 0.6px;\r\n  padding: 9px 14px;\r\n  border-bottom: 1px solid var(--e621x-border-subtle);\r\n  z-index: 2;\r\n}\r\n\r\n.e621x-stats-table td {\r\n  padding: 7px 14px;\r\n  border-bottom: 1px solid rgba(255, 255, 255, 0.05);\r\n  color: #ffffff;\r\n}\r\n\r\n.e621x-stats-row:hover {\r\n  background: rgba(255, 255, 255, 0.04);\r\n}\r\n\r\n.e621x-stats-tag-link {\r\n  font-weight: 600;\r\n  text-decoration: none;\r\n  display: inline-block;\r\n  transition: opacity 0.15s;\r\n}\r\n\r\n.e621x-stats-tag-link:hover {\r\n  text-decoration: underline;\r\n  opacity: 0.85;\r\n}\r\n\r\n.e621x-cat-badge {\r\n  display: inline-block;\r\n  font-size: 9px;\r\n  font-weight: 700;\r\n  text-transform: uppercase;\r\n  letter-spacing: 0.6px;\r\n  padding: 1px 6px;\r\n  border-radius: 10px;\r\n  border: 1px solid currentColor;\r\n  background: rgba(0, 0, 0, 0.3);\r\n}\r\n\r\n.e621x-cat-badge.e621x-tag-type-0,\r\n.e621x-cat-badge.e621x-tag-type-general {\r\n  color: var(--e621x-text-muted);\r\n  border-color: rgba(138, 155, 168, 0.4);\r\n}\r\n\r\n.e621x-stats-count-link {\r\n  font-weight: 700;\r\n  text-decoration: none;\r\n  cursor: pointer;\r\n}\r\n\r\n.e621x-stats-count-link:hover {\r\n  text-decoration: underline;\r\n}\r\n\r\n.e621x-stats-count-zero {\r\n  color: var(--e621x-text-muted);\r\n}\r\n\r\n.e621x-stats-date {\r\n  color: var(--e621x-text-muted);\r\n  font-family: monospace;\r\n  font-size: 11px;\r\n}\r\n\r\n.e621x-stats-empty {\r\n  text-align: center;\r\n  padding: 40px 10px;\r\n  color: var(--e621x-text-muted);\r\n  font-size: 13px;\r\n}\r\n\r\n/* Pagination Bar */\r\n.e621x-stats-pagination {\r\n  display: flex;\r\n  justify-content: space-between;\r\n  align-items: center;\r\n  padding: 8px 18px;\r\n  background: #0a1b32;\r\n  border-top: 1px solid var(--e621x-border-subtle);\r\n}\r\n\r\n.e621x-stats-page-info {\r\n  font-size: 11px;\r\n  color: var(--e621x-text-muted);\r\n}\r\n\r\n.e621x-stats-pagination-buttons {\r\n  display: flex;\r\n  gap: 8px;\r\n}\r\n\r\n.hidden,\r\n.e621x-stats-progress-box.hidden {\r\n  display: none !important;\r\n}\r\n\r\n/* ===== Staff AI Heuristics ===== */\r\n.e621x-ai-row {\r\n  margin-top: 6px !important;\r\n  display: flex !important;\r\n  flex-direction: column !important;\r\n  gap: 4px !important;\r\n}\r\n\r\n.e621x-ai-label {\r\n  font-weight: 600;\r\n  color: var(--e621x-text-muted);\r\n}\r\n\r\n.e621x-ai-badge {\r\n  display: inline-block;\r\n  padding: 2px 8px;\r\n  border-radius: 4px;\r\n  font-size: 11px;\r\n  font-weight: bold;\r\n  letter-spacing: 0.3px;\r\n  width: fit-content;\r\n}\r\n\r\n.e621x-ai-badge--loading {\r\n  background: #334155;\r\n  color: var(--e621x-text-muted);\r\n}\r\n\r\n.e621x-ai-badge--clean {\r\n  background: rgba(34, 197, 94, 0.15);\r\n  border: 1px solid #22c55e;\r\n  color: #86efac;\r\n}\r\n\r\n.e621x-ai-badge--warning {\r\n  background: rgba(234, 179, 8, 0.15);\r\n  border: 1px solid #eab308;\r\n  color: #fef08a;\r\n}\r\n\r\n.e621x-ai-badge--danger {\r\n  background: rgba(239, 68, 68, 0.2);\r\n  border: 1px solid #ef4444;\r\n  color: #fca5a5;\r\n  animation: pulse-danger 2s infinite ease-in-out;\r\n}\r\n\r\n.e621x-ai-badge--flagged {\r\n  background: rgba(138, 155, 168, 0.15);\r\n  border: 1px solid var(--e621x-text-muted);\r\n  color: #d1d5db;\r\n}\r\n\r\n@keyframes pulse-danger {\r\n  0%, 100% { opacity: 1; }\r\n  50% { opacity: 0.8; }\r\n}\r\n\r\n.e621x-ai-reasons {\r\n  font-size: 10px;\r\n  color: var(--e621x-text-muted);\r\n  word-break: break-word;\r\n  line-height: 1.3;\r\n}\r\n\r\n.e621x-ai-actions {\r\n  display: flex;\r\n  gap: 6px;\r\n  margin-top: 4px;\r\n}\r\n\r\n.e621x-ai-raw {\r\n  max-height: 140px;\r\n  overflow-y: auto;\r\n  background: #0a1b32;\r\n  border: 1px solid var(--e621x-border-subtle);\r\n  border-radius: 3px;\r\n  padding: 6px;\r\n  font-size: 9px;\r\n  color: var(--e621x-text-muted);\r\n  white-space: pre-wrap;\r\n  word-break: break-all;\r\n}\r\n\r\n/* ===== Protected Blacklist UI & Editor ===== */\r\n.blacklist-ui:not(.blacklist-inline) .blacklist-filters.e621x-has-protected {\r\n  margin-left: -4px;\r\n  padding-left: 4px;\r\n  padding-bottom: 2px;\r\n}\r\n\r\n.blacklist-ui .blacklist-filters li.e621x-blacklist-protected-group {\r\n  display: block !important;\r\n  align-self: flex-start;\r\n  max-width: calc(100% + 4px);\r\n  margin: 0 0 0 -4px;\r\n  padding: 4px 3px;\r\n  background: rgba(0, 0, 0, 0.3);\r\n  border: 1px solid rgba(255, 255, 255, 0.14);\r\n  box-sizing: border-box;\r\n  cursor: default !important;\r\n}\r\n\r\n.blacklist-ui .blacklist-filters li.e621x-blacklist-protected-group::before {\r\n  content: none !important;\r\n  display: none !important;\r\n}\r\n\r\n.blacklist-ui .blacklist-filters ul.e621x-blacklist-protected-list {\r\n  display: flex;\r\n  flex-flow: column;\r\n  gap: 0.1rem;\r\n  margin: 0;\r\n  padding: 0;\r\n  list-style: none;\r\n}\r\n\r\n.blacklist-ui .blacklist-filters li.e621x-blacklist-protected {\r\n  cursor: default !important;\r\n  opacity: 0.72;\r\n}\r\n\r\n.blacklist-ui .blacklist-filters li.e621x-blacklist-protected a,\r\n.blacklist-ui .blacklist-filters li.e621x-blacklist-protected a:hover,\r\n.blacklist-ui .blacklist-filters li.e621x-blacklist-protected a:focus {\r\n  cursor: default !important;\r\n  text-decoration: none !important;\r\n  color: var(--color-link) !important;\r\n}\r\n\r\n.blacklist-ui .blacklist-filters li.e621x-blacklist-protected[enabled=\"false\"] a,\r\n.blacklist-ui .blacklist-filters li.e621x-blacklist-protected[enabled=\"false\"] a:hover,\r\n.blacklist-ui .blacklist-filters li.e621x-blacklist-protected[enabled=\"false\"] a:focus {\r\n  color: var(--color-text-muted) !important;\r\n}\r\n\r\n.blacklist-ui.blacklist-inline .blacklist-filters li.e621x-blacklist-protected-group {\r\n  display: inline-flex !important;\r\n  max-width: 100%;\r\n  margin: 0;\r\n  padding: 4px 3px;\r\n}\r\n\r\n.blacklist-ui.blacklist-inline .blacklist-filters ul.e621x-blacklist-protected-list {\r\n  flex-flow: row wrap;\r\n  gap: 0.125rem 0.5rem;\r\n}\r\n\r\n.blacklist-ui .blacklist-footer button.blacklist-toggle-all.e621x-hidden {\r\n  display: none !important;\r\n}\r\n\r\n#image-container.blacklisted.e621x-protected-blacklisted img,\r\n#image-container.blacklisted.e621x-protected-blacklisted video {\r\n  background-image: none !important;\r\n}\r\n\r\n#image-container.blacklisted.e621x-protected-blacklisted::after {\r\n  content: \"protected\\A blacklisted\";\r\n  white-space: pre-line;\r\n  text-align: center;\r\n  position: absolute;\r\n  inset: 0;\r\n  display: flex;\r\n  align-items: center;\r\n  justify-content: center;\r\n  font-family: Roboto, Verdana, Geneva, sans-serif;\r\n  font-size: 24px;\r\n  line-height: 1.2;\r\n  font-weight: 400;\r\n  color: rgba(255, 255, 255, 0.35);\r\n  pointer-events: none;\r\n  user-select: none;\r\n}\r\n\r\n@media not all and (min-width: 50rem) {\r\n  #image-container.blacklisted.e621x-protected-blacklisted::after {\r\n    font-size: 16px;\r\n  }\r\n}\r\n\r\narticle.thumbnail.blacklisted.e621x-protected-blacklisted a.thm-link:before {\r\n  content: \"protected\\A blacklisted\";\r\n  white-space: pre-line;\r\n  text-align: center;\r\n}\r\n\r\n/* Segmented editor for #blacklist-edit and #user_blacklisted_tags */\r\n.e621x-blk-editor {\r\n  display: flex;\r\n  flex-direction: column;\r\n  width: 100%;\r\n  padding: 6px 8px;\r\n  box-sizing: border-box;\r\n  overflow-y: auto;\r\n  overflow-x: hidden;\r\n  cursor: text;\r\n}\r\n\r\n.e621x-blk-editor--dialog {\r\n  min-height: 140px;\r\n  max-height: 220px;\r\n  margin-bottom: 6px;\r\n}\r\n\r\n.e621x-blk-editor--settings {\r\n  min-height: 20em;\r\n  max-height: 55vh;\r\n}\r\n\r\n.e621x-blk-segment {\r\n  display: block;\r\n  width: 100%;\r\n  min-width: 0;\r\n  margin: 0;\r\n  padding: 0;\r\n  border: none !important;\r\n  outline: none !important;\r\n  box-shadow: none !important;\r\n  background: transparent !important;\r\n  color: inherit !important;\r\n  font: inherit !important;\r\n  line-height: inherit !important;\r\n  resize: none !important;\r\n  overflow: hidden !important;\r\n  box-sizing: border-box;\r\n}\r\n\r\n.e621x-blk-protected-line {\r\n  display: block;\r\n  width: fit-content;\r\n  max-width: 100%;\r\n  margin: 2px 0 2px -4px;\r\n  padding: 4px 3px;\r\n  background: rgba(0, 0, 0, 0.3);\r\n  border: 1px solid rgba(255, 255, 255, 0.14);\r\n  opacity: 0.72;\r\n  color: inherit;\r\n  font: inherit;\r\n  line-height: inherit;\r\n  white-space: pre-wrap;\r\n  word-break: break-word;\r\n  box-sizing: border-box;\r\n  user-select: none;\r\n  cursor: default;\r\n}"};
+	const extensionCssData = {    "styles/extras.css": ":root {\r\n  --e621x-text-muted: #8a9ba8;\r\n  --e621x-border-subtle: #24416b;\r\n}\r\n\r\n/* ===== toast queue & items ===== */\r\n.e621x-toast-container {\r\n  position: fixed;\r\n  bottom: 24px;\r\n  right: 24px;\r\n  z-index: 999999;\r\n  display: flex;\r\n  flex-direction: column-reverse;\r\n  gap: 8px;\r\n  pointer-events: none;\r\n}\r\n.e621x-toast {\r\n  position: relative;\r\n  background: #000;\r\n  color: #fff;\r\n  border: 1px solid #444;\r\n  padding: 10px 16px;\r\n  font: 12px/1.4 -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif;\r\n  letter-spacing: 0.3px;\r\n  pointer-events: auto;\r\n  transition: opacity 0.3s ease, transform 0.3s ease;\r\n  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.6);\r\n  max-width: 380px;\r\n  word-break: break-word;\r\n}\r\n.e621x-toast--error {\r\n  background: #1a1a1a;\r\n  border-color: #ff4444;\r\n}\r\n.e621x-toast.is-hiding {\r\n  opacity: 0;\r\n  transform: translateY(6px);\r\n}\r\n\r\n/* ===== button modifiers ===== */\r\n.st-button--sm {\r\n  padding: 2px 8px !important;\r\n  font-size: 11px !important;\r\n  line-height: 1.4 !important;\r\n  cursor: pointer;\r\n  white-space: nowrap;\r\n}\r\n\r\n/* ===== thumbnail card (size/fit come from --e621x-* variables set on the container) ===== */\r\n.e621x-thumb {\r\n  margin: 0 !important; float: none !important; align-self: center !important;\r\n  width: var(--e621x-w, 160px) !important; height: var(--e621x-h, 210px) !important;\r\n  background: var(--color-section, #152f56) !important;\r\n  display: flex !important; flex-direction: column !important;\r\n  position: relative !important; overflow: visible !important;\r\n  z-index: 2; box-sizing: border-box !important;\r\n  transition: transform 0.15s ease, box-shadow 0.15s ease;\r\n}\r\n.e621x-thumb:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0, 0, 0, 0.6); }\r\n.e621x-thumb .thm-link {\r\n  flex: 1 1 auto !important; width: 100% !important; min-height: 0 !important;\r\n  position: relative !important; display: flex !important;\r\n  align-items: center !important; justify-content: center !important; overflow: hidden !important;\r\n}\r\n.e621x-thumb picture { display: flex; width: 100%; height: 100%; align-items: center; justify-content: center; overflow: hidden; }\r\n.e621x-thumb .thm-img-thumb { width: 100%; height: 100%; object-fit: var(--e621x-fit, cover); object-position: center; display: block; }\r\n.e621x-thumb .thm-desc {\r\n  width: 100% !important; max-width: 100% !important; box-sizing: border-box !important;\r\n  margin: 0 !important; align-self: stretch !important; flex-shrink: 0 !important;\r\n  border-radius: 0 0 4px 4px !important;\r\n}\r\n.e621x-pin {\r\n  position: absolute; left: 50%; transform: translateX(-50%);\r\n  width: 18px; height: 18px; border-radius: 50%; box-sizing: border-box;\r\n  background: #152f56; border: 2px solid #3b6aa0; color: #fff;\r\n  font-size: 10px; font-weight: bold; display: flex; align-items: center; justify-content: center;\r\n  z-index: 10; pointer-events: none;\r\n}\r\n.e621x-pin--top { top: -16px; }\r\n.e621x-pin--bottom { bottom: -16px; }\r\n\r\n/* ===== modals (tree & stats) ===== */\r\n.e621x-tree-overlay,\r\n.e621x-stats-overlay {\r\n  position: fixed;\r\n  inset: 0;\r\n  background: rgba(0, 0, 0, 0.75);\r\n  z-index: 1000000;\r\n  backdrop-filter: blur(2px);\r\n  display: flex;\r\n  align-items: center;\r\n  justify-content: center;\r\n}\r\n.e621x-tree-dialog,\r\n.e621x-stats-dialog {\r\n  position: fixed !important;\r\n  inset: 40px;\r\n  margin: 0;\r\n  padding: 0;\r\n  background: var(--color-section, #152f56);\r\n  border: 1px solid var(--color-section-border, #2a4c7e);\r\n  border-radius: 4px;\r\n  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8);\r\n  z-index: 1000001;\r\n  display: flex;\r\n  flex-direction: column;\r\n  overflow: hidden;\r\n  box-sizing: border-box;\r\n}\r\n.e621x-tree-titlebar,\r\n.e621x-stats-header {\r\n  display: flex;\r\n  justify-content: space-between;\r\n  align-items: center;\r\n  padding: 8px 16px;\r\n  background: #0a1b32;\r\n  border-bottom: 1px solid var(--color-section-border, #2a4c7e);\r\n}\r\n.e621x-tree-toolbar { display: flex; gap: 8px; align-items: center; }\r\n.e621x-tree-close,\r\n.e621x-modal-close {\r\n  font-size: 20px;\r\n  line-height: 1;\r\n  padding: 2px 8px;\r\n  cursor: pointer;\r\n}\r\n.e621x-tree-content { flex: 1; overflow: auto; position: relative; padding: 0; width: 100%; box-sizing: border-box; }\r\n.e621x-tree-message { margin: 40px auto; text-align: center; color: var(--e621x-text-muted); }\r\n.e621x-tree-message--error { color: #ff5555; }\r\n.e621x-tree { position: relative; display: flex; flex-direction: column; align-items: center; width: 100%; min-width: 100%; margin: 0 auto; padding: 30px 24px 0; box-sizing: border-box; }\r\n.e621x-tree-lines { position: absolute; top: 0; left: 0; pointer-events: none; z-index: 1; overflow: visible; }\r\n.e621x-tree-line { stroke: rgba(255, 255, 255, 0.22); stroke-width: 1.5; fill: none; transition: stroke 0.15s ease, stroke-width 0.15s ease, opacity 0.15s ease; }\r\n.e621x-tree-line.is-active { stroke: #3b82f6; stroke-width: 2.5; }\r\n.e621x-tree-line.is-dim { opacity: 0.12; }\r\n.e621x-tree-tier { display: flex; flex-direction: column; align-items: center; width: 100%; max-width: 100%; margin-bottom: 50px; position: relative; z-index: 2; box-sizing: border-box; }\r\n.e621x-tree-divider { display: flex; align-items: center; width: 100%; margin-bottom: 24px; user-select: none; }\r\n.e621x-tree-divider-line { flex: 1; height: 1px; background: rgba(255, 255, 255, 0.08); }\r\n.e621x-tree-divider-label {\r\n  padding: 2px 14px;\r\n  margin: 0 16px;\r\n  font-size: 10px;\r\n  font-weight: 700;\r\n  letter-spacing: 1.2px;\r\n  text-transform: uppercase;\r\n  color: var(--e621x-text-muted);\r\n  background: #0c1a2f;\r\n  border: 1px solid var(--e621x-border-subtle);\r\n  border-radius: 10px;\r\n}\r\n.e621x-tree-cards { display: flex; flex-flow: row wrap; justify-content: center; align-items: flex-start; gap: 36px 24px; width: 100%; max-width: 100%; box-sizing: border-box; }\r\n.e621x-tree-spacer { width: 100%; height: 60px; flex-shrink: 0; pointer-events: none; }\r\n\r\n/* ===== \"show post tree\" button / notices ===== */\r\n.e621x-notice-row { display: flex !important; align-items: center !important; flex-wrap: wrap !important; gap: 8px !important; }\r\n.e621x-notice-inline { display: inline-flex !important; align-items: center !important; gap: 6px !important; min-height: 32px !important; line-height: normal !important; margin: 0 !important; vertical-align: middle !important; }\r\n.e621x-tree-btn { margin-left: 8px; vertical-align: middle; }\r\n\r\n/* ===== Post Mode Background for Extension Tag Script ===== */\r\n#page[data-mode-menu=\"tag-script-ext\"] .content {\r\n  background-color: #402769 !important;\r\n}\r\n\r\n/* ===== tag script panel ===== */\r\n#e621x-tag-script-ui { display: none; margin-top: 0.5em; flex-direction: column; gap: 6px; }\r\n#e621x-tag-script-ui.is-visible { display: flex; }\r\n.e621x-ts-input { width: 100%; min-width: 0; box-sizing: border-box; font-size: 12px; padding: 4px 6px; }\r\n.e621x-ts-grow { flex: 1 1 0; min-width: 0; width: auto; }\r\n.e621x-ts-all { padding: 4px 10px; font-size: 12px; cursor: pointer; flex-shrink: 0; }\r\n.e621x-ts-btn { padding: 4px 6px; font-size: 12px; cursor: pointer; white-space: nowrap; flex-shrink: 0; }\r\n.e621x-ts-row { display: flex; gap: 4px; align-items: center; width: 100%; box-sizing: border-box; }\r\n.e621x-ts-row--spread { justify-content: space-between; padding: 0px 0; font-size: 11px; }\r\n.e621x-ts-label { display: flex; align-items: center; gap: 6px; cursor: pointer; user-select: none; color: var(--e621x-text-muted); }\r\n\r\n/* ===== Hover Zoom ===== */\r\n.e621x-zoom {\r\n  position: fixed;\r\n  z-index: 10000002;\r\n  pointer-events: none;\r\n  padding: 0 !important;\r\n  margin: 0 !important;\r\n  line-height: 0 !important;\r\n  font-size: 0 !important;\r\n  border: 1px solid rgba(255, 255, 255, 0.45);\r\n  background: transparent !important;\r\n  border-radius: 4px;\r\n  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.9);\r\n  overflow: hidden;\r\n  box-sizing: content-box !important;\r\n  display: block;\r\n}\r\n\r\n.e621x-zoom.is-hidden {\r\n  display: none !important;\r\n}\r\n\r\n.e621x-zoom-media {\r\n  display: block !important;\r\n  margin: 0 !important;\r\n  padding: 0 !important;\r\n  border: none !important;\r\n  outline: none !important;\r\n}\r\n\r\n/* ===== Queued Tag Scripts (3px Clean Yellow Outline outside thumbnail) ===== */\r\n.e621x-thumb-queued {\r\n  outline: 3px solid #ffff00 !important;\r\n  outline-offset: 0 !important;\r\n  box-shadow: none !important;\r\n  position: relative !important;\r\n  z-index: 5 !important;\r\n}\r\n\r\n/* ===== Successfully Updated Tag Scripts (3px Clean Green Outline) ===== */\r\n.e621x-thumb-updated {\r\n  outline: 3px solid #22c55e !important;\r\n  outline-offset: 0 !important;\r\n  box-shadow: none !important;\r\n  position: relative !important;\r\n  z-index: 5 !important;\r\n}\r\n\r\n/* ===== Locked Tag Scripts (3px Clean Red Outline) ===== */\r\n.e621x-thumb-locked {\r\n  outline: 3px solid #ef4444 !important;\r\n  outline-offset: 0 !important;\r\n  box-shadow: none !important;\r\n  position: relative !important;\r\n  z-index: 5 !important;\r\n}\r\n\r\n.e621x-ts-queue-link {\r\n  font-size: 11px;\r\n  color: #ffff00 !important;\r\n  font-weight: bold;\r\n  text-decoration: underline;\r\n  margin-left: auto;\r\n  margin-right: 8px;\r\n}\r\n.e621x-ts-queue-link:hover {\r\n  color: #ffffff !important;\r\n}\r\n\r\n/* ===== /posts/timeouted page ===== */\r\n.e621x-queue-page {\r\n  width: 100%;\r\n  max-width: 1600px;\r\n  margin: 20px auto;\r\n  padding: 0 20px 60px;\r\n  box-sizing: border-box;\r\n}\r\n\r\n.e621x-queue-header {\r\n  background: var(--color-section, #152f56);\r\n  border: 1px solid var(--color-section-border, #2a4c7e);\r\n  border-radius: 4px;\r\n  padding: 16px 20px;\r\n  margin-bottom: 24px;\r\n  display: flex;\r\n  flex-wrap: wrap;\r\n  justify-content: space-between;\r\n  align-items: center;\r\n  gap: 16px;\r\n}\r\n\r\n.e621x-queue-title-area h2 {\r\n  margin: 0 0 4px 0;\r\n  font-size: 18px;\r\n  color: #ffffff;\r\n  display: flex;\r\n  align-items: center;\r\n  gap: 10px;\r\n}\r\n\r\n.e621x-queue-badge {\r\n  background: #ffff00;\r\n  color: #000000;\r\n  font-size: 11px;\r\n  font-weight: 700;\r\n  padding: 2px 8px;\r\n  border-radius: 10px;\r\n}\r\n\r\n.e621x-queue-subtitle {\r\n  font-size: 12px;\r\n  color: var(--e621x-text-muted);\r\n}\r\n\r\n.e621x-queue-actions {\r\n  display: flex;\r\n  gap: 10px;\r\n  align-items: center;\r\n}\r\n\r\n.e621x-queue-status-pill {\r\n  font-size: 12px;\r\n  padding: 6px 12px;\r\n  background: #0a1b32;\r\n  border: 1px solid var(--e621x-border-subtle);\r\n  border-radius: 4px;\r\n  color: #ffffff;\r\n}\r\n.e621x-queue-status-pill.is-timeout {\r\n  border-color: #eab308;\r\n  color: #fef08a;\r\n}\r\n.e621x-queue-status-pill.is-ready {\r\n  border-color: #22c55e;\r\n  color: #86efac;\r\n}\r\n\r\n.e621x-queue-card-wrap {\r\n  position: relative;\r\n  display: flex;\r\n  flex-direction: column;\r\n  align-items: center;\r\n  gap: 6px;\r\n}\r\n\r\n.e621x-queue-card-meta {\r\n  width: var(--e621x-w, 160px);\r\n  background: #0a1b32;\r\n  border: 1px solid var(--e621x-border-subtle);\r\n  border-radius: 4px;\r\n  padding: 6px 8px;\r\n  box-sizing: border-box;\r\n  font-size: 11px;\r\n  color: #ffffff;\r\n  display: flex;\r\n  flex-direction: column;\r\n  gap: 4px;\r\n}\r\n\r\n.e621x-queue-diff {\r\n  word-break: break-all;\r\n  font-family: monospace;\r\n  font-size: 10px;\r\n  color: #fef08a;\r\n  max-height: 48px;\r\n  overflow-y: auto;\r\n}\r\n\r\n.e621x-queue-card-actions {\r\n  display: flex;\r\n  justify-content: space-between;\r\n  align-items: center;\r\n  margin-top: 2px;\r\n}\r\n\r\n.e621x-queue-remove-btn {\r\n  background: transparent;\r\n  border: 1px solid #ef4444;\r\n  color: #ef4444;\r\n  font-size: 10px;\r\n  padding: 2px 6px;\r\n  border-radius: 2px;\r\n  cursor: pointer;\r\n  transition: all 0.15s;\r\n}\r\n.e621x-queue-remove-btn:hover {\r\n  background: #ef4444;\r\n  color: #ffffff;\r\n}\r\n\r\n.e621x-queue-empty {\r\n  text-align: center;\r\n  padding: 60px 20px;\r\n  background: var(--color-section, #152f56);\r\n  border: 1px solid var(--color-section-border, #2a4c7e);\r\n  border-radius: 4px;\r\n  color: var(--e621x-text-muted);\r\n}\r\n.e621x-queue-empty h3 {\r\n  color: #ffffff;\r\n  margin-bottom: 8px;\r\n}\r\n\r\n.hidden {\r\n  display: none !important;\r\n}\r\n\r\n/* ===== Tag Script Ctrl Preview Tooltip ===== */\r\n.e621x-ts-preview {\r\n  position: fixed;\r\n  z-index: 10000005;\r\n  pointer-events: none;\r\n  background: #000000;\r\n  border: 1px solid #ffffff;\r\n  border-radius: 2px;\r\n  padding: 8px 12px;\r\n  color: #ffffff;\r\n  font-family: -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif;\r\n  font-size: 13px;\r\n  line-height: 1.5;\r\n  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.85);\r\n  white-space: nowrap;\r\n  display: flex;\r\n  flex-direction: column;\r\n  gap: 2px;\r\n}\r\n\r\n.e621x-ts-preview.is-hidden {\r\n  display: none !important;\r\n}\r\n\r\n.e621x-ts-preview-line {\r\n  display: block;\r\n}\r\n\r\n.e621x-ts-preview-bullet {\r\n  color: #ffffff;\r\n  margin-right: 6px;\r\n  user-select: none;\r\n}\r\n\r\n/* Tag type colors matching e621 categories */\r\n.e621x-tag-type-0, .e621x-tag-type-general { color: #7eb3e6; }\r\n.e621x-tag-type-1, .e621x-tag-type-artist { color: #f2ac08; }\r\n.e621x-tag-type-2, .e621x-tag-type-contributor { color: #00aa00; }\r\n.e621x-tag-type-3, .e621x-tag-type-copyright { color: #dd00aa; }\r\n.e621x-tag-type-4, .e621x-tag-type-character { color: #00aa00; }\r\n.e621x-tag-type-5, .e621x-tag-type-species { color: #ed5d1f; }\r\n.e621x-tag-type-6, .e621x-tag-type-invalid { color: #ff3333; }\r\n.e621x-tag-type-7, .e621x-tag-type-meta { color: #ffffff; }\r\n.e621x-tag-type-8, .e621x-tag-type-lore { color: #2e8b57; }\r\n.e621x-tag-type-command { color: #fef08a; }\r\n.e621x-tag-type-prefix { color: var(--e621x-text-muted); }\r\n\r\n/* ===== Specific Post Edits Filter ===== */\r\n.e621x-specific-edits-wrapper {\r\n  margin-top: 10px;\r\n  width: 100%;\r\n  display: flex;\r\n  flex-direction: column;\r\n  align-items: center;\r\n  text-align: center;\r\n}\r\n\r\n.e621x-specific-edits-trigger {\r\n  font-size: 11px;\r\n  color: #ffff00 !important;\r\n  font-weight: bold;\r\n  text-decoration: underline;\r\n  cursor: pointer;\r\n  display: inline-block;\r\n  text-align: center;\r\n  margin: 6px auto;\r\n  user-select: none;\r\n  transition: color 0.15s ease;\r\n}\r\n\r\n.e621x-specific-edits-trigger:hover {\r\n  color: #ffffff !important;\r\n}\r\n\r\n.e621x-specific-edits-panel {\r\n  background: var(--color-section, #152f56);\r\n  border: 1px solid var(--color-section-border, #2a4c7e);\r\n  border-radius: 4px;\r\n  padding: 12px 14px;\r\n  margin: 8px auto 0 auto;\r\n  width: 100%;\r\n  max-width: 480px;\r\n  box-sizing: border-box;\r\n  display: flex;\r\n  flex-direction: column;\r\n  gap: 10px;\r\n  font-size: 12px;\r\n  text-align: left;\r\n}\r\n\r\n.e621x-specific-edits-panel.is-hidden {\r\n  display: none !important;\r\n}\r\n\r\n.e621x-specific-edits-header {\r\n  display: flex;\r\n  justify-content: space-between;\r\n  align-items: center;\r\n  border-bottom: 1px solid rgba(255, 255, 255, 0.12);\r\n  padding-bottom: 6px;\r\n}\r\n\r\n.e621x-specific-edits-title {\r\n  font-weight: bold;\r\n  color: #ffffff;\r\n  font-size: 12px;\r\n  letter-spacing: 0.3px;\r\n}\r\n\r\n.e621x-specific-edits-close {\r\n  background: transparent;\r\n  border: none;\r\n  color: var(--e621x-text-muted);\r\n  font-size: 16px;\r\n  line-height: 1;\r\n  cursor: pointer;\r\n  padding: 0 4px;\r\n}\r\n\r\n.e621x-specific-edits-close:hover {\r\n  color: #ffffff;\r\n}\r\n\r\n.e621x-specific-edits-fields {\r\n  display: flex;\r\n  flex-direction: column;\r\n  gap: 8px;\r\n}\r\n\r\n.e621x-specific-edits-field {\r\n  display: flex;\r\n  flex-direction: column;\r\n  gap: 3px;\r\n}\r\n\r\n.e621x-specific-edits-field label {\r\n  font-size: 11px;\r\n  color: var(--e621x-text-muted);\r\n  font-weight: 600;\r\n}\r\n\r\n.e621x-specific-edits-input {\r\n  width: 100%;\r\n  box-sizing: border-box;\r\n  font-size: 12px;\r\n  padding: 6px 8px;\r\n  background-color: #ffffff !important;\r\n  color: #000000 !important;\r\n  border: 1px solid #cccccc;\r\n  border-radius: 2px;\r\n  outline: none;\r\n  transition: background-color 0.15s ease, border-color 0.15s ease;\r\n}\r\n\r\n.e621x-specific-edits-input::placeholder {\r\n  color: #777777 !important;\r\n}\r\n\r\n.e621x-specific-edits-input:focus {\r\n  background-color: #ffffcc !important;\r\n  border-color: #777777 !important;\r\n  outline: none !important;\r\n  color: #000000 !important;\r\n}\r\n\r\n.e621x-specific-edits-actions {\r\n  display: flex;\r\n  gap: 6px;\r\n  align-items: center;\r\n  flex-wrap: wrap;\r\n  margin-top: 4px;\r\n}\r\n\r\n.e621x-specific-edits-status {\r\n  font-size: 11px;\r\n  color: #fef08a;\r\n  background: #0a1b32;\r\n  border: 1px solid var(--e621x-border-subtle);\r\n  border-radius: 3px;\r\n  padding: 6px 10px;\r\n  line-height: 1.4;\r\n  word-break: break-word;\r\n}\r\n\r\n.e621x-specific-edits-status.is-error {\r\n  color: #ff6b6b;\r\n  border-color: #7f1d1d;\r\n}\r\n\r\n.e621x-specific-edits-status a {\r\n  color: #ffff00;\r\n  text-decoration: underline;\r\n  margin-left: 4px;\r\n  font-weight: 600;\r\n}\r\n\r\n/* ===== Tag Update Statistics Modal & Table ===== */\r\n.e621x-specific-edits-triggers-row {\r\n  display: flex;\r\n  gap: 10px;\r\n  align-items: center;\r\n  justify-content: center;\r\n  margin: 6px auto;\r\n}\r\n\r\n.e621x-trigger-sep {\r\n  color: var(--e621x-text-muted);\r\n  font-size: 13px;\r\n  user-select: none;\r\n}\r\n\r\n.e621x-stats-title {\r\n  font-size: 15px;\r\n  font-weight: 700;\r\n  color: #ffffff;\r\n  letter-spacing: 0.4px;\r\n}\r\n\r\n/* Progress Box */\r\n.e621x-stats-progress-box {\r\n  padding: 30px 24px;\r\n  display: flex;\r\n  flex-direction: column;\r\n  align-items: center;\r\n  gap: 16px;\r\n  background: rgba(10, 27, 50, 0.5);\r\n}\r\n\r\n.e621x-stats-progress-text {\r\n  font-size: 14px;\r\n  color: #fef08a;\r\n  font-weight: 600;\r\n  text-align: center;\r\n}\r\n\r\n.e621x-stats-progress-track {\r\n  width: 100%;\r\n  max-width: 500px;\r\n  height: 8px;\r\n  background: #0a1b32;\r\n  border: 1px solid var(--e621x-border-subtle);\r\n  border-radius: 4px;\r\n  overflow: hidden;\r\n}\r\n\r\n.e621x-stats-progress-fill {\r\n  height: 100%;\r\n  width: 0%;\r\n  background: #3b82f6;\r\n  transition: width 0.25s ease;\r\n}\r\n\r\n.e621x-stats-progress-actions {\r\n  display: flex;\r\n  gap: 12px;\r\n}\r\n\r\n/* Summary Bar */\r\n.e621x-stats-summary-bar {\r\n  display: grid;\r\n  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));\r\n  gap: 10px;\r\n  padding: 12px 18px;\r\n  background: #0e223d;\r\n  border-bottom: 1px solid var(--color-section-border, #2a4c7e);\r\n}\r\n\r\n.e621x-stats-summary-card {\r\n  display: flex;\r\n  flex-direction: column;\r\n  align-items: center;\r\n  justify-content: center;\r\n  background: #0a1b32;\r\n  border: 1px solid var(--e621x-border-subtle);\r\n  border-radius: 4px;\r\n  padding: 8px 10px;\r\n  text-align: center;\r\n}\r\n\r\n.e621x-stats-summary-num {\r\n  font-size: 18px;\r\n  font-weight: 700;\r\n  color: #ffffff;\r\n}\r\n\r\n.e621x-stats-summary-lbl {\r\n  font-size: 10px;\r\n  text-transform: uppercase;\r\n  color: var(--e621x-text-muted);\r\n  letter-spacing: 0.8px;\r\n  margin-top: 2px;\r\n}\r\n\r\n.e621x-color-add {\r\n  color: #22c55e !important;\r\n}\r\n\r\n.e621x-color-rem {\r\n  color: #ef4444 !important;\r\n}\r\n\r\n/* Toolbar */\r\n.e621x-stats-toolbar {\r\n  display: flex;\r\n  flex-wrap: wrap;\r\n  justify-content: space-between;\r\n  align-items: center;\r\n  gap: 10px;\r\n  padding: 10px 18px;\r\n  background: #0c1c30;\r\n  border-bottom: 1px solid var(--e621x-border-subtle);\r\n}\r\n\r\n.e621x-stats-toolbar-group {\r\n  display: flex;\r\n  align-items: center;\r\n  gap: 8px;\r\n  flex-wrap: wrap;\r\n}\r\n\r\n.e621x-stats-search {\r\n  width: 190px;\r\n  background: #ffffff !important;\r\n  color: #000000 !important;\r\n  padding: 5px 8px;\r\n  font-size: 12px;\r\n  border-radius: 2px;\r\n}\r\n\r\n.e621x-stats-select {\r\n  padding: 5px 8px;\r\n  font-size: 12px;\r\n  background: #0a1b32;\r\n  color: #ffffff;\r\n  border: 1px solid var(--e621x-border-subtle);\r\n  border-radius: 2px;\r\n  outline: none;\r\n  cursor: pointer;\r\n}\r\n\r\n/* Table Area */\r\n.e621x-stats-table-wrap {\r\n  flex: 1;\r\n  overflow-y: auto;\r\n  padding: 0;\r\n  background: #0a1728;\r\n}\r\n\r\n.e621x-stats-table {\r\n  width: 100%;\r\n  border-collapse: collapse;\r\n  font-size: 12px;\r\n  text-align: left;\r\n}\r\n\r\n.e621x-stats-table th {\r\n  position: sticky;\r\n  top: 0;\r\n  background: #0a1b32;\r\n  color: var(--e621x-text-muted);\r\n  font-size: 11px;\r\n  text-transform: uppercase;\r\n  letter-spacing: 0.6px;\r\n  padding: 9px 14px;\r\n  border-bottom: 1px solid var(--e621x-border-subtle);\r\n  z-index: 2;\r\n}\r\n\r\n.e621x-stats-table td {\r\n  padding: 7px 14px;\r\n  border-bottom: 1px solid rgba(255, 255, 255, 0.05);\r\n  color: #ffffff;\r\n}\r\n\r\n.e621x-stats-row:hover {\r\n  background: rgba(255, 255, 255, 0.04);\r\n}\r\n\r\n.e621x-stats-tag-link {\r\n  font-weight: 600;\r\n  text-decoration: none;\r\n  display: inline-block;\r\n  transition: opacity 0.15s;\r\n}\r\n\r\n.e621x-stats-tag-link:hover {\r\n  text-decoration: underline;\r\n  opacity: 0.85;\r\n}\r\n\r\n.e621x-cat-badge {\r\n  display: inline-block;\r\n  font-size: 9px;\r\n  font-weight: 700;\r\n  text-transform: uppercase;\r\n  letter-spacing: 0.6px;\r\n  padding: 1px 6px;\r\n  border-radius: 10px;\r\n  border: 1px solid currentColor;\r\n  background: rgba(0, 0, 0, 0.3);\r\n}\r\n\r\n.e621x-cat-badge.e621x-tag-type-0,\r\n.e621x-cat-badge.e621x-tag-type-general {\r\n  color: var(--e621x-text-muted);\r\n  border-color: rgba(138, 155, 168, 0.4);\r\n}\r\n\r\n.e621x-stats-count-link {\r\n  font-weight: 700;\r\n  text-decoration: none;\r\n  cursor: pointer;\r\n}\r\n\r\n.e621x-stats-count-link:hover {\r\n  text-decoration: underline;\r\n}\r\n\r\n.e621x-stats-count-zero {\r\n  color: var(--e621x-text-muted);\r\n}\r\n\r\n.e621x-stats-date {\r\n  color: var(--e621x-text-muted);\r\n  font-family: monospace;\r\n  font-size: 11px;\r\n}\r\n\r\n.e621x-stats-empty {\r\n  text-align: center;\r\n  padding: 40px 10px;\r\n  color: var(--e621x-text-muted);\r\n  font-size: 13px;\r\n}\r\n\r\n/* Pagination Bar */\r\n.e621x-stats-pagination {\r\n  display: flex;\r\n  justify-content: space-between;\r\n  align-items: center;\r\n  padding: 8px 18px;\r\n  background: #0a1b32;\r\n  border-top: 1px solid var(--e621x-border-subtle);\r\n}\r\n\r\n.e621x-stats-page-info {\r\n  font-size: 11px;\r\n  color: var(--e621x-text-muted);\r\n}\r\n\r\n.e621x-stats-pagination-buttons {\r\n  display: flex;\r\n  gap: 8px;\r\n}\r\n\r\n.hidden,\r\n.e621x-stats-progress-box.hidden {\r\n  display: none !important;\r\n}\r\n\r\n/* ===== Staff AI Heuristics ===== */\r\n.e621x-ai-row {\r\n  margin-top: 6px !important;\r\n  display: flex !important;\r\n  flex-direction: column !important;\r\n  gap: 4px !important;\r\n}\r\n\r\n.e621x-ai-label {\r\n  font-weight: 600;\r\n  color: var(--e621x-text-muted);\r\n}\r\n\r\n.e621x-ai-badge {\r\n  display: inline-block;\r\n  padding: 2px 8px;\r\n  border-radius: 4px;\r\n  font-size: 11px;\r\n  font-weight: bold;\r\n  letter-spacing: 0.3px;\r\n  width: fit-content;\r\n}\r\n\r\n.e621x-ai-badge--loading {\r\n  background: #334155;\r\n  color: var(--e621x-text-muted);\r\n}\r\n\r\n.e621x-ai-badge--clean {\r\n  background: rgba(34, 197, 94, 0.15);\r\n  border: 1px solid #22c55e;\r\n  color: #86efac;\r\n}\r\n\r\n.e621x-ai-badge--warning {\r\n  background: rgba(234, 179, 8, 0.15);\r\n  border: 1px solid #eab308;\r\n  color: #fef08a;\r\n}\r\n\r\n.e621x-ai-badge--danger {\r\n  background: rgba(239, 68, 68, 0.2);\r\n  border: 1px solid #ef4444;\r\n  color: #fca5a5;\r\n  animation: pulse-danger 2s infinite ease-in-out;\r\n}\r\n\r\n.e621x-ai-badge--flagged {\r\n  background: rgba(138, 155, 168, 0.15);\r\n  border: 1px solid var(--e621x-text-muted);\r\n  color: #d1d5db;\r\n}\r\n\r\n@keyframes pulse-danger {\r\n  0%, 100% { opacity: 1; }\r\n  50% { opacity: 0.8; }\r\n}\r\n\r\n.e621x-ai-reasons {\r\n  font-size: 10px;\r\n  color: var(--e621x-text-muted);\r\n  word-break: break-word;\r\n  line-height: 1.3;\r\n}\r\n\r\n.e621x-ai-actions {\r\n  display: flex;\r\n  gap: 6px;\r\n  margin-top: 4px;\r\n}\r\n\r\n.e621x-ai-raw {\r\n  max-height: 140px;\r\n  overflow-y: auto;\r\n  background: #0a1b32;\r\n  border: 1px solid var(--e621x-border-subtle);\r\n  border-radius: 3px;\r\n  padding: 6px;\r\n  font-size: 9px;\r\n  color: var(--e621x-text-muted);\r\n  white-space: pre-wrap;\r\n  word-break: break-all;\r\n}\r\n\r\n/* ===== Protected Blacklist UI & Editor ===== */\r\n.blacklist-ui:not(.blacklist-inline) .blacklist-filters.e621x-has-protected {\r\n  margin-left: -4px;\r\n  padding-left: 4px;\r\n  padding-bottom: 2px;\r\n}\r\n\r\n.blacklist-ui .blacklist-filters li.e621x-blacklist-protected-group {\r\n  display: block !important;\r\n  align-self: flex-start;\r\n  max-width: calc(100% + 4px);\r\n  margin: 0 0 0 -4px;\r\n  padding: 4px 3px;\r\n  background: rgba(0, 0, 0, 0.3);\r\n  border: 1px solid rgba(255, 255, 255, 0.14);\r\n  box-sizing: border-box;\r\n  cursor: default !important;\r\n}\r\n\r\n.blacklist-ui .blacklist-filters li.e621x-blacklist-protected-group::before {\r\n  content: none !important;\r\n  display: none !important;\r\n}\r\n\r\n.blacklist-ui .blacklist-filters ul.e621x-blacklist-protected-list {\r\n  display: flex;\r\n  flex-flow: column;\r\n  gap: 0.1rem;\r\n  margin: 0;\r\n  padding: 0;\r\n  list-style: none;\r\n}\r\n\r\n.blacklist-ui .blacklist-filters li.e621x-blacklist-protected {\r\n  cursor: default !important;\r\n  opacity: 0.72;\r\n}\r\n\r\n.blacklist-ui .blacklist-filters li.e621x-blacklist-protected a,\r\n.blacklist-ui .blacklist-filters li.e621x-blacklist-protected a:hover,\r\n.blacklist-ui .blacklist-filters li.e621x-blacklist-protected a:focus {\r\n  cursor: default !important;\r\n  text-decoration: none !important;\r\n  color: var(--color-link) !important;\r\n}\r\n\r\n.blacklist-ui .blacklist-filters li.e621x-blacklist-protected[enabled=\"false\"] a,\r\n.blacklist-ui .blacklist-filters li.e621x-blacklist-protected[enabled=\"false\"] a:hover,\r\n.blacklist-ui .blacklist-filters li.e621x-blacklist-protected[enabled=\"false\"] a:focus {\r\n  color: var(--color-text-muted) !important;\r\n}\r\n\r\n.blacklist-ui.blacklist-inline .blacklist-filters li.e621x-blacklist-protected-group {\r\n  display: inline-flex !important;\r\n  max-width: 100%;\r\n  margin: 0;\r\n  padding: 4px 3px;\r\n}\r\n\r\n.blacklist-ui.blacklist-inline .blacklist-filters ul.e621x-blacklist-protected-list {\r\n  flex-flow: row wrap;\r\n  gap: 0.125rem 0.5rem;\r\n}\r\n\r\n.blacklist-ui .blacklist-footer button.blacklist-toggle-all.e621x-hidden {\r\n  display: none !important;\r\n}\r\n\r\n#image-container.blacklisted.e621x-protected-blacklisted img,\r\n#image-container.blacklisted.e621x-protected-blacklisted video {\r\n  background-image: none !important;\r\n}\r\n\r\n#image-container.blacklisted.e621x-protected-blacklisted::after {\r\n  content: \"protected\\A blacklisted\";\r\n  white-space: pre-line;\r\n  text-align: center;\r\n  position: absolute;\r\n  inset: 0;\r\n  display: flex;\r\n  align-items: center;\r\n  justify-content: center;\r\n  font-family: Roboto, Verdana, Geneva, sans-serif;\r\n  font-size: 24px;\r\n  line-height: 1.2;\r\n  font-weight: 400;\r\n  color: rgba(255, 255, 255, 0.35);\r\n  pointer-events: none;\r\n  user-select: none;\r\n}\r\n\r\n.blacklist-ui .blacklist-filters::-webkit-scrollbar,\r\n.e621x-blk-protected-panel-list::-webkit-scrollbar {\r\n  width: 6px;\r\n}\r\n\r\n.blacklist-ui .blacklist-filters::-webkit-scrollbar-track,\r\n.e621x-blk-protected-panel-list::-webkit-scrollbar-track {\r\n  background: transparent;\r\n}\r\n\r\n.blacklist-ui .blacklist-filters::-webkit-scrollbar-thumb,\r\n.e621x-blk-protected-panel-list::-webkit-scrollbar-thumb {\r\n  background: color-mix(in srgb, var(--color-text, #fff) 24%, transparent);\r\n  border-radius: 3px;\r\n}\r\n\r\n.blacklist-ui .blacklist-filters::-webkit-scrollbar-thumb:hover,\r\n.e621x-blk-protected-panel-list::-webkit-scrollbar-thumb:hover {\r\n  background: color-mix(in srgb, var(--color-text, #fff) 42%, transparent);\r\n}\r\n\r\n@supports not selector(::-webkit-scrollbar) {\r\n  .blacklist-ui .blacklist-filters,\r\n  .e621x-blk-protected-panel-list {\r\n    scrollbar-width: thin;\r\n    scrollbar-color: color-mix(in srgb, var(--color-text, #fff) 24%, transparent) transparent;\r\n  }\r\n}\r\n\r\n@media not all and (min-width: 50rem) {\r\n  #image-container.blacklisted.e621x-protected-blacklisted::after {\r\n    font-size: 16px;\r\n  }\r\n}\r\n\r\narticle.thumbnail.blacklisted.e621x-protected-blacklisted a.thm-link:before {\r\n  content: \"protected\\A blacklisted\";\r\n  white-space: pre-line;\r\n  text-align: center;\r\n}\r\n\r\n/* Side panel for protected blacklist rules in #blacklist-edit and #user_blacklisted_tags */\r\n@media (min-width: 50rem) {\r\n  #dialog-container .dialog.e621x-dialog-with-protected {\r\n    width: min(640px, calc(100vw - 32px)) !important;\r\n    max-width: calc(100vw - 32px) !important;\r\n  }\r\n}\r\n\r\n#dialog-container .dialog-content {\r\n  min-height: 0;\r\n}\r\n\r\n#blacklist-edit-dialog #blacklist-edit {\r\n  width: 100%;\r\n  height: 100%;\r\n  min-width: 0;\r\n  min-height: 0;\r\n  max-width: 100%;\r\n  max-height: 100%;\r\n  resize: none;\r\n  box-sizing: border-box;\r\n}\r\n\r\n.e621x-blk-side-layout {\r\n  display: flex;\r\n  gap: 10px;\r\n  align-items: stretch;\r\n  width: 100%;\r\n  min-width: 0;\r\n  box-sizing: border-box;\r\n}\r\n\r\n.e621x-blk-side-layout--dialog {\r\n  grid-column: -1 / 1;\r\n  height: 100%;\r\n  min-height: 0;\r\n}\r\n\r\n.e621x-blk-side-layout--dialog #blacklist-edit {\r\n  flex: 1 1 auto;\r\n}\r\n\r\n.e621x-blk-side-layout--settings {\r\n  align-items: flex-start;\r\n}\r\n\r\n.e621x-blk-side-layout--settings #user_blacklisted_tags {\r\n  flex: 1 1 auto;\r\n  min-width: 0;\r\n  width: 100%;\r\n  min-height: 20em;\r\n  max-width: 100%;\r\n  max-height: 70vh;\r\n  resize: vertical;\r\n  box-sizing: border-box;\r\n}\r\n\r\n.e621x-blk-protected-panel {\r\n  display: flex;\r\n  flex-direction: column;\r\n  gap: 6px;\r\n  background: rgba(0, 0, 0, 0.18);\r\n  border: 1px solid rgba(255, 255, 255, 0.12);\r\n  padding: 6px 8px;\r\n  box-sizing: border-box;\r\n  overflow: hidden;\r\n}\r\n\r\n.e621x-blk-side-layout--dialog .e621x-blk-protected-panel {\r\n  flex: 0 0 210px;\r\n  height: 100%;\r\n  min-height: 0;\r\n  max-height: 100%;\r\n}\r\n\r\n.e621x-blk-side-layout--settings .e621x-blk-protected-panel {\r\n  flex: 0 0 240px;\r\n  min-height: 20em;\r\n  max-height: 70vh;\r\n}\r\n\r\n.e621x-blk-protected-panel-title {\r\n  font-size: 11px;\r\n  font-weight: 700;\r\n  color: var(--color-text-muted, #999);\r\n  user-select: none;\r\n  flex-shrink: 0;\r\n}\r\n\r\n.e621x-blk-protected-panel-list {\r\n  display: flex;\r\n  flex-direction: column;\r\n  align-items: flex-start;\r\n  gap: 4px;\r\n  flex: 1 1 auto;\r\n  min-height: 0;\r\n  overflow-y: auto;\r\n  overflow-x: hidden;\r\n  padding-right: 2px;\r\n}\r\n\r\n.e621x-blk-protected-line {\r\n  display: block;\r\n  width: fit-content;\r\n  max-width: 100%;\r\n  padding: 4px 3px;\r\n  background: rgba(0, 0, 0, 0.3);\r\n  border: 1px solid rgba(255, 255, 255, 0.14);\r\n  opacity: 0.72;\r\n  color: var(--color-text, #fff);\r\n  font-size: 12px;\r\n  line-height: 1.3;\r\n  white-space: pre-wrap;\r\n  word-break: break-word;\r\n  box-sizing: border-box;\r\n  user-select: none;\r\n  cursor: default;\r\n}\r\n\r\n@media not all and (min-width: 50rem) {\r\n  .e621x-blk-side-layout {\r\n    flex-direction: column;\r\n    align-items: stretch;\r\n  }\r\n\r\n  .e621x-blk-side-layout--dialog #blacklist-edit {\r\n    min-height: 120px;\r\n    height: auto;\r\n  }\r\n\r\n  .e621x-blk-side-layout--dialog .e621x-blk-protected-panel,\r\n  .e621x-blk-side-layout--settings .e621x-blk-protected-panel {\r\n    flex: none;\r\n    width: 100%;\r\n    min-height: 0;\r\n    height: auto !important;\r\n    max-height: 140px;\r\n  }\r\n}"};
 	
 	const LOCALE_KEYS = {};
 	const USED_LOCALE = "en";
@@ -2812,8 +2812,9 @@ console.log("Script start:",performance.now());const e=!0,t=e=>e,o="passthrough"
 			/* Page-world (MAIN) handler for protected blacklist rules.
 			 * - Locks protected rules in their current state against left-click, hotkeys and Disable/Enable All Filters.
 			 * - Toggles rule protection on right-click in .blacklist-ui (.blacklist-filters li).
-			 * - Wraps contiguous protected rules in a single bordered container in the sidebar and inline widget.
-			 * - Renders individual locked boxes for protected rules inside #blacklist-edit and #user_blacklisted_tags.
+			 * - Wraps contiguous protected rules in a single bordered container sized to actual rendered text bounds.
+			 * - Renders protected rules in an uneditable side panel next to #blacklist-edit and #user_blacklisted_tags,
+			 *   restoring them into the save payload without touching the native textarea UX.
 			 * - Replaces "blacklisted" overlay text with "protected\nblacklisted" on posts hidden by a protected rule. */
 			(function () {
 			  'use strict';
@@ -2838,8 +2839,12 @@ console.log("Script start:",performance.now());const e=!0,t=e=>e,o="passthrough"
 			
 			  let isSyncing = false;
 			  let uiObserver = null;
+			  let filterResizeObserver = null;
+			  let dialogObserver = null;
+			  let suppressNextDialogObserver = false;
 			  let retryCount = 0;
-			  const editorResizeObservers = new WeakMap();
+			  const textareaSnapshots = new WeakMap();
+			  const settingsPanelObservers = new WeakMap();
 			
 			  function normalizeRule(rule) {
 			    const trimmed = String(rule || '').trim();
@@ -2881,6 +2886,10 @@ console.log("Script start:",performance.now());const e=!0,t=e=>e,o="passthrough"
 			
 			  function isProtectedEntry(entry) {
 			    return Boolean(entry && isProtectedRuleText(entry.text));
+			  }
+			
+			  function getProtectionSignature() {
+			    return `${state.enabled}:${Array.from(state.tags).sort().join('\n')}`;
 			  }
 			
 			  function getE621() {
@@ -2959,6 +2968,111 @@ console.log("Script start:",performance.now());const e=!0,t=e=>e,o="passthrough"
 			    return blk;
 			  }
 			
+			  function buildSnapshotFromLines(lines) {
+			    const snapshot = [];
+			    for (let i = 0; i < lines.length; i++) {
+			      const raw = lines[i];
+			      if (!isProtectedRuleText(raw)) continue;
+			
+			      let anchorAfterNorm = '';
+			      for (let j = i - 1; j >= 0; j--) {
+			        const norm = normalizeRule(lines[j]);
+			        if (norm) {
+			          anchorAfterNorm = norm;
+			          break;
+			        }
+			      }
+			
+			      let anchorBeforeNorm = '';
+			      for (let j = i + 1; j < lines.length; j++) {
+			        if (isProtectedRuleText(lines[j])) continue;
+			        const norm = normalizeRule(lines[j]);
+			        if (norm) {
+			          anchorBeforeNorm = norm;
+			          break;
+			        }
+			      }
+			
+			      snapshot.push({
+			        raw,
+			        norm: normalizeRule(raw),
+			        anchorAfterNorm,
+			        anchorBeforeNorm,
+			        origIndex: i
+			      });
+			    }
+			    return snapshot;
+			  }
+			
+			  function mergeProtectedLines(userLines, snapshot) {
+			    const baseLines = (userLines.length === 1 && userLines[0] === '') ? [] : userLines;
+			    if (!snapshot?.length) return baseLines;
+			
+			    const protectedNorms = new Set(snapshot.map(s => s.norm));
+			    const result = baseLines.filter(line => !protectedNorms.has(normalizeRule(line)));
+			
+			    for (const item of snapshot) {
+			      let insertAt = -1;
+			
+			      if (item.anchorAfterNorm) {
+			        const afterIdx = result.findIndex(l => normalizeRule(l) === item.anchorAfterNorm);
+			        if (afterIdx !== -1) {
+			          insertAt = afterIdx + 1;
+			          while (insertAt < result.length && protectedNorms.has(normalizeRule(result[insertAt]))) {
+			            insertAt++;
+			          }
+			        }
+			      }
+			
+			      if (insertAt === -1 && item.anchorBeforeNorm) {
+			        const beforeIdx = result.findIndex(l => normalizeRule(l) === item.anchorBeforeNorm);
+			        if (beforeIdx !== -1) {
+			          insertAt = beforeIdx;
+			        }
+			      }
+			
+			      if (insertAt === -1) {
+			        insertAt = Math.min(item.origIndex, result.length);
+			        if (insertAt === result.length && result.length > 0 && result[result.length - 1] === '') {
+			          insertAt = result.length - 1;
+			        }
+			      }
+			
+			      result.splice(insertAt, 0, item.raw);
+			    }
+			
+			    return result;
+			  }
+			
+			  function patchCurrentUser() {
+			    const user = getE621()?.CurrentUser;
+			    if (!user || user.__e621xPatched) return user;
+			    user.__e621xPatched = true;
+			
+			    const proto = Object.getPrototypeOf(user);
+			    const desc = proto ? Object.getOwnPropertyDescriptor(proto, 'blacklist') : null;
+			    if (!desc?.get || !desc?.set) return user;
+			
+			    Object.defineProperty(user, 'blacklist', {
+			      configurable: true,
+			      enumerable: desc.enumerable,
+			      get() {
+			        return desc.get.call(this);
+			      },
+			      set(newList) {
+			        if (!isProtectionActive()) {
+			          return desc.set.call(this, newList);
+			        }
+			        const ta = document.getElementById('blacklist-edit');
+			        const snapshot = (ta && textareaSnapshots.get(ta)) || buildSnapshotFromLines(desc.get.call(this) || []);
+			        const merged = mergeProtectedLines(Array.isArray(newList) ? newList : [], snapshot);
+			        return desc.set.call(this, merged);
+			      }
+			    });
+			
+			    return user;
+			  }
+			
 			  function extractRuleFromItem(li) {
 			    const link = li.querySelector('a[href]');
 			    if (!link) return '';
@@ -2970,6 +3084,76 @@ console.log("Script start:",performance.now());const e=!0,t=e=>e,o="passthrough"
 			    }
 			  }
 			
+			  // Measures the rightmost rendered glyph edge across all wrapped text lines inside a root element
+			  function measureMaxTextRight(root, minRight) {
+			    let maxRight = minRight;
+			    const range = document.createRange();
+			    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+			    let node;
+			    while ((node = walker.nextNode())) {
+			      const raw = node.textContent || '';
+			      const trimmedStart = raw.length - raw.trimStart().length;
+			      const trimmedEnd = raw.trimEnd().length;
+			      if (trimmedEnd <= trimmedStart) continue;
+			      range.setStart(node, trimmedStart);
+			      range.setEnd(node, trimmedEnd);
+			      for (const rect of range.getClientRects()) {
+			        if (rect.width > 0 && rect.height > 0) {
+			          maxRight = Math.max(maxRight, rect.right);
+			        }
+			      }
+			    }
+			    return maxRight;
+			  }
+			
+			  function shrinkProtectedGroupWidths() {
+			    document.querySelectorAll('.blacklist-ui:not(.blacklist-inline) .blacklist-filters li.e621x-blacklist-protected-group').forEach(group => {
+			      const innerList = group.querySelector(':scope > ul.e621x-blacklist-protected-list');
+			      if (!innerList) return;
+			
+			      group.style.width = '';
+			      const listRect = innerList.getBoundingClientRect();
+			      if (listRect.width <= 0 || listRect.height <= 0) return;
+			
+			      const prevHeight = listRect.height;
+			      let maxRight = listRect.left;
+			
+			      for (const li of innerList.querySelectorAll(':scope > li')) {
+			        const textRoot = li.querySelector('a') || li;
+			        maxRight = measureMaxTextRight(textRoot, maxRight);
+			      }
+			
+			      if (maxRight > listRect.left) {
+			        // 3px left pad + 3px right pad + 1px left border + 1px right border = 8px
+			        const targetWidth = Math.ceil(maxRight - listRect.left + 0.5) + 8;
+			        group.style.width = `${targetWidth}px`;
+			        if (innerList.getBoundingClientRect().height > prevHeight + 0.5) {
+			          group.style.width = `${targetWidth + 2}px`;
+			        }
+			      }
+			    });
+			  }
+			
+			  function shrinkProtectedPanelLines(listEl) {
+			    if (!listEl) return;
+			    listEl.querySelectorAll(':scope > .e621x-blk-protected-line').forEach(line => {
+			      line.style.width = '';
+			      const boxRect = line.getBoundingClientRect();
+			      if (boxRect.width <= 0 || boxRect.height <= 0) return;
+			
+			      const prevHeight = boxRect.height;
+			      const maxRight = measureMaxTextRight(line, boxRect.left);
+			      if (maxRight > boxRect.left) {
+			        // boxRect.left includes 1px left border + 3px left pad; add 3px right pad + 1px right border = 4px
+			        const targetWidth = Math.ceil(maxRight - boxRect.left + 0.5) + 4;
+			        line.style.width = `${targetWidth}px`;
+			        if (line.getBoundingClientRect().height > prevHeight + 0.5) {
+			          line.style.width = `${targetWidth + 2}px`;
+			        }
+			      }
+			    });
+			  }
+			
 			  function observeFilterLists() {
 			    if (!uiObserver && typeof MutationObserver !== 'undefined') {
 			      uiObserver = new MutationObserver(() => {
@@ -2978,10 +3162,51 @@ console.log("Script start:",performance.now());const e=!0,t=e=>e,o="passthrough"
 			        }
 			      });
 			    }
-			    if (!uiObserver) return;
+			    if (!filterResizeObserver && typeof ResizeObserver !== 'undefined') {
+			      filterResizeObserver = new ResizeObserver(() => {
+			        if (!isSyncing) shrinkProtectedGroupWidths();
+			      });
+			    }
 			    document.querySelectorAll('section.blacklist-ui .blacklist-filters').forEach(list => {
-			      uiObserver.observe(list, { childList: true });
+			      uiObserver?.observe(list, { childList: true });
+			      filterResizeObserver?.observe(list);
 			    });
+			  }
+			
+			  function observeQuickEditDialog() {
+			    const ta = document.getElementById('blacklist-edit');
+			    const dialog = ta?.closest('.dialog');
+			    if (!dialog || dialog.__e621xDialogObserved || typeof MutationObserver === 'undefined') return;
+			    dialog.__e621xDialogObserved = true;
+			
+			    if (!dialogObserver) {
+			      dialogObserver = new MutationObserver((mutations) => {
+			        const editTa = document.getElementById('blacklist-edit');
+			        const dlg = editTa?.closest('.dialog');
+			        if (!editTa || !dlg || dlg.classList.contains('hidden')) return;
+			
+			        const justOpened = mutations.some(m => {
+			          const hadHidden = typeof m.oldValue === 'string' && m.oldValue.split(/\s+/).includes('hidden');
+			          return hadHidden && !dlg.classList.contains('hidden');
+			        });
+			        if (!justOpened) return;
+			
+			        if (suppressNextDialogObserver) {
+			          suppressNextDialogObserver = false;
+			          return;
+			        }
+			
+			        const lines = editTa.value.split(/\r?\n/);
+			        if (lines.some(isProtectedRuleText) || editTa.dataset.e621xInitialized !== 'true') {
+			          prepareTextareaFromFullValue(editTa);
+			        } else if ((getE621()?.CurrentUser?.blacklist || []).some(isProtectedRuleText)) {
+			          refreshTextareaProtection(editTa);
+			        } else {
+			          prepareTextareaFromFullValue(editTa);
+			        }
+			      });
+			    }
+			    dialogObserver.observe(dialog, { attributes: true, attributeFilter: ['class'], attributeOldValue: true });
 			  }
 			
 			  function unwrapProtectedGroups(list) {
@@ -3079,6 +3304,8 @@ console.log("Script start:",performance.now());const e=!0,t=e=>e,o="passthrough"
 			        }
 			      }
 			    }
+			
+			    shrinkProtectedGroupWidths();
 			  }
 			
 			  function isPostHiddenByProtectedRule(blk, postId) {
@@ -3113,177 +3340,174 @@ console.log("Script start:",performance.now());const e=!0,t=e=>e,o="passthrough"
 			    });
 			  }
 			
-			  // ---------- Segmented editor for #blacklist-edit and #user_blacklisted_tags ----------
-			  function resizeSegment(seg) {
-			    if (!seg) return;
-			    seg.style.height = 'auto';
-			    const minH = parseFloat(getComputedStyle(seg).lineHeight) || 18;
-			    seg.style.height = `${Math.max(minH, seg.scrollHeight)}px`;
+			  // ---------- Side panel for #blacklist-edit and #user_blacklisted_tags ----------
+			  function clampDialogToViewport(dialog) {
+			    if (!dialog || dialog.classList.contains('hidden')) return;
+			    const rect = dialog.getBoundingClientRect();
+			    if (rect.right > window.innerWidth - 16) {
+			      const nextLeft = Math.max(16, window.innerWidth - rect.width - 16);
+			      dialog.style.left = `${Math.round(nextLeft)}px`;
+			    }
 			  }
 			
-			  function resizeEditorSegments(editor) {
-			    if (!editor || editor.offsetParent === null) return;
-			    editor.querySelectorAll('.e621x-blk-segment').forEach(resizeSegment);
-			  }
-			
-			  function serializeEditorToTextarea(editor, textarea) {
-			    const out = [];
-			    for (const child of editor.children) {
-			      if (child.classList.contains('e621x-blk-segment')) {
-			        const isPlaceholder = child.dataset.placeholder === 'true';
-			        const val = child.value;
-			        if (isPlaceholder && val === '') continue;
-			        if (val === '' && child.dataset.hadContent === 'true') continue;
-			        out.push(...val.split(/\r?\n/));
-			      } else if (child.classList.contains('e621x-blk-protected-line')) {
-			        out.push(child.dataset.ruleRaw ?? child.textContent);
+			  function unwrapSidePanel(textarea) {
+			    textareaSnapshots.delete(textarea);
+			    settingsPanelObservers.get(textarea)?.disconnect();
+			    settingsPanelObservers.delete(textarea);
+			    const layout = textarea.parentElement;
+			    if (layout && layout.classList.contains('e621x-blk-side-layout')) {
+			      const parent = layout.parentElement;
+			      if (parent) {
+			        parent.insertBefore(textarea, layout);
 			      }
+			      layout.remove();
 			    }
-			    const nextVal = out.join('\n');
-			    textarea.value = nextVal;
-			    editor.dataset.lastSyncedValue = nextVal;
-			  }
-			
-			  function copyTextareaThemeStyles(textarea, editor) {
-			    const cs = getComputedStyle(textarea);
-			    editor.style.backgroundColor = cs.backgroundColor;
-			    editor.style.color = cs.color;
-			    editor.style.borderStyle = cs.borderStyle;
-			    editor.style.borderWidth = cs.borderWidth;
-			    editor.style.borderColor = cs.borderColor;
-			    editor.style.borderRadius = cs.borderRadius;
-			    editor.style.fontFamily = cs.fontFamily;
-			    editor.style.fontSize = cs.fontSize;
-			    editor.style.lineHeight = cs.lineHeight;
-			  }
-			
-			  function getEditorForTextarea(textarea) {
-			    const next = textarea?.nextElementSibling;
-			    return next && next.classList.contains('e621x-blk-editor') && next.dataset.forId === textarea.id
-			      ? next
-			      : null;
-			  }
-			
-			  function teardownEditor(textarea) {
-			    const existing = getEditorForTextarea(textarea);
-			    if (existing) {
-			      editorResizeObservers.get(existing)?.disconnect();
-			      editorResizeObservers.delete(existing);
-			      existing.remove();
+			    if (textarea.id === 'blacklist-edit') {
+			      textarea.closest('.dialog')?.classList.remove('e621x-dialog-with-protected');
 			    }
-			    textarea.style.display = '';
 			  }
 			
-			  function syncTextareaEditor(textarea) {
-			    if (!textarea) return;
+			  function applyProtectionToLines(textarea, fullLines) {
+			    const snapshot = isProtectionActive() ? buildSnapshotFromLines(fullLines) : [];
+			    textarea.dataset.e621xProtectionSig = getProtectionSignature();
 			
-			    const active = isProtectionActive();
-			    const lines = textarea.value.split(/\r?\n/);
-			    const hasProtected = active && lines.some(isProtectedRuleText);
-			
-			    if (!hasProtected) {
-			      teardownEditor(textarea);
+			    if (!snapshot.length) {
+			      const hadSnapshot = textareaSnapshots.has(textarea);
+			      if (hadSnapshot || textarea.parentElement?.classList.contains('e621x-blk-side-layout')) {
+			        textarea.value = fullLines.join('\n');
+			        unwrapSidePanel(textarea);
+			      }
 			      return;
 			    }
 			
-			    let editor = getEditorForTextarea(textarea);
-			    if (editor && editor.dataset.lastSyncedValue === textarea.value && editor.dataset.protectionKey === getProtectionSignature()) {
-			      return;
-			    }
+			    const unprotectedLines = fullLines.filter(line => !isProtectedRuleText(line));
+			    textareaSnapshots.set(textarea, snapshot);
+			    textarea.value = unprotectedLines.join('\n');
 			
-			    if (!editor) {
-			      editor = document.createElement('div');
-			      const modifier = textarea.id === 'blacklist-edit' ? 'e621x-blk-editor--dialog' : 'e621x-blk-editor--settings';
-			      editor.className = `e621x-blk-editor ${modifier}`;
-			      editor.dataset.forId = textarea.id;
-			      copyTextareaThemeStyles(textarea, editor);
+			    let layout = textarea.parentElement;
+			    if (!layout || !layout.classList.contains('e621x-blk-side-layout')) {
+			      layout = document.createElement('div');
+			      const modifier = textarea.id === 'blacklist-edit' ? 'e621x-blk-side-layout--dialog' : 'e621x-blk-side-layout--settings';
+			      layout.className = `e621x-blk-side-layout ${modifier}`;
+			      textarea.parentElement?.insertBefore(layout, textarea);
+			      layout.appendChild(textarea);
 			
-			      editor.addEventListener('click', (e) => {
-			        if (e.target === editor) {
-			          const segments = editor.querySelectorAll('.e621x-blk-segment');
-			          const lastSeg = segments[segments.length - 1];
-			          lastSeg?.focus();
-			        }
-			      });
+			      const panel = document.createElement('div');
+			      panel.className = 'e621x-blk-protected-panel';
+			      const title = document.createElement('div');
+			      title.className = 'e621x-blk-protected-panel-title';
+			      const list = document.createElement('div');
+			      list.className = 'e621x-blk-protected-panel-list';
+			      panel.append(title, list);
+			      layout.appendChild(panel);
 			
-			      if (typeof ResizeObserver !== 'undefined') {
-			        const ro = new ResizeObserver(() => resizeEditorSegments(editor));
-			        ro.observe(editor);
-			        editorResizeObservers.set(editor, ro);
-			      }
-			
-			      textarea.style.display = 'none';
-			      textarea.insertAdjacentElement('afterend', editor);
-			    }
-			
-			    const parts = [];
-			    let textBuf = [];
-			    for (const line of lines) {
-			      if (isProtectedRuleText(line)) {
-			        if (textBuf.length) {
-			          parts.push({ type: 'text', lines: textBuf, isPlaceholder: false });
-			          textBuf = [];
-			        }
-			        parts.push({ type: 'protected', text: line });
-			      } else {
-			        textBuf.push(line);
+			      if (textarea.id === 'user_blacklisted_tags' && typeof ResizeObserver !== 'undefined') {
+			        const syncHeight = () => {
+			          if (textarea.offsetHeight > 0) {
+			            panel.style.height = `${textarea.offsetHeight}px`;
+			            shrinkProtectedPanelLines(list);
+			          }
+			        };
+			        const ro = new ResizeObserver(syncHeight);
+			        ro.observe(textarea);
+			        settingsPanelObservers.set(textarea, ro);
 			      }
 			    }
-			    if (textBuf.length) {
-			      parts.push({ type: 'text', lines: textBuf, isPlaceholder: false });
-			    }
-			    if (!parts.length || parts[parts.length - 1].type !== 'text') {
-			      parts.push({ type: 'text', lines: [], isPlaceholder: true });
+			
+			    const panel = layout.querySelector(':scope > .e621x-blk-protected-panel');
+			    const titleEl = panel.querySelector(':scope > .e621x-blk-protected-panel-title');
+			    const listEl = panel.querySelector(':scope > .e621x-blk-protected-panel-list');
+			
+			    titleEl.textContent = `Protected (${snapshot.length})`;
+			    listEl.replaceChildren();
+			    for (const item of snapshot) {
+			      const row = document.createElement('div');
+			      row.className = 'e621x-blk-protected-line';
+			      row.textContent = item.raw;
+			      listEl.appendChild(row);
 			    }
 			
-			    editor.replaceChildren();
-			    for (const part of parts) {
-			      if (part.type === 'protected') {
-			        const box = document.createElement('div');
-			        box.className = 'e621x-blk-protected-line';
-			        box.textContent = part.text;
-			        box.dataset.ruleRaw = part.text;
-			        editor.appendChild(box);
-			      } else {
-			        const seg = document.createElement('textarea');
-			        seg.className = 'e621x-blk-segment';
-			        seg.rows = 1;
-			        seg.spellcheck = false;
-			        seg.value = part.lines.join('\n');
-			        seg.dataset.placeholder = part.isPlaceholder ? 'true' : 'false';
-			        seg.dataset.hadContent = part.lines.length > 0 ? 'true' : 'false';
-			        if (part.isPlaceholder) seg.placeholder = 'Add tags...';
+			    if (textarea.id === 'user_blacklisted_tags' && textarea.offsetHeight > 0) {
+			      panel.style.height = `${textarea.offsetHeight}px`;
+			    }
 			
-			        seg.addEventListener('input', () => {
-			          resizeSegment(seg);
-			          serializeEditorToTextarea(editor, textarea);
+			    if (textarea.id === 'blacklist-edit') {
+			      const dialog = textarea.closest('.dialog');
+			      if (dialog) {
+			        dialog.classList.add('e621x-dialog-with-protected');
+			        requestAnimationFrame(() => {
+			          clampDialogToViewport(dialog);
+			          shrinkProtectedPanelLines(listEl);
 			        });
-			        editor.appendChild(seg);
 			      }
+			    } else {
+			      requestAnimationFrame(() => shrinkProtectedPanelLines(listEl));
 			    }
-			
-			    editor.dataset.lastSyncedValue = textarea.value;
-			    editor.dataset.protectionKey = getProtectionSignature();
-			    resizeEditorSegments(editor);
 			  }
 			
-			  function getProtectionSignature() {
-			    return `${state.enabled}:${Array.from(state.tags).sort().join('\n')}`;
+			  function prepareTextareaFromFullValue(textarea) {
+			    if (!textarea) return;
+			    const fullLines = textarea.value.split(/\r?\n/);
+			    const prevSnapshot = textareaSnapshots.get(textarea);
+			    if (
+			      prevSnapshot?.length &&
+			      isProtectionActive() &&
+			      !fullLines.some(isProtectedRuleText) &&
+			      textarea.id === 'blacklist-edit' &&
+			      (getE621()?.CurrentUser?.blacklist || []).some(isProtectedRuleText)
+			    ) {
+			      refreshTextareaProtection(textarea);
+			      return;
+			    }
+			    textarea.dataset.e621xInitialized = 'true';
+			    applyProtectionToLines(textarea, fullLines);
 			  }
 			
-			  function syncAllTextareaEditors() {
-			    syncTextareaEditor(document.getElementById('blacklist-edit'));
-			    syncTextareaEditor(document.getElementById('user_blacklisted_tags'));
+			  function refreshTextareaProtection(textarea) {
+			    if (!textarea) return;
+			    if (textarea.dataset.e621xInitialized !== 'true') {
+			      prepareTextareaFromFullValue(textarea);
+			      return;
+			    }
+			    const existingSnapshot = textareaSnapshots.get(textarea) || [];
+			    const currentUserLines = textarea.value.split(/\r?\n/);
+			    const fullLines = mergeProtectedLines(currentUserLines, existingSnapshot);
+			    applyProtectionToLines(textarea, fullLines);
 			  }
 			
-			  function syncUiOnly() {
+			  function syncSettingsTextarea(forceRefresh = false) {
+			    const settingsTa = document.getElementById('user_blacklisted_tags');
+			    if (!settingsTa) return;
+			    if (settingsTa.dataset.e621xInitialized !== 'true') {
+			      prepareTextareaFromFullValue(settingsTa);
+			    } else if (forceRefresh || settingsTa.dataset.e621xProtectionSig !== getProtectionSignature()) {
+			      refreshTextareaProtection(settingsTa);
+			    }
+			  }
+			
+			  function syncQuickEditTextarea(forceRefresh = false) {
+			    const dialogTa = document.getElementById('blacklist-edit');
+			    if (!dialogTa) return;
+			    const dialog = dialogTa.closest('.dialog');
+			    if (!dialog || dialog.classList.contains('hidden')) return;
+			
+			    if (dialogTa.dataset.e621xInitialized !== 'true') {
+			      prepareTextareaFromFullValue(dialogTa);
+			    } else if (forceRefresh || dialogTa.dataset.e621xProtectionSig !== getProtectionSignature()) {
+			      refreshTextareaProtection(dialogTa);
+			    }
+			  }
+			
+			  function syncUiOnly(forceTextareaRefresh = false) {
 			    if (isSyncing) return;
 			    isSyncing = true;
 			    try {
 			      uiObserver?.disconnect();
 			      syncBlacklistUi();
 			      syncHiddenPostOverlays();
-			      syncAllTextareaEditors();
+			      syncSettingsTextarea(forceTextareaRefresh);
+			      syncQuickEditTextarea(forceTextareaRefresh);
+			      observeQuickEditDialog();
 			    } finally {
 			      uiObserver?.takeRecords();
 			      observeFilterLists();
@@ -3291,8 +3515,9 @@ console.log("Script start:",performance.now());const e=!0,t=e=>e,o="passthrough"
 			    }
 			  }
 			
-			  function syncAll(forceInvalidate = false) {
+			  function syncAll(forceInvalidate = false, forceTextareaRefresh = false) {
 			    const blk = patchBlacklistInstance();
+			    patchCurrentUser();
 			
 			    if (blk) {
 			      wrapAllEntries(blk);
@@ -3302,10 +3527,10 @@ console.log("Script start:",performance.now());const e=!0,t=e=>e,o="passthrough"
 			      }
 			    } else if (document.readyState !== 'loading' && retryCount < 20) {
 			      retryCount++;
-			      setTimeout(() => syncAll(forceInvalidate), 50);
+			      setTimeout(() => syncAll(forceInvalidate, forceTextareaRefresh), 50);
 			    }
 			
-			    syncUiOnly();
+			    syncUiOnly(forceTextareaRefresh);
 			  }
 			
 			  // ---------- Event wiring ----------
@@ -3325,24 +3550,10 @@ console.log("Script start:",performance.now());const e=!0,t=e=>e,o="passthrough"
 			    document.dispatchEvent(new CustomEvent('e621x:protection:toggle', { detail: norm }));
 			  }, true);
 			
+			  // Capture phase: block left-clicks on protected sidebar items
 			  document.addEventListener('click', (e) => {
-			    const target = e.target;
-			    if (!target) return;
-			
-			    // Serialize quick-edit segmented editor right before BlacklistQuickEdit saves
-			    if (target.id === 'blacklist-save') {
-			      const textarea = document.getElementById('blacklist-edit');
-			      const editor = getEditorForTextarea(textarea);
-			      if (editor) serializeEditorToTextarea(editor, textarea);
-			    }
-			
-			    // Re-sync quick-edit segmented editor right after BlacklistQuickEdit opens it
-			    if (target.closest?.('#blacklist-edit-link')) {
-			      queueMicrotask(() => syncTextareaEditor(document.getElementById('blacklist-edit')));
-			    }
-			
 			    if (!isProtectionActive()) return;
-			    const protectedItem = target.closest?.(`li.${PROTECTED_LI_CLASS}`);
+			    const protectedItem = e.target?.closest?.(`li.${PROTECTED_LI_CLASS}`);
 			    if (protectedItem) {
 			      e.preventDefault();
 			      e.stopPropagation();
@@ -3350,25 +3561,50 @@ console.log("Script start:",performance.now());const e=!0,t=e=>e,o="passthrough"
 			    }
 			  }, true);
 			
-			  document.addEventListener('submit', (e) => {
-			    const form = e.target;
-			    if (!form?.querySelector) return;
-			    const settingsTa = form.querySelector('#user_blacklisted_tags');
+			  // Bubble phase: runs strictly AFTER BlacklistQuickEdit's target listener populates #blacklist-edit
+			  document.addEventListener('click', (e) => {
+			    const target = e.target;
+			    if (!target) return;
+			
+			    if (target.closest?.('#blacklist-edit-link')) {
+			      patchCurrentUser();
+			      observeQuickEditDialog();
+			      const ta = document.getElementById('blacklist-edit');
+			      if (ta) {
+			        suppressNextDialogObserver = true;
+			        prepareTextareaFromFullValue(ta);
+			        setTimeout(() => { suppressNextDialogObserver = false; }, 0);
+			      }
+			    }
+			
+			    if (target.closest?.('.blacklist-header')) {
+			      setTimeout(shrinkProtectedGroupWidths, 120);
+			    }
+			  }, false);
+			
+			  // Substitute outgoing form payload on /users/settings without polluting visible textarea
+			  document.addEventListener('formdata', (e) => {
+			    if (!isProtectionActive()) return;
+			    const settingsTa = e.target?.querySelector?.('#user_blacklisted_tags');
 			    if (!settingsTa) return;
-			    const editor = getEditorForTextarea(settingsTa);
-			    if (editor) serializeEditorToTextarea(editor, settingsTa);
+			    const snapshot = textareaSnapshots.get(settingsTa);
+			    if (!snapshot?.length) return;
+			    const merged = mergeProtectedLines(settingsTa.value.split(/\r?\n/), snapshot);
+			    e.formData.set('user[blacklisted_tags]', merged.join('\n'));
 			  }, true);
 			
 			  document.addEventListener('e621:blacklistUpdated', () => {
 			    queueMicrotask(() => {
-			      syncTextareaEditor(document.getElementById('blacklist-edit'));
+			      const ta = document.getElementById('blacklist-edit');
+			      if (ta) prepareTextareaFromFullValue(ta);
 			    });
 			  });
 			
 			  document.addEventListener('e621:blacklist:changed', () => {
 			    queueMicrotask(() => {
 			      patchBlacklistInstance();
-			      syncUiOnly();
+			      patchCurrentUser();
+			      syncUiOnly(false);
 			    });
 			  });
 			
@@ -3385,18 +3621,18 @@ console.log("Script start:",performance.now());const e=!0,t=e=>e,o="passthrough"
 			      loadCachedProtection();
 			    }
 			    const nextActive = isProtectionActive();
-			    syncAll(prevActive && !nextActive);
+			    syncAll(prevActive && !nextActive, true);
 			  });
 			
 			  if (document.readyState === 'loading') {
 			    document.addEventListener('DOMContentLoaded', () => {
-			      queueMicrotask(() => syncAll(false));
+			      queueMicrotask(() => syncAll(false, false));
 			    });
 			  } else {
-			    queueMicrotask(() => syncAll(false));
+			    queueMicrotask(() => syncAll(false, false));
 			  }
 			
-			  pageWin.addEventListener('load', () => syncAll(false));
+			  pageWin.addEventListener('load', () => syncAll(false, false));
 			})();
 			// END: scripts/blacklist_main.js
 			;}
