@@ -68,3 +68,40 @@ test('aiHeuristics.calculateScore detects C2PA trainedAlgorithmicMedia', () => {
   assert.match(res.reason, /c2pa manifest present/);
   assert.match(res.reason, /c2pa declares ai source/);
 });
+
+test('aiHeuristics.calculateScore does not flag Photoshop/camera C2PA without AI source as AI Detected', () => {
+  const res = AI.calculateScore({
+    pngTextBlob: '',
+    exifData: 'Make: Sony Model: ILCE-7M4',
+    xmpData: 'c2pa.org digitalCapture',
+    jpegComment: '',
+    c2paBlob: 'jumbf c2pa.org'
+  }, 'jpg');
+
+  assert.ok(res.score < 50, `Expected score < 50, got ${res.score}`);
+});
+
+test('aiHeuristics.calculateScore avoids false positives from artist names or generic words', () => {
+  const res = AI.calculateScore({
+    pngTextBlob: 'Author: Leonardo\nComment: cozy playground sketch, super comfy',
+    exifData: 'Artist: Nai',
+    xmpData: '',
+    jpegComment: 'comfy drawing by Leonardo',
+    c2paBlob: ''
+  }, 'jpg');
+
+  assert.ok(res.score < 50, `Expected score < 50, got ${res.score}`);
+});
+
+test('aiHeuristics.calculateScore still catches generator names inside Software/CreatorTool fields', () => {
+  const res = AI.calculateScore({
+    pngTextBlob: 'Software: Leonardo',
+    exifData: '',
+    xmpData: '',
+    jpegComment: '',
+    c2paBlob: ''
+  }, 'png');
+
+  assert.ok(res.score >= 50, `Expected score >= 50, got ${res.score}`);
+  assert.match(res.reason, /ai generator: leonardo/i);
+});

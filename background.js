@@ -1,14 +1,26 @@
 /* Service worker: manages tag script queue, IndexedDB image storage,
  * and background tag script execution without requiring open tabs. */
-importScripts('scripts/constants.js');
+if (typeof importScripts === 'function') {
+  importScripts('scripts/constants.js');
+} else if (typeof require === 'function') {
+  require('./scripts/constants.js');
+}
 
-const { ACTIONS, STORAGE_KEYS: KEYS } = E621_CONSTANTS;
+const {
+  ACTIONS,
+  STORAGE_KEYS: KEYS,
+  MIN_API_INTERVAL_MS,
+  HOURLY_EDIT_LIMIT,
+  RATE_LIMIT
+} = E621_CONSTANTS;
+
 const ALLOWED_HOST = /^(?:[a-z0-9-]+\.)*e(?:621|926)\.net$/i;
 const DEFAULT_ORIGIN = 'https://e621.net';
 const BASE64_CHUNK = 0x8000;
-const HOURLY_EDIT_LIMIT = 150;
-const ONE_HOUR_MS = 60 * 60 * 1000;
-const CLOCK_BUFFER_MS = 3000;
+const TRANSIENT_RETRY_MS = 30000;
+
+const ALARM_PERIODIC = 'tagQueueCheck';
+const ALARM_RESUME = 'tagQueueResume';
 
 function resolveOrigin(rawHost) {
   if (!rawHost) return DEFAULT_ORIGIN;
@@ -23,6 +35,22 @@ function resolveOrigin(rawHost) {
   return DEFAULT_ORIGIN;
 }
 
+// ---------- API throttling ----------
+let nextApiSlot = 0;
+
+function waitForApiSlot() {
+  const now = Date.now();
+  const slot = Math.max(now, nextApiSlot);
+  nextApiSlot = slot + MIN_API_INTERVAL_MS;
+  const waitMs = slot - now;
+  return waitMs > 0 ? new Promise(resolve => setTimeout(resolve, waitMs)) : Promise.resolve();
+}
+
+async function throttledFetch(url, init) {
+  await waitForApiSlot();
+  return fetch(url, init);
+}
+
 // ---------- IndexedDB image store ----------
 const DB_NAME = 'e621_extras_db';
 const DB_VERSION = 1;
@@ -31,6 +59,9 @@ const STORE_NAME = 'post_images';
 let dbPromise = null;
 
 function openDatabase() {
+  if (typeof indexedDB === 'undefined') {
+    return Promise.resolve(null);
+  }
   if (dbPromise) return dbPromise;
   dbPromise = new Promise((resolve, reject) => {
     const req = indexedDB.open(DB_NAME, DB_VERSION);
@@ -60,6 +91,7 @@ function openDatabase() {
 async function idbSaveImage(postId, dataUrl) {
   if (!dataUrl) return;
   const db = await openDatabase();
+  if (!db) return;
   return new Promise((resolve, reject) => {
     const tx = db.transaction(STORE_NAME, 'readwrite');
     tx.objectStore(STORE_NAME).put({ postId: Number(postId), dataUrl, savedAt: Date.now() });
@@ -70,6 +102,7 @@ async function idbSaveImage(postId, dataUrl) {
 
 async function idbGetImage(postId) {
   const db = await openDatabase();
+  if (!db) return null;
   return new Promise((resolve, reject) => {
     const tx = db.transaction(STORE_NAME, 'readonly');
     const req = tx.objectStore(STORE_NAME).get(Number(postId));
@@ -80,6 +113,7 @@ async function idbGetImage(postId) {
 
 async function idbDeleteImage(postId) {
   const db = await openDatabase();
+  if (!db) return;
   return new Promise((resolve, reject) => {
     const tx = db.transaction(STORE_NAME, 'readwrite');
     tx.objectStore(STORE_NAME).delete(Number(postId));
@@ -90,6 +124,7 @@ async function idbDeleteImage(postId) {
 
 async function idbClearImages() {
   const db = await openDatabase();
+  if (!db) return;
   return new Promise((resolve, reject) => {
     const tx = db.transaction(STORE_NAME, 'readwrite');
     tx.objectStore(STORE_NAME).clear();
@@ -120,6 +155,40 @@ async function fetchImageAsDataUrl(rawUrl) {
   return `data:${type};base64,${toBase64(bytes)}`;
 }
 
+async function readUpToBytes(res, maxBytes) {
+  if (!res.body?.getReader) {
+    const buf = new Uint8Array(await res.arrayBuffer());
+    return buf.length > maxBytes ? buf.subarray(0, maxBytes) : buf;
+  }
+  const reader = res.body.getReader();
+  const chunks = [];
+  let total = 0;
+  try {
+    while (total < maxBytes) {
+      const { done, value } = await reader.read();
+      if (done || !value) break;
+      const remaining = maxBytes - total;
+      if (value.length > remaining) {
+        chunks.push(value.subarray(0, remaining));
+        total += remaining;
+        await reader.cancel().catch(() => {});
+        break;
+      }
+      chunks.push(value);
+      total += value.length;
+    }
+  } finally {
+    reader.releaseLock?.();
+  }
+  const out = new Uint8Array(total);
+  let offset = 0;
+  for (const chunk of chunks) {
+    out.set(chunk, offset);
+    offset += chunk.length;
+  }
+  return out;
+}
+
 async function fetchHeaderBytes(rawUrl, maxBytes = 524288) {
   const url = new URL(rawUrl);
   if (url.protocol !== 'https:' || !ALLOWED_HOST.test(url.hostname)) {
@@ -133,16 +202,30 @@ async function fetchHeaderBytes(rawUrl, maxBytes = 524288) {
     res = await fetch(url.href);
   }
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
-  const bytes = new Uint8Array(await res.arrayBuffer());
+  const bytes = await readUpToBytes(res, maxBytes);
   return toBase64(bytes);
 }
 
-// ---------- Queue synchronization mutex ----------
+// ---------- Queue synchronization mutex & cancellation ----------
 let queueTail = Promise.resolve();
+let queueCancelToken = 0;
+
 function runQueueOp(task) {
   const next = queueTail.then(task);
   queueTail = next.catch(err => console.warn('[background] queueOp error:', err));
   return next;
+}
+
+function scheduleResumeAlarm(whenMs) {
+  if (typeof chrome !== 'undefined' && chrome.alarms?.create) {
+    chrome.alarms.create(ALARM_RESUME, { when: whenMs });
+  }
+}
+
+function clearResumeAlarm() {
+  if (typeof chrome !== 'undefined' && chrome.alarms?.clear) {
+    Promise.resolve(chrome.alarms.clear(ALARM_RESUME)).catch(() => {});
+  }
 }
 
 // ---------- CSRF token management ----------
@@ -158,7 +241,7 @@ async function getCsrfToken(forceFresh = false, origin = DEFAULT_ORIGIN) {
 
   try {
     // Lightweight fallback: root page HTML is significantly smaller than /posts
-    const res = await fetch(`${origin}/`, { credentials: 'include' });
+    const res = await throttledFetch(`${origin}/`, { credentials: 'include' });
     if (!res.ok) return null;
     const html = await res.text();
     const match = html.match(/<meta\s+name=["']csrf-token["']\s+content=["']([^"']+)["']/i)
@@ -178,15 +261,16 @@ async function getCsrfToken(forceFresh = false, origin = DEFAULT_ORIGIN) {
 
 // ---------- Broadcast post status to tabs ----------
 async function broadcastPostStatus(postId, status, error = '') {
+  if (!chrome.tabs?.query) return;
   try {
     const tabs = await chrome.tabs.query({ url: ['https://e621.net/*', 'https://e926.net/*'] });
     for (const tab of tabs) {
-      chrome.tabs.sendMessage(tab.id, {
+      Promise.resolve(chrome.tabs.sendMessage(tab.id, {
         action: ACTIONS.TAG_SCRIPT_POST_STATUS,
         postId: Number(postId),
         status,
         error
-      }).catch(() => {});
+      })).catch(() => {});
     }
   } catch (err) {
     console.warn('[background] broadcastPostStatus error:', err);
@@ -194,19 +278,34 @@ async function broadcastPostStatus(postId, status, error = '') {
 }
 
 // ---------- Queue state operations ----------
+function getDiffKey(token) {
+  const raw = String(token || '').trim();
+  if (!raw) return '';
+  const lower = raw.toLowerCase();
+  const body = lower.startsWith('-') ? lower.slice(1) : lower;
+  const colonIdx = body.indexOf(':');
+  if (colonIdx !== -1) {
+    const prefix = body.slice(0, colonIdx);
+    // Single-value metatags overwrite any previous value with the same prefix
+    if (prefix === 'rating' || prefix === 'parent') {
+      return `meta:${prefix}`;
+    }
+    // Preserve URL case for source: while allowing source:url and -source:url to supersede each other
+    if (prefix === 'source') {
+      return raw.startsWith('-') ? raw.slice(1) : raw;
+    }
+  }
+  return body;
+}
+
 function mergeDiffs(oldDiff = '', newDiff = '') {
   const tokenMap = new Map();
   const parse = (str) => String(str || '').split(/\s+/).filter(Boolean);
 
-  parse(oldDiff).forEach(token => {
-    const key = token.startsWith('-') ? token.slice(1).toLowerCase() : token.toLowerCase();
-    tokenMap.set(key, token);
-  });
-
-  parse(newDiff).forEach(token => {
-    const key = token.startsWith('-') ? token.slice(1).toLowerCase() : token.toLowerCase();
-    tokenMap.set(key, token);
-  });
+  for (const token of [...parse(oldDiff), ...parse(newDiff)]) {
+    const key = getDiffKey(token);
+    if (key) tokenMap.set(key, token);
+  }
 
   return Array.from(tokenMap.values()).join(' ');
 }
@@ -255,12 +354,15 @@ async function dequeuePost(postId) {
         [KEYS.QUEUE_SLOT_TIMESTAMPS]: [],
         [KEYS.QUEUE_TIMEOUT_UNTIL]: 0
       });
+      clearResumeAlarm();
     }
   }
   return queue;
 }
 
 async function clearTagQueue() {
+  queueCancelToken++;
+  clearResumeAlarm();
   await chrome.storage.local.set({
     [KEYS.TAG_SCRIPT_QUEUE]: {},
     [KEYS.QUEUE_SLOT_TIMESTAMPS]: [],
@@ -270,54 +372,37 @@ async function clearTagQueue() {
 }
 
 // ---------- Background Queue Processor ----------
-function isHourlyLimitResponse(status, errorText) {
-  if (status === 429) return true;
-  if (status === 403) {
-    const msg = String(errorText || '').toLowerCase();
-    return msg.includes('hourly limit') || msg.includes('limit exceeded') || msg.includes('throttl');
+async function parseErrorResponse(res) {
+  try {
+    const jsonErr = await res.json();
+    return jsonErr?.reason || jsonErr?.message || JSON.stringify(jsonErr);
+  } catch (_) {
+    return await res.text().catch(() => '');
   }
-  return false;
 }
 
 async function verifyHourlyLimitExceeded(origin = DEFAULT_ORIGIN) {
   try {
-    const meRes = await fetch(`${origin}/users/me.json`, { credentials: 'include' });
+    const meRes = await throttledFetch(`${origin}/users/me.json`, { credentials: 'include' });
     if (!meRes.ok) return { isLimit: false, nextAvailableMs: 0, slots: [] };
     const me = await meRes.json();
     if (!me?.id) return { isLimit: false, nextAvailableMs: 0, slots: [] };
 
     const url = `${origin}/post_versions.json?search[updater_id]=${me.id}&limit=${HOURLY_EDIT_LIMIT}`;
-    const vRes = await fetch(url, { credentials: 'include' });
+    const vRes = await throttledFetch(url, { credentials: 'include' });
     if (!vRes.ok) return { isLimit: false, nextAvailableMs: 0, slots: [] };
     const list = await vRes.json();
     const versions = Array.isArray(list) ? list : (list?.post_versions || []);
     const now = Date.now();
 
-    const recentTimestamps = [];
-    for (const item of versions) {
-      const dateStr = item?.updated_at || item?.created_at;
-      if (!dateStr) continue;
-      const t = new Date(dateStr).getTime();
-      if (!Number.isNaN(t) && (now - t) < ONE_HOUR_MS) {
-        recentTimestamps.push(t);
-      }
-    }
-
+    const recentTimestamps = RATE_LIMIT.collectRecentEditTimestamps(versions, now);
     if (recentTimestamps.length < HOURLY_EDIT_LIMIT) {
       return { isLimit: false, nextAvailableMs: 0, slots: [] };
     }
 
-    recentTimestamps.sort((a, b) => a - b);
-    const slots = recentTimestamps.map(t => t + ONE_HOUR_MS + CLOCK_BUFFER_MS);
-
     const data = await chrome.storage.local.get([KEYS.TAG_SCRIPT_QUEUE]);
     const queue = data[KEYS.TAG_SCRIPT_QUEUE] || {};
-    const queueLen = Math.max(Object.keys(queue).length, slots.length);
-    while (slots.length < queueLen) {
-      const baseIdx = Math.max(0, slots.length - HOURLY_EDIT_LIMIT);
-      slots.push((slots[baseIdx] || now) + ONE_HOUR_MS);
-    }
-
+    const slots = RATE_LIMIT.buildSlotSchedule(recentTimestamps, Object.keys(queue).length, now, false);
     const nextAvailableMs = Math.max(1000, slots[0] - now);
     await chrome.storage.local.set({ [KEYS.QUEUE_SLOT_TIMESTAMPS]: slots });
     return { isLimit: true, nextAvailableMs, slots };
@@ -328,7 +413,7 @@ async function verifyHourlyLimitExceeded(origin = DEFAULT_ORIGIN) {
 }
 
 async function patchPostTags(origin, item, csrf) {
-  return fetch(`${origin}/posts/${item.id}.json`, {
+  return throttledFetch(`${origin}/posts/${item.id}.json`, {
     method: 'PATCH',
     headers: {
       'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8',
@@ -343,6 +428,7 @@ async function patchPostTags(origin, item, csrf) {
 }
 
 async function processQueueInBackground() {
+  const runToken = queueCancelToken;
   const data = await chrome.storage.local.get([
     KEYS.QUEUE_TAG_SCRIPTS_ENABLED,
     KEYS.TAG_SCRIPT_QUEUE,
@@ -357,6 +443,7 @@ async function processQueueInBackground() {
   const queue = data[KEYS.TAG_SCRIPT_QUEUE] || {};
   const items = Object.values(queue).sort((a, b) => (a.queuedAt || 0) - (b.queuedAt || 0));
   if (!items.length) {
+    clearResumeAlarm();
     await chrome.storage.local.set({
       [KEYS.QUEUE_SLOT_TIMESTAMPS]: [],
       [KEYS.QUEUE_TIMEOUT_UNTIL]: 0
@@ -369,7 +456,7 @@ async function processQueueInBackground() {
   const scheduledTime = slots[0] || Number(data[KEYS.QUEUE_TIMEOUT_UNTIL]) || 0;
 
   if (scheduledTime > now) {
-    chrome.alarms.create('tagQueueCheck', { when: scheduledTime + 500 });
+    scheduleResumeAlarm(scheduledTime + 500);
     return { total: items.length, updated: 0, errors: 0, hitLimit: true };
   }
 
@@ -379,46 +466,66 @@ async function processQueueInBackground() {
   let hitLimit = false;
 
   for (let i = 0; i < items.length; i++) {
+    if (runToken !== queueCancelToken) break;
+
     const item = items[i];
     const origin = resolveOrigin(item.host);
-    const currentSlots = (await chrome.storage.local.get([KEYS.QUEUE_SLOT_TIMESTAMPS]))[KEYS.QUEUE_SLOT_TIMESTAMPS] || [];
+    const latest = await chrome.storage.local.get([
+      KEYS.QUEUE_TAG_SCRIPTS_ENABLED,
+      KEYS.TAG_SCRIPT_QUEUE,
+      KEYS.QUEUE_SLOT_TIMESTAMPS
+    ]);
+
+    if (!latest[KEYS.QUEUE_TAG_SCRIPTS_ENABLED]) break;
+    if (!(latest[KEYS.TAG_SCRIPT_QUEUE] || {})[item.id]) continue;
+
+    const currentSlots = latest[KEYS.QUEUE_SLOT_TIMESTAMPS] || [];
     const nextSlot = currentSlots[0] || 0;
 
     if (nextSlot > Date.now()) {
       hitLimit = true;
       await chrome.storage.local.set({ [KEYS.QUEUE_TIMEOUT_UNTIL]: nextSlot });
-      chrome.alarms.create('tagQueueCheck', { when: nextSlot + 500 });
+      scheduleResumeAlarm(nextSlot + 500);
       break;
     }
 
     try {
       let res = await patchPostTags(origin, item, csrf);
+      let errorText = '';
 
-      if (res.status === 403) {
-        csrf = await getCsrfToken(true, origin);
-        res = await patchPostTags(origin, item, csrf);
+      if (!res.ok) {
+        errorText = await parseErrorResponse(res);
+        if (res.status === 403 && !RATE_LIMIT.isHourlyLimitResponse(403, errorText)) {
+          csrf = await getCsrfToken(true, origin);
+          res = await patchPostTags(origin, item, csrf);
+          if (!res.ok) {
+            errorText = await parseErrorResponse(res);
+          }
+        }
       }
 
       if (!res.ok) {
-        let errorText = '';
-        try {
-          const jsonErr = await res.json();
-          errorText = jsonErr.reason || jsonErr.message || JSON.stringify(jsonErr);
-        } catch (_) {
-          errorText = await res.text().catch(() => '');
-        }
-
-        if (isHourlyLimitResponse(res.status, errorText)) {
+        if (RATE_LIMIT.isHourlyLimitResponse(res.status, errorText)) {
           const check = await verifyHourlyLimitExceeded(origin);
           const delay = check.isLimit ? check.nextAvailableMs : (res.status === 429 ? 60000 : 30000);
           const resumeAt = Date.now() + delay;
           await chrome.storage.local.set({ [KEYS.QUEUE_TIMEOUT_UNTIL]: resumeAt });
-          chrome.alarms.create('tagQueueCheck', { when: resumeAt + 500 });
+          scheduleResumeAlarm(resumeAt + 500);
           hitLimit = true;
           break;
         }
 
-        // Post cannot be edited or tag is locked — dequeue to avoid blocking the queue
+        // Keep item queued on transient server/timeout errors so it can retry later
+        if (res.status >= 500 || res.status === 408) {
+          const resumeAt = Date.now() + TRANSIENT_RETRY_MS;
+          await chrome.storage.local.set({ [KEYS.QUEUE_TIMEOUT_UNTIL]: resumeAt });
+          scheduleResumeAlarm(resumeAt);
+          errors++;
+          hitLimit = true;
+          break;
+        }
+
+        // Permanent 4xx failure (locked, deleted, invalid tag diff): dequeue to avoid blocking the queue
         await dequeuePost(item.id);
         await broadcastPostStatus(item.id, 'locked', errorText);
         errors++;
@@ -440,9 +547,10 @@ async function processQueueInBackground() {
     }
   }
 
-  if (!hitLimit) {
+  if (!hitLimit && runToken === queueCancelToken) {
     const rem = (await chrome.storage.local.get([KEYS.TAG_SCRIPT_QUEUE]))[KEYS.TAG_SCRIPT_QUEUE] || {};
     if (Object.keys(rem).length === 0) {
+      clearResumeAlarm();
       await chrome.storage.local.set({
         [KEYS.QUEUE_SLOT_TIMESTAMPS]: [],
         [KEYS.QUEUE_TIMEOUT_UNTIL]: 0
@@ -453,104 +561,123 @@ async function processQueueInBackground() {
   return { total: items.length, updated, errors, hitLimit };
 }
 
-// ---------- Message Router ----------
-chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
-  if (sender.id !== chrome.runtime.id) return false;
-
-  switch (msg?.action) {
-    case ACTIONS.FETCH_IMAGE:
-      fetchImageAsDataUrl(msg.url)
-        .then(dataUrl => sendResponse({ ok: true, dataUrl }))
-        .catch(err => sendResponse({ ok: false, error: err.message }));
-      return true;
-
-    case ACTIONS.CHECK_AI_HEURISTICS:
-      fetchHeaderBytes(msg.url)
-        .then(base64Data => sendResponse({ ok: true, base64Data }))
-        .catch(err => sendResponse({ ok: false, error: err.message }));
-      return true;
-
-    case ACTIONS.SAVE_IMAGE:
-      idbSaveImage(msg.postId, msg.dataUrl)
-        .then(() => sendResponse({ ok: true }))
-        .catch(err => sendResponse({ ok: false, error: err.message }));
-      return true;
-
-    case ACTIONS.GET_IMAGE:
-      idbGetImage(msg.postId)
-        .then(dataUrl => sendResponse({ ok: true, dataUrl }))
-        .catch(err => sendResponse({ ok: false, error: err.message }));
-      return true;
-
-    case ACTIONS.DELETE_IMAGE:
-      idbDeleteImage(msg.postId)
-        .then(() => sendResponse({ ok: true }))
-        .catch(err => sendResponse({ ok: false, error: err.message }));
-      return true;
-
-    case ACTIONS.CLEAR_IMAGES:
-      idbClearImages()
-        .then(() => sendResponse({ ok: true }))
-        .catch(err => sendResponse({ ok: false, error: err.message }));
-      return true;
-
-    case ACTIONS.ENQUEUE_TAG_SCRIPT:
-      runQueueOp(() => enqueuePost(msg.postId, msg.editData, sender?.tab?.url))
-        .then(queue => sendResponse({ ok: true, queue }))
-        .catch(err => sendResponse({ ok: false, error: err.message }));
-      return true;
-
-    case ACTIONS.DEQUEUE_TAG_SCRIPT:
-      runQueueOp(() => dequeuePost(msg.postId))
-        .then(queue => sendResponse({ ok: true, queue }))
-        .catch(err => sendResponse({ ok: false, error: err.message }));
-      return true;
-
-    case ACTIONS.CLEAR_TAG_QUEUE:
-      runQueueOp(() => clearTagQueue())
-        .then(() => sendResponse({ ok: true }))
-        .catch(err => sendResponse({ ok: false, error: err.message }));
-      return true;
-
-    case ACTIONS.PROCESS_TAG_QUEUE:
-      runQueueOp(() => processQueueInBackground())
-        .then(res => sendResponse({ ok: true, ...res }))
-        .catch(err => sendResponse({ ok: false, error: err.message }));
-      return true;
-
-    case ACTIONS.SET_CSRF_TOKEN:
-      if (msg.csrfToken && chrome.storage?.session) {
-        chrome.storage.session.set({ csrfToken: msg.csrfToken })
-          .then(() => sendResponse({ ok: true }))
-          .catch((err) => {
-            console.warn('[background] Failed to save csrfToken to storage.session:', err);
-            sendResponse({ ok: false, error: err.message });
-          });
-        return true;
-      }
-      sendResponse({ ok: true });
-      return false;
-
-    default:
-      return false;
-  }
-});
-
-// Periodic alarm: triggers background processing even when all e621 tabs are closed
-chrome.alarms.onAlarm.addListener(async (alarm) => {
-  if (alarm.name === 'tagQueueCheck') {
-    await runQueueOp(() => processQueueInBackground());
-  }
-});
-
+// ---------- Message Router & Alarms ----------
 function ensureAlarm() {
-  chrome.alarms.get('tagQueueCheck', (alarm) => {
+  if (typeof chrome === 'undefined' || !chrome.alarms?.get) return;
+  chrome.alarms.get(ALARM_PERIODIC, (alarm) => {
     if (!alarm) {
-      chrome.alarms.create('tagQueueCheck', { periodInMinutes: 1 });
+      chrome.alarms.create(ALARM_PERIODIC, { periodInMinutes: 1 });
     }
   });
 }
 
-chrome.runtime.onInstalled.addListener(ensureAlarm);
-chrome.runtime.onStartup.addListener(ensureAlarm);
-ensureAlarm();
+if (typeof chrome !== 'undefined' && chrome.runtime?.onMessage) {
+  chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
+    if (sender.id !== chrome.runtime.id) return false;
+
+    switch (msg?.action) {
+      case ACTIONS.FETCH_IMAGE:
+        fetchImageAsDataUrl(msg.url)
+          .then(dataUrl => sendResponse({ ok: true, dataUrl }))
+          .catch(err => sendResponse({ ok: false, error: err.message }));
+        return true;
+
+      case ACTIONS.CHECK_AI_HEURISTICS:
+        fetchHeaderBytes(msg.url)
+          .then(base64Data => sendResponse({ ok: true, base64Data }))
+          .catch(err => sendResponse({ ok: false, error: err.message }));
+        return true;
+
+      case ACTIONS.SAVE_IMAGE:
+        idbSaveImage(msg.postId, msg.dataUrl)
+          .then(() => sendResponse({ ok: true }))
+          .catch(err => sendResponse({ ok: false, error: err.message }));
+        return true;
+
+      case ACTIONS.GET_IMAGE:
+        idbGetImage(msg.postId)
+          .then(dataUrl => sendResponse({ ok: true, dataUrl }))
+          .catch(err => sendResponse({ ok: false, error: err.message }));
+        return true;
+
+      case ACTIONS.DELETE_IMAGE:
+        idbDeleteImage(msg.postId)
+          .then(() => sendResponse({ ok: true }))
+          .catch(err => sendResponse({ ok: false, error: err.message }));
+        return true;
+
+      case ACTIONS.CLEAR_IMAGES:
+        idbClearImages()
+          .then(() => sendResponse({ ok: true }))
+          .catch(err => sendResponse({ ok: false, error: err.message }));
+        return true;
+
+      case ACTIONS.ENQUEUE_TAG_SCRIPT:
+        runQueueOp(() => enqueuePost(msg.postId, msg.editData, sender?.tab?.url))
+          .then(queue => sendResponse({ ok: true, queue }))
+          .catch(err => sendResponse({ ok: false, error: err.message }));
+        return true;
+
+      case ACTIONS.DEQUEUE_TAG_SCRIPT:
+        runQueueOp(() => dequeuePost(msg.postId))
+          .then(queue => sendResponse({ ok: true, queue }))
+          .catch(err => sendResponse({ ok: false, error: err.message }));
+        return true;
+
+      case ACTIONS.CLEAR_TAG_QUEUE:
+        runQueueOp(() => clearTagQueue())
+          .then(() => sendResponse({ ok: true }))
+          .catch(err => sendResponse({ ok: false, error: err.message }));
+        return true;
+
+      case ACTIONS.PROCESS_TAG_QUEUE:
+        runQueueOp(() => processQueueInBackground())
+          .then(res => sendResponse({ ok: true, ...res }))
+          .catch(err => sendResponse({ ok: false, error: err.message }));
+        return true;
+
+      case ACTIONS.SET_CSRF_TOKEN:
+        if (msg.csrfToken && chrome.storage?.session) {
+          chrome.storage.session.set({ csrfToken: msg.csrfToken })
+            .then(() => sendResponse({ ok: true }))
+            .catch((err) => {
+              console.warn('[background] Failed to save csrfToken to storage.session:', err);
+              sendResponse({ ok: false, error: err.message });
+            });
+          return true;
+        }
+        sendResponse({ ok: true });
+        return false;
+
+      default:
+        return false;
+    }
+  });
+
+  if (chrome.alarms?.onAlarm) {
+    chrome.alarms.onAlarm.addListener(async (alarm) => {
+      if (alarm.name === ALARM_PERIODIC || alarm.name === ALARM_RESUME) {
+        await runQueueOp(() => processQueueInBackground());
+      }
+    });
+  }
+
+  chrome.runtime.onInstalled?.addListener(ensureAlarm);
+  chrome.runtime.onStartup?.addListener(ensureAlarm);
+  ensureAlarm();
+}
+
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = {
+    ALARM_PERIODIC,
+    ALARM_RESUME,
+    mergeDiffs,
+    getDiffKey,
+    enqueuePost,
+    dequeuePost,
+    clearTagQueue,
+    verifyHourlyLimitExceeded,
+    processQueueInBackground,
+    resetThrottleForTest: () => { nextApiSlot = 0; }
+  };
+}

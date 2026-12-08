@@ -45,6 +45,10 @@
 
   window.addEventListener('message', async (event) => {
     if (!event.data || !event.data.fromE621Popup) return;
+    const extBase = typeof chrome?.runtime?.getURL === 'function' ? chrome.runtime.getURL('') : '';
+    if (/^(chrome|moz|safari-web)-extension:\/\//i.test(extBase)) return;
+    if (event.origin !== location.origin && event.origin !== 'null') return;
+    if (!event.source || event.source === window || !event.ports?.[0]) return;
     const { action } = event.data;
     const handler = handlers[action];
     const port = event.ports && event.ports[0];

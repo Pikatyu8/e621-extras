@@ -4,18 +4,25 @@ E621X.define('aiHeuristics', ['utils', 'selectors', 'net', 'dom'], (U, SEL, Net,
   'use strict';
   const { STORAGE_KEYS: KEYS, ACTIONS } = E621_CONSTANTS;
 
-  const AI_GENERATORS = [
-    'novelai', 'nai', 'stable diffusion', 'sdxl', 'automatic1111', 'a1111',
-    'comfyui', 'invokeai', 'midjourney', 'dall·e', 'dall-e', 'openai',
-    'bing image creator', 'firefly', 'adobe generative fill', 'adobe firefly',
-    'leonardo', 'playground', 'google generative ai', 'synthid'
+  const STRONG_AI_GENERATORS = [
+    'novelai', 'stable diffusion', 'sdxl', 'automatic1111', 'a1111',
+    'comfyui', 'invokeai', 'midjourney', 'dall·e', 'dall-e',
+    'bing image creator', 'adobe generative fill', 'adobe firefly',
+    'leonardo.ai', 'playground ai', 'playgroundai', 'google generative ai', 'synthid'
   ];
 
-  const SD_TOKENS = [
-    'negative prompt:', 'steps:', 'sampler:', 'cfg scale:', 'model hash',
-    'hires fix', 'denoising strength', 'clip skip', 'refiner:',
-    '"sampler":', '"seed":', '"model":', '"workflow":', 'sd-metadata',
-    'comfy', 'parameters:', 'seed:', 'sampler:', 'cfg:', 'hires:'
+  const AMBIGUOUS_AI_GENERATORS = [
+    'nai', 'leonardo', 'playground', 'firefly', 'openai'
+  ];
+
+  const STRONG_SD_TOKENS = [
+    'negative prompt:', 'cfg scale:', 'model hash', 'hires fix',
+    'denoising strength', 'clip skip', '"workflow":', 'sd-metadata'
+  ];
+
+  const WEAK_SD_TOKENS = [
+    'steps:', 'sampler:', 'refiner:', '"sampler":', '"seed":',
+    '"model":', 'parameters:', 'seed:', 'cfg:', 'hires:', 'comfy'
   ];
 
   const C2PA_TOKENS = ['c2pa.org', 'jumbf', 'manifeststore', 'c2pa'];
@@ -35,10 +42,13 @@ E621X.define('aiHeuristics', ['utils', 'selectors', 'net', 'dom'], (U, SEL, Net,
     return new RegExp(patterns.join('|'), 'i');
   }
 
-  const AI_GENERATORS_REGEX = buildTokenRegex(AI_GENERATORS);
-  const SD_TOKENS_REGEX = buildTokenRegex(SD_TOKENS);
+  const STRONG_GENERATORS_REGEX = buildTokenRegex(STRONG_AI_GENERATORS);
+  const AMBIGUOUS_GENERATORS_REGEX = buildTokenRegex(AMBIGUOUS_AI_GENERATORS);
+  const STRONG_SD_REGEX = buildTokenRegex(STRONG_SD_TOKENS);
+  const WEAK_SD_REGEXES = WEAK_SD_TOKENS.map(token => buildTokenRegex([token]));
+  const SOFTWARE_FIELD_REGEX = /(?:^|\n|[<"])\s*(?:software|source|generator|creator_?tool|xmp:creatortool|tiff:software)\s*[:=>]\s*([^\n<"]{0,120})/gi;
   const C2PA_TOKENS_REGEX = buildTokenRegex(C2PA_TOKENS);
-  const C2PA_AI_SOURCE_REGEX = /trainedalgorithmicmedia/i;
+  const C2PA_AI_SOURCE_REGEX = /trainedalgorithmicmedia|compositewithtrainedalgorithmicmedia/i;
 
   function base64ToUint8Array(base64) {
     const binary = atob(base64);
@@ -159,7 +169,7 @@ E621X.define('aiHeuristics', ['utils', 'selectors', 'net', 'dom'], (U, SEL, Net,
         offset += 2;
 
         if (marker === 0xDA || marker === 0xD9) break;
-        if (marker === 0xD8) continue;
+        if (marker === 0x00 || marker === 0x01 || (marker >= 0xD0 && marker <= 0xD8)) continue;
 
         const length = view.getUint16(offset, false);
         if (length < 2 || offset + length > bytes.length) break;
@@ -189,52 +199,79 @@ E621X.define('aiHeuristics', ['utils', 'selectors', 'net', 'dom'], (U, SEL, Net,
     return { pngTextBlob, exifData, xmpData, jpegComment, c2paBlob };
   }
 
+  function matchSoftwareGenerator(text) {
+    SOFTWARE_FIELD_REGEX.lastIndex = 0;
+    let m;
+    while ((m = SOFTWARE_FIELD_REGEX.exec(text)) !== null) {
+      const hit = m[1]?.match(AMBIGUOUS_GENERATORS_REGEX);
+      if (hit) return hit[0];
+    }
+    return null;
+  }
+
   function calculateScore(meta, fileExt) {
     const isPng = fileExt === 'png';
     const isJpeg = fileExt === 'jpg' || fileExt === 'jpeg';
-    const c2paText = meta.c2paBlob.toLowerCase();
-    const xmpDataLower = meta.xmpData.toLowerCase();
-
-    const combinedText = [
+    const c2paText = (meta.c2paBlob || '').toLowerCase();
+    const xmpDataLower = (meta.xmpData || '').toLowerCase();
+    const generationText = [
       meta.pngTextBlob,
-      meta.exifData,
-      meta.xmpData,
       meta.jpegComment,
+      meta.xmpData,
       meta.c2paBlob
-    ].join('\n').toLowerCase();
+    ].filter(Boolean).join('\n');
+    const combinedText = `${generationText}\n${meta.exifData || ''}`.toLowerCase();
+    const paramText = [meta.pngTextBlob, meta.jpegComment, meta.xmpData].filter(Boolean).join('\n').toLowerCase();
 
     let score = 0;
     const reasons = [];
 
-    if (C2PA_TOKENS_REGEX.test(xmpDataLower) || C2PA_TOKENS_REGEX.test(c2paText)) {
-      score += 80;
+    const hasC2paManifest = C2PA_TOKENS_REGEX.test(xmpDataLower) || C2PA_TOKENS_REGEX.test(c2paText);
+    const hasC2paAiSource = C2PA_AI_SOURCE_REGEX.test(c2paText) || C2PA_AI_SOURCE_REGEX.test(xmpDataLower);
+
+    if (hasC2paManifest) {
+      score += 20;
       reasons.push('c2pa manifest present');
     }
 
-    if (C2PA_AI_SOURCE_REGEX.test(c2paText)) {
-      score += 60;
+    if (hasC2paAiSource) {
+      score += 80;
       reasons.push('c2pa declares ai source');
     }
 
-    const genMatch = combinedText.match(AI_GENERATORS_REGEX);
-    if (genMatch) {
+    const strongGenMatch = combinedText.match(STRONG_GENERATORS_REGEX);
+    const softwareGenMatch = strongGenMatch ? null : matchSoftwareGenerator(generationText);
+    const hasAiGenerator = Boolean(strongGenMatch || softwareGenMatch);
+
+    if (strongGenMatch) {
       score += 70;
-      reasons.push(`ai generator: ${genMatch[0]}`);
+      reasons.push(`ai generator: ${strongGenMatch[0]}`);
+    } else if (softwareGenMatch) {
+      score += 60;
+      reasons.push(`ai generator: ${softwareGenMatch}`);
     }
 
-    if (SD_TOKENS_REGEX.test(combinedText)) {
+    const hasStrongSd = STRONG_SD_REGEX.test(paramText);
+    const weakCount = WEAK_SD_REGEXES.reduce((acc, rx) => acc + (rx.test(paramText) ? 1 : 0), 0);
+    const hasSdSignals = hasStrongSd || weakCount >= 2;
+
+    if (hasSdSignals) {
       score += 60;
       reasons.push('ai parameter tokens found');
+    } else if (weakCount === 1) {
+      score += 20;
+      reasons.push('possible ai parameter token');
     }
 
-    if (isPng && (/(^|[^a-z])parameters\s*:/i.test(meta.pngTextBlob) || /\bDream\b/i.test(meta.pngTextBlob))) {
+    if (isPng && !hasSdSignals && (/(^|[^a-z])parameters\s*:/i.test(meta.pngTextBlob) || /\bDream\b/i.test(meta.pngTextBlob))) {
       score += 20;
       reasons.push('png text markers');
     }
 
     if (isJpeg &&
-        !AI_GENERATORS_REGEX.test(combinedText) &&
-        !SD_TOKENS_REGEX.test(combinedText) &&
+        !hasAiGenerator &&
+        !hasSdSignals &&
+        !hasC2paAiSource &&
         CAMERA_TOKENS.some(t => meta.exifData.includes(t))) {
       score -= 30;
       reasons.push('camera exif present');
@@ -342,7 +379,7 @@ E621X.define('aiHeuristics', ['utils', 'selectors', 'net', 'dom'], (U, SEL, Net,
       const result = calculateScore(meta, fileExt);
 
       const hasAiTag = (container?.dataset?.tags || '').split(/\s+/).includes('ai_generated') ||
-                       document.querySelector('#tag-list .tag-type-general a[href*="ai_generated"]') !== null;
+                       document.querySelector('#tag-list li[data-name="ai_generated"], #tag-list a[href*="ai_generated"]') !== null;
 
       li.replaceChildren();
       li.appendChild(D.el('span', { class: 'e621x-ai-label', text: 'AI Check: ' }));

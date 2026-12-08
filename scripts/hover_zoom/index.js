@@ -244,7 +244,7 @@ E621X.define('hoverZoom', ['utils', 'selectors', 'dom', 'hoverZoomData'], (U, SE
       lastClientX = e.clientX;
       lastClientY = e.clientY;
 
-      requestAlignWindow();
+      if (activePost) requestAlignWindow();
     }, { passive: true });
 
     document.addEventListener('mouseover', (e) => {

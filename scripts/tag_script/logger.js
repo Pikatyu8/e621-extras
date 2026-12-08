@@ -1,4 +1,5 @@
-if (false) {
+const DEBUG = false;
+if (DEBUG) {
   E621X.define('tagScriptLogger', ['utils'], (U) => {
     'use strict';
 
@@ -109,8 +110,6 @@ if (false) {
 
     globalThis.tagscriptLog = tagscriptLog;
     if (typeof window !== 'undefined') window.tagscriptLog = tagscriptLog;
-
-    setInterval(() => {tagscriptLog()},5000)
 
     return { add, key, click, valueChange, action, tagscriptLog };
   });

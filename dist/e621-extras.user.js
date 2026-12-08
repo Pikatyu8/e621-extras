@@ -1,6 +1,6 @@
 // ==UserScript==
 // @name        e621 extras
-// @version     1.6.0
+// @version     1.6.1
 // @description Downvotes-to-blacklist manager, post tree viewer, hover zoom and tag scripts for regular members of e621 and e926.
 // @namespace   e621-extras
 // @author      Converter Script
@@ -780,7 +780,7 @@ console.log("Script start:",performance.now());const e=!0,t=e=>e,o="passthrough"
 			
 			
 			const EXTENSION_ASSETS_MAP = {
-			  "popup/popup.html": "<!DOCTYPE html>\r\n<html lang=\"en\">\r\n<head>\r\n  <meta charset=\"UTF-8\">\r\n  <title>e621 extras</title>\r\n  <style>\n* {\r\n  box-sizing: border-box;\r\n  margin: 0;\r\n  padding: 0;\r\n  font-family: -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif;\r\n  -webkit-font-smoothing: antialiased;\r\n}\r\n\r\nbody {\r\n  width: 290px;\r\n  background-color: #000000;\r\n  color: #ffffff;\r\n  padding: 14px;\r\n  user-select: none;\r\n}\r\n\r\n/* 1. Remove arrows from numeric input */\r\ninput::-webkit-outer-spin-button,\r\ninput::-webkit-inner-spin-button {\r\n  -webkit-appearance: none;\r\n  margin: 0;\r\n}\r\n\r\ninput[type=\"number\"] {\r\n  -moz-appearance: textfield;\r\n  appearance: textfield;\r\n}\r\n\r\n.container {\r\n  display: flex;\r\n  flex-direction: column;\r\n  gap: 12px;\r\n}\r\n\r\n.header {\r\n  display: flex;\r\n  align-items: center;\r\n  padding-bottom: 2px;\r\n}\r\n\r\n.title {\r\n  font-size: 13px;\r\n  font-weight: 600;\r\n  letter-spacing: 0.8px;\r\n  text-transform: uppercase;\r\n}\r\n\r\n/* Tabs */\r\n.tabs {\r\n  display: flex;\r\n  gap: 4px;\r\n  border-bottom: 1px solid #222222;\r\n  padding-bottom: 8px;\r\n}\r\n\r\n.tab-btn {\r\n  flex: 1;\r\n  background: #000000;\r\n  color: #666666;\r\n  border: 1px solid #222222;\r\n  padding: 6px 0;\r\n  font-size: 10px;\r\n  font-weight: 600;\r\n  letter-spacing: 0.5px;\r\n  cursor: pointer;\r\n  transition: all 0.15s ease;\r\n  text-align: center;\r\n}\r\n\r\n.tab-btn:hover {\r\n  color: #cccccc;\r\n  background-color: #0a0a0a;\r\n}\r\n\r\n.tab-btn.active {\r\n  background-color: #ffffff;\r\n  color: #000000;\r\n  border-color: #ffffff;\r\n}\r\n\r\n.tab-content {\r\n  display: flex;\r\n  flex-direction: column;\r\n  gap: 10px;\r\n}\r\n\r\n.section {\r\n  display: flex;\r\n  flex-direction: column;\r\n  gap: 8px;\r\n}\r\n\r\n.hidden {\r\n  display: none !important;\r\n}\r\n\r\n.btn {\r\n  width: 100%;\r\n  background: #000000;\r\n  color: #ffffff;\r\n  border: 1px solid #272727;\r\n  padding: 8px 12px;\r\n  font-size: 12px;\r\n  letter-spacing: 0.3px;\r\n  cursor: pointer;\r\n  display: flex;\r\n  justify-content: space-between;\r\n  align-items: center;\r\n  transition: background-color 0.15s ease, border-color 0.15s ease;\r\n}\r\n\r\n.btn:hover:not(:disabled) {\r\n  background-color: #141414;\r\n  border-color: #444444;\r\n}\r\n\r\n.btn:active:not(:disabled) {\r\n  background-color: #222222;\r\n}\r\n\r\n.btn:disabled {\r\n  color: #444444;\r\n  border-color: #181818;\r\n  cursor: not-allowed;\r\n}\r\n\r\n.btn-sub {\r\n  padding-left: 20px;\r\n  color: #aaaaaa;\r\n}\r\n\r\n.setting-row {\r\n  display: flex;\r\n  justify-content: space-between;\r\n  align-items: center;\r\n  background: #0a0a0a;\r\n  border: 1px solid #222222;\r\n  padding: 10px 12px;\r\n}\r\n\r\n.setting-block {\r\n  display: flex;\r\n  flex-direction: column;\r\n  gap: 8px;\r\n  background: #0a0a0a;\r\n  border: 1px solid #222222;\r\n  padding: 10px 12px;\r\n}\r\n\r\n.setting-info {\r\n  display: flex;\r\n  flex-direction: column;\r\n  gap: 2px;\r\n}\r\n\r\n.setting-label {\r\n  font-size: 12px;\r\n  color: #ffffff;\r\n}\r\n\r\n.setting-desc {\r\n  font-size: 10px;\r\n  color: #666666;\r\n}\r\n\r\n.btn-toggle-switch {\r\n  background: transparent;\r\n  border: none;\r\n  cursor: pointer;\r\n  padding: 0;\r\n}\r\n\r\n.input-inline-group {\r\n  display: flex;\r\n  gap: 6px;\r\n  align-items: center;\r\n}\r\n\r\n.input-minimal {\r\n  flex: 1;\r\n  background: #000000;\r\n  border: 1px solid #272727;\r\n  color: #ffffff;\r\n  padding: 6px 10px;\r\n  font-size: 12px;\r\n  outline: none;\r\n  transition: border-color 0.15s;\r\n}\r\n\r\n.input-minimal:focus {\r\n  border-color: #666666;\r\n}\r\n\r\n.btn-inline {\r\n  width: auto;\r\n  padding: 6px 14px;\r\n}\r\n\r\n.badge {\r\n  display: inline-block;\r\n  width: 36px;\r\n  text-align: center;\r\n  font-size: 10px;\r\n  border: 1px solid #444444;\r\n  padding: 2px 0;\r\n  text-transform: uppercase;\r\n  color: #ffffff;\r\n  background-color: transparent;\r\n  font-weight: 500;\r\n}\r\n\r\n.badge.on {\r\n  background-color: #ffffff;\r\n  color: #000000;\r\n  border-color: #ffffff;\r\n}\r\n\r\n.footer {\r\n  border-top: 1px solid #222222;\r\n  padding-top: 8px;\r\n  display: flex;\r\n  justify-content: space-between;\r\n  align-items: flex-end;\r\n  gap: 8px;\r\n}\r\n\r\n.status-msg {\r\n  font-size: 11px;\r\n  color: #888888;\r\n  line-height: 1.4;\r\n  min-height: 16px;\r\n  word-break: break-word;\r\n  flex: 1;\r\n}\r\n\r\n.version-btn {\r\n  background: transparent;\r\n  border: none;\r\n  padding: 0;\r\n  margin: 0;\r\n  font-size: 11px;\r\n  line-height: 1.4;\r\n  color: #888888;\r\n  cursor: default;\r\n  flex-shrink: 0;\r\n}\r\n\r\n.flags-inline-header {\r\n  display: flex;\r\n  justify-content: space-between;\r\n  align-items: center;\r\n  padding-bottom: 4px;\r\n  border-bottom: 1px solid #222222;\r\n}\r\n\r\n.flags-link {\r\n  text-decoration: none;\r\n}\r\n\r\n/* 2. Screen styles for third-party pages */\r\n.offline-view {\r\n  display: flex;\r\n  flex-direction: column;\r\n  align-items: center;\r\n  justify-content: center;\r\n  min-height: 160px;\r\n  text-align: center;\r\n  gap: 14px;\r\n  padding: 8px 0;\r\n}\r\n\r\n.offline-text {\r\n  font-size: 12px;\r\n  color: #888888;\r\n  line-height: 1.4;\r\n}\r\n\r\n.offline-links {\r\n  display: flex;\r\n  flex-direction: column;\r\n  gap: 8px;\r\n  width: 100%;\r\n}\r\n\r\n.offline-link {\r\n  display: block;\r\n  text-decoration: none;\r\n  color: #ffffff;\r\n  background-color: #0a0a0a;\r\n  border: 1px solid #222222;\r\n  padding: 8px 0;\r\n  font-size: 12px;\r\n  letter-spacing: 0.5px;\r\n  transition: background-color 0.15s, border-color 0.15s;\r\n}\r\n\r\n.offline-link:hover {\r\n  background-color: #141414;\r\n  border-color: #444444;\r\n}\n</style>\r\n</head>\r\n<body>\r\n  <!-- Shown on non-e621 pages -->\r\n  <div id=\"offlineView\" class=\"offline-view hidden\">\r\n    <p class=\"offline-text\">extension works on these webpages:</p>\r\n    <div class=\"offline-links\">\r\n      <a href=\"https://e621.net\" target=\"_blank\" class=\"offline-link\">e621.net</a>\r\n      <a href=\"https://e926.net\" target=\"_blank\" class=\"offline-link\">e926.net</a>\r\n    </div>\r\n  </div>\r\n\r\n  <!-- Main UI -->\r\n  <div id=\"mainView\" class=\"container\">\r\n    <header class=\"header\">\r\n      <h1 class=\"title\">e621 extras</h1>\r\n    </header>\r\n\r\n    <nav class=\"tabs\">\r\n      <button class=\"tab-btn active\" data-tab=\"main\">MAIN</button>\r\n      <button class=\"tab-btn\" data-tab=\"blck\">BLCK</button>\r\n      <button class=\"tab-btn\" data-tab=\"tagscr\">TAGSCR</button>\r\n      <button class=\"tab-btn\" data-tab=\"hz\">HZ</button>\r\n    </nav>\r\n\r\n    <!-- Tab 1: MAIN -->\r\n    <main id=\"tab-main\" class=\"tab-content\">\r\n      <div class=\"setting-row\">\r\n        <div class=\"setting-info\">\r\n          <span class=\"setting-label\">Hide Thumbnail Tooltips</span>\r\n          <span class=\"setting-desc\">Suppress browser tooltip on thumbnails</span>\r\n        </div>\r\n        <button id=\"btnHideTooltipsToggle\" class=\"btn-toggle-switch\">\r\n          <span id=\"hideTooltipsBadge\" class=\"badge\">OFF</span>\r\n        </button>\r\n      </div>\r\n\r\n      <div class=\"setting-row\">\r\n        <div class=\"setting-info\">\r\n          <span class=\"setting-label\">Tracking FPS</span>\r\n          <span class=\"setting-desc\">0 = Monitor Hz (or limit for weak PCs)</span>\r\n        </div>\r\n        <input type=\"number\" id=\"inputTrackingFps\" class=\"input-minimal\" placeholder=\"0\" min=\"0\" max=\"360\" style=\"width: 58px; flex: none; text-align: center;\" />\r\n      </div>\r\n\r\n      <div class=\"setting-row\">\r\n        <div class=\"setting-info\">\r\n          <span class=\"setting-label\">Show Uploader</span>\r\n          <span class=\"setting-desc\">Under status in post details</span>\r\n        </div>\r\n        <button id=\"btnShowUploader\" class=\"btn-toggle-switch\">\r\n          <span id=\"showUploaderBadge\" class=\"badge on\">ON</span>\r\n        </button>\r\n      </div>\r\n\r\n      <div class=\"setting-row\">\r\n        <div class=\"setting-info\">\r\n          <span class=\"setting-label\">Staff AI Heuristics</span>\r\n          <span class=\"setting-desc\">Auto-detect AI metadata on posts</span>\r\n        </div>\r\n        <button id=\"btnAiHeuristicsToggle\" class=\"btn-toggle-switch\">\r\n          <span id=\"aiHeuristicsBadge\" class=\"badge on\">ON</span>\r\n        </button>\r\n      </div>\r\n\r\n      <div class=\"setting-block\">\r\n        <span class=\"setting-label\">Show Post Tree</span>\r\n        <div class=\"input-inline-group\">\r\n          <input type=\"number\" id=\"inputTreePostId\" class=\"input-minimal\" placeholder=\"post id\" />\r\n          <button id=\"btnShowTreePopup\" class=\"btn btn-inline\">Show</button>\r\n        </div>\r\n      </div>\r\n    </main>\r\n\r\n    <!-- Tab 2: BLCK -->\r\n    <main id=\"tab-blck\" class=\"tab-content hidden\">\r\n      <div class=\"setting-row\">\r\n        <div class=\"setting-info\">\r\n          <span class=\"setting-label\">Enable Tag Protection</span>\r\n          <span id=\"tagProtectionDesc\" class=\"setting-desc\">Right-click rules in Blacklist to lock</span>\r\n        </div>\r\n        <button id=\"btnTagProtectionToggle\" class=\"btn-toggle-switch\">\r\n          <span id=\"tagProtectionBadge\" class=\"badge on\">ON</span>\r\n        </button>\r\n      </div>\r\n    </main>\r\n\r\n    <!-- Tab 3: TAGSCR -->\r\n    <main id=\"tab-tagscr\" class=\"tab-content hidden\">\r\n      <div class=\"setting-row\">\r\n        <div class=\"setting-info\">\r\n          <span class=\"setting-label\">Verbose Toasts</span>\r\n          <span class=\"setting-desc\">Show non-error notices and info</span>\r\n        </div>\r\n        <button id=\"btnVerboseToastsToggle\" class=\"btn-toggle-switch\">\r\n          <span id=\"verboseToastsBadge\" class=\"badge\">OFF</span>\r\n        </button>\r\n      </div>\r\n\r\n      <div class=\"setting-row\">\r\n        <div class=\"setting-info\">\r\n          <span class=\"setting-label\">Tag Script Preview (Ctrl)</span>\r\n          <span class=\"setting-desc\">View active tag scripts</span>\r\n        </div>\r\n        <button id=\"btnCtrlPreviewToggle\" class=\"btn-toggle-switch\">\r\n          <span id=\"ctrlPreviewBadge\" class=\"badge on\">ON</span>\r\n        </button>\r\n      </div>\r\n\r\n      <div class=\"setting-row\">\r\n        <div class=\"setting-info\">\r\n          <span class=\"setting-label\">Sticky Preview (Ctrl)</span>\r\n          <span class=\"setting-desc\">Toggle with Ctrl instead of holding</span>\r\n        </div>\r\n        <button id=\"btnCtrlStickyToggle\" class=\"btn-toggle-switch\">\r\n          <span id=\"ctrlStickyBadge\" class=\"badge\">OFF</span>\r\n        </button>\r\n      </div>\r\n\r\n      <div class=\"setting-row\">\r\n        <div class=\"setting-info\">\r\n          <span class=\"setting-label\">Queued Tag Scripts</span>\r\n          <span class=\"setting-desc\">Queue edits during hourly limits</span>\r\n        </div>\r\n        <button id=\"btnQueueToggle\" class=\"btn-toggle-switch\">\r\n          <span id=\"queueBadge\" class=\"badge\">OFF</span>\r\n        </button>\r\n      </div>\r\n\r\n      <div id=\"queueBlock\" class=\"setting-block hidden\">\r\n        <div class=\"setting-info\">\r\n          <span class=\"setting-label\">Tag Script Queue</span>\r\n          <span id=\"queueStatusText\" class=\"setting-desc\">0 posts queued</span>\r\n        </div>\r\n        <div class=\"input-inline-group\">\r\n          <a id=\"btnOpenTimeouted\" href=\"https://e621.net/posts/timeouted\" target=\"_blank\" class=\"btn btn-inline\">View Queue</a>\r\n          <button id=\"btnProcessQueue\" class=\"btn btn-inline\">Process Now</button>\r\n        </div>\r\n      </div>\r\n    </main>\r\n\r\n    <!-- Tab 4: HZ -->\r\n    <main id=\"tab-hz\" class=\"tab-content hidden\">\r\n      <div class=\"setting-row\">\r\n        <div class=\"setting-info\">\r\n          <span class=\"setting-label\">Hover Zoom (Shift)</span>\r\n          <span class=\"setting-desc\">Hold Shift while hovering</span>\r\n        </div>\r\n        <button id=\"btnHzToggle\" class=\"btn-toggle-switch\">\r\n          <span id=\"hzBadge\" class=\"badge on\">ON</span>\r\n        </button>\r\n      </div>\r\n\r\n      <div class=\"setting-row\">\r\n        <div class=\"setting-info\">\r\n          <span class=\"setting-label\">Load Sample on Hover</span>\r\n          <span class=\"setting-desc\">Load sample image instead of full</span>\r\n        </div>\r\n        <button id=\"btnHzSampleToggle\" class=\"btn-toggle-switch\">\r\n          <span id=\"hzSampleBadge\" class=\"badge on\">ON</span>\r\n        </button>\r\n      </div>\r\n    </main>\r\n\r\n    <footer class=\"footer\">\r\n      <div id=\"statusMessage\" class=\"status-msg\">Ready</div>\r\n      <button type=\"button\" id=\"btnVersion\" class=\"version-btn\"></button>\r\n    </footer>\r\n  </div>\r\n\r\n  <!-- Inline flags fallback (for userscript iframe where extension pages are unavailable) -->\r\n  <div id=\"flagsView\" class=\"container hidden\">\r\n    <header class=\"flags-inline-header\">\r\n      <h1 class=\"title\">Flags</h1>\r\n      <button type=\"button\" id=\"btnFlagsBack\" class=\"btn btn-inline\">Back</button>\r\n    </header>\r\n    <div class=\"setting-row\">\r\n      <div class=\"setting-info\">\r\n        <span class=\"setting-label\">Version</span>\r\n        <span id=\"flagsInlineVersion\" class=\"setting-desc\">v1.6.0</span>\r\n      </div>\r\n      <a href=\"https://github.com/Pikatyu8/e621-extras\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"btn btn-inline flags-link\">GitHub</a>\r\n    </div>\r\n  </div>\r\n\r\n  <script>\n/* Shared by content scripts, popup and background — single source of truth for keys and message names. */\r\nglobalThis.E621_CONSTANTS = Object.freeze({\r\n  VERSION: '1.6.0',\r\n  SCHEMA_VERSION: 2,\r\n\r\n  STORAGE_KEYS: Object.freeze({\r\n    AI_HEURISTICS_ENABLED: 'e621_ai_heuristics_enabled',\r\n    SCHEMA_VERSION: 'e621_schema_version',\r\n    TAG_PROTECTION_ENABLED: 'e621_tag_protection_enabled',\r\n    PROTECTED_TAGS: 'e621_protected_blacklist_tags',\r\n    SHOW_UPLOADER: 'e621_extra_show_uploader',\r\n    ACTIVE_POPUP_TAB: 'e621_active_popup_tab',\r\n\r\n    /* Hover Zoom keys */\r\n    HZ_ENABLED: 'e621_hz_enabled',\r\n    HZ_LOAD_SAMPLE: 'e621_hz_load_sample',\r\n    HZ_TAGS: 'e621_hz_tags',\r\n    HZ_TIME: 'e621_hz_time',\r\n    HZ_AUDIO: 'e621_hz_audio',\r\n    HZ_DELAY: 'e621_hz_delay',\r\n    HZ_STICKY: 'e621_hz_sticky',\r\n\r\n    /* Queued / Timeouted Tag Scripts keys */\r\n    QUEUE_TAG_SCRIPTS_ENABLED: 'e621_queue_tag_scripts_enabled',\r\n    TAG_SCRIPT_QUEUE: 'e621_tag_script_queue',\r\n    QUEUE_TIMEOUT_UNTIL: 'e621_queue_timeout_until',\r\n    QUEUE_SLOT_TIMESTAMPS: 'e621_queue_slot_timestamps',\r\n\r\n    /* Preview & Tooltip suppression & Performance */\r\n    CTRL_PREVIEW_ENABLED: 'e621_ctrl_preview_enabled',\r\n    CTRL_PREVIEW_STICKY: 'e621_ctrl_preview_sticky',\r\n    CTRL_STICKY_ACTIVE: 'e621_ctrl_sticky_active',\r\n    HIDE_THUMB_TOOLTIPS: 'e621_hide_thumb_tooltips',\r\n    TRACKING_FPS: 'e621_tracking_fps',\r\n    VERBOSE_TOASTS: 'e621_verbose_toasts'\r\n  }),\r\n\r\n  ACTIONS: Object.freeze({\r\n    CHECK_AI_HEURISTICS: 'checkAiHeuristics',\r\n    SHOW_POST_TREE: 'showPostTree',\r\n    FETCH_IMAGE: 'fetchImageAsDataUrl',\r\n    PROCESS_TAG_QUEUE: 'processTagQueue',\r\n    CLEAR_TAG_QUEUE: 'clearTagQueue',\r\n    ENQUEUE_TAG_SCRIPT: 'enqueueTagScript',\r\n    DEQUEUE_TAG_SCRIPT: 'dequeueTagScript',\r\n    SAVE_IMAGE: 'saveImage',\r\n    GET_IMAGE: 'getImage',\r\n    DELETE_IMAGE: 'deleteImage',\r\n    CLEAR_IMAGES: 'clearImages',\r\n    SET_CSRF_TOKEN: 'setCsrfToken',\r\n    TAG_SCRIPT_POST_STATUS: 'tagScriptPostStatus'\r\n  })\r\n});\n</script>\r\n  <script>\ndocument.addEventListener('DOMContentLoaded', async () => {\r\n  const { STORAGE_KEYS: KEYS, ACTIONS, VERSION } = E621_CONSTANTS;\r\n  const $ = (id) => document.getElementById(id);\r\n\r\n  const mainView = $('mainView');\r\n  const offlineView = $('offlineView');\r\n  const flagsView = $('flagsView');\r\n  const statusMsg = $('statusMessage');\r\n  const btnVersion = $('btnVersion');\r\n  const btnFlagsBack = $('btnFlagsBack');\r\n  const btnLegacyModeInline = $('btnLegacyModeInline');\r\n  const legacyModeInlineBadge = $('legacyModeInlineBadge');\r\n\r\n  const tabBtns = document.querySelectorAll('.tab-btn');\r\n  const tabs = {\r\n    main: $('tab-main'),\r\n    blck: $('tab-blck'),\r\n    tagscr: $('tab-tagscr'),\r\n    hz: $('tab-hz')\r\n  };\r\n\r\n  const autoUpdateSection = $('autoUpdateSection');\r\n  const autoUpdateState = $('autoUpdateState');\r\n  const btnSyncApi = $('btnSyncApi');\r\n  const manualActions = $('manualActions');\r\n  const btnBackup = $('btnBackup');\r\n  const showUploaderBadge = $('showUploaderBadge');\r\n  const inputTreePostId = $('inputTreePostId');\r\n\r\n  const manifestVersion = chrome.runtime?.getManifest?.()?.version || VERSION || '1.6.0';\r\n  if (btnVersion) {\r\n    btnVersion.textContent = `v${manifestVersion}`;\r\n  }\r\n\r\n  const setStatus = (text) => { statusMsg.textContent = text; };\r\n  const setButtonsDisabled = (disabled) =>\r\n    document.querySelectorAll('.btn').forEach(b => { b.disabled = disabled; });\r\n\r\n  const isUserscriptIframe = Boolean(window.parent && window.parent !== window);\r\n\r\n  btnVersion?.addEventListener('click', () => {\r\n    if (!isUserscriptIframe && typeof chrome?.tabs?.create === 'function' && typeof chrome?.runtime?.getURL === 'function') {\r\n      const url = chrome.runtime.getURL('flags.html');\r\n      if (url && !url.startsWith('http')) {\r\n        chrome.tabs.create({ url });\r\n        return;\r\n      }\r\n    }\r\n    if (flagsView) {\r\n      mainView.classList.add('hidden');\r\n      flagsView.classList.remove('hidden');\r\n    }\r\n  });\r\n\r\n  btnFlagsBack?.addEventListener('click', () => {\r\n    flagsView?.classList.add('hidden');\r\n    mainView.classList.remove('hidden');\r\n  });\r\n\r\n  btnLegacyModeInline?.addEventListener('click', async () => {\r\n    const data = await chrome.storage.local.get([KEYS.LEGACY_BLACKLIST_MODE]);\r\n    const next = !Boolean(data[KEYS.LEGACY_BLACKLIST_MODE]);\r\n    const patch = { [KEYS.LEGACY_BLACKLIST_MODE]: next };\r\n    if (next) patch[KEYS.AUTO_UPDATE] = false;\r\n    await chrome.storage.local.set(patch);\r\n    await refreshUI();\r\n  });\r\n\r\n  const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });\r\n  const isE621 = tab?.url && /^https:\\/\\/(e621|e926)\\.net\\//.test(tab.url);\r\n\r\n  if (!isE621) {\r\n    mainView.classList.add('hidden');\r\n    offlineView.classList.remove('hidden');\r\n    return;\r\n  }\r\n\r\n  function showTab(name) {\r\n    tabBtns.forEach(b => b.classList.toggle('active', b.dataset.tab === name));\r\n    Object.entries(tabs).forEach(([key, node]) => node.classList.toggle('hidden', key !== name));\r\n  }\r\n\r\n  tabBtns.forEach(btn => btn.addEventListener('click', () => {\r\n    showTab(btn.dataset.tab);\r\n    chrome.storage.local.set({ [KEYS.ACTIVE_POPUP_TAB]: btn.dataset.tab });\r\n  }));\r\n\r\n  const postMatch = tab.url.match(/\\/posts\\/(\\d+)/);\r\n  if (postMatch) inputTreePostId.value = postMatch[1];\r\n\r\n  const btnHzToggle = $('btnHzToggle');\r\n  const hzBadge = $('hzBadge');\r\n  const btnHzSampleToggle = $('btnHzSampleToggle');\r\n  const hzSampleBadge = $('hzSampleBadge');\r\n\r\n  const btnVerboseToastsToggle = $('btnVerboseToastsToggle');\r\n  const verboseToastsBadge = $('verboseToastsBadge');\r\n  const btnCtrlPreviewToggle = $('btnCtrlPreviewToggle');\r\n  const ctrlPreviewBadge = $('ctrlPreviewBadge');\r\n  const btnCtrlStickyToggle = $('btnCtrlStickyToggle');\r\n  const ctrlStickyBadge = $('ctrlStickyBadge');\r\n  const inputTrackingFps = $('inputTrackingFps');\r\n  const btnHideTooltipsToggle = $('btnHideTooltipsToggle');\r\n  const hideTooltipsBadge = $('hideTooltipsBadge');\r\n  const btnAiHeuristicsToggle = $('btnAiHeuristicsToggle');\r\n  const aiHeuristicsBadge = $('aiHeuristicsBadge');\r\n\r\n  const btnQueueToggle = $('btnQueueToggle');\r\n  const queueBadge = $('queueBadge');\r\n  const queueBlock = $('queueBlock');\r\n  const queueStatusText = $('queueStatusText');\r\n  const btnProcessQueue = $('btnProcessQueue');\r\n  const btnOpenTimeouted = $('btnOpenTimeouted');\r\n\r\n  if (btnOpenTimeouted && tab.url) {\r\n    const isE926 = /^https:\\/\\/e926\\.net/i.test(tab.url);\r\n    btnOpenTimeouted.href = isE926 ? 'https://e926.net/posts/timeouted' : 'https://e621.net/posts/timeouted';\r\n  }\r\n\r\n  function formatTime(ms) {\r\n    const totalSec = Math.ceil(ms / 1000);\r\n    const mins = Math.floor(totalSec / 60);\r\n    const secs = totalSec % 60;\r\n    return mins > 0 ? `${mins}m ${secs}s` : `${secs}s`;\r\n  }\r\n\r\n  async function refreshUI() {\r\n    const data = await chrome.storage.local.get([\r\n      KEYS.AUTO_UPDATE,\r\n      KEYS.LEGACY_BLACKLIST_MODE,\r\n      KEYS.BLACKLIST_LOCKED,\r\n      KEYS.SHOW_UPLOADER,\r\n      KEYS.AI_HEURISTICS_ENABLED,\r\n      KEYS.HZ_ENABLED,\r\n      KEYS.HZ_LOAD_SAMPLE,\r\n      KEYS.CTRL_PREVIEW_ENABLED,\r\n      KEYS.CTRL_PREVIEW_STICKY,\r\n      KEYS.TRACKING_FPS,\r\n      KEYS.HIDE_THUMB_TOOLTIPS,\r\n      KEYS.QUEUE_TAG_SCRIPTS_ENABLED,\r\n      KEYS.TAG_SCRIPT_QUEUE,\r\n      KEYS.QUEUE_TIMEOUT_UNTIL,\r\n      KEYS.QUEUE_SLOT_TIMESTAMPS,\r\n      KEYS.VERBOSE_TOASTS\r\n    ]);\r\n\r\n    const verbose = Boolean(data[KEYS.VERBOSE_TOASTS]);\r\n    if (verboseToastsBadge) {\r\n      verboseToastsBadge.textContent = verbose ? 'ON' : 'OFF';\r\n      verboseToastsBadge.classList.toggle('on', verbose);\r\n    }\r\n\r\n    const legacyMode = Boolean(data[KEYS.LEGACY_BLACKLIST_MODE]);\r\n    if (legacyModeInlineBadge) {\r\n      legacyModeInlineBadge.textContent = legacyMode ? 'ON' : 'OFF';\r\n      legacyModeInlineBadge.classList.toggle('on', legacyMode);\r\n    }\r\n\r\n    const isAuto = !legacyMode && Boolean(data[KEYS.AUTO_UPDATE]);\r\n    const isLocked = Boolean(data[KEYS.BLACKLIST_LOCKED]);\r\n\r\n    const hzEnabled = data[KEYS.HZ_ENABLED] !== false;\r\n    hzBadge.textContent = hzEnabled ? 'ON' : 'OFF';\r\n    hzBadge.classList.toggle('on', hzEnabled);\r\n\r\n    const hzSample = data[KEYS.HZ_LOAD_SAMPLE] !== false;\r\n    hzSampleBadge.textContent = hzSample ? 'ON' : 'OFF';\r\n    hzSampleBadge.classList.toggle('on', hzSample);\r\n\r\n    const ctrlPreview = data[KEYS.CTRL_PREVIEW_ENABLED] !== false;\r\n    ctrlPreviewBadge.textContent = ctrlPreview ? 'ON' : 'OFF';\r\n    ctrlPreviewBadge.classList.toggle('on', ctrlPreview);\r\n\r\n    const ctrlSticky = Boolean(data[KEYS.CTRL_PREVIEW_STICKY]);\r\n    ctrlStickyBadge.textContent = ctrlSticky ? 'ON' : 'OFF';\r\n    ctrlStickyBadge.classList.toggle('on', ctrlSticky);\r\n\r\n    if (inputTrackingFps && document.activeElement !== inputTrackingFps) {\r\n      inputTrackingFps.value = Number(data[KEYS.TRACKING_FPS]) || 0;\r\n    }\r\n\r\n    const hideTooltips = Boolean(data[KEYS.HIDE_THUMB_TOOLTIPS]);\r\n    hideTooltipsBadge.textContent = hideTooltips ? 'ON' : 'OFF';\r\n    hideTooltipsBadge.classList.toggle('on', hideTooltips);\r\n\r\n    const queueEnabled = Boolean(data[KEYS.QUEUE_TAG_SCRIPTS_ENABLED]);\r\n    queueBadge.textContent = queueEnabled ? 'ON' : 'OFF';\r\n    queueBadge.classList.toggle('on', queueEnabled);\r\n    queueBlock.classList.toggle('hidden', !queueEnabled);\r\n\r\n    const queue = data[KEYS.TAG_SCRIPT_QUEUE] || {};\r\n    const count = Object.keys(queue).length;\r\n    const slots = data[KEYS.QUEUE_SLOT_TIMESTAMPS] || [];\r\n    const timeoutUntil = Number(data[KEYS.QUEUE_TIMEOUT_UNTIL]) || 0;\r\n    const now = Date.now();\r\n\r\n    const nextSlot = slots[0] || timeoutUntil;\r\n    const isTimeout = nextSlot > now;\r\n\r\n    if (isTimeout && count > 0) {\r\n      const nextMs = Math.max(0, nextSlot - now);\r\n      const allSlotIdx = Math.min(count - 1, slots.length - 1);\r\n      const allSlot = slots[allSlotIdx] || nextSlot;\r\n      const allMs = Math.max(0, allSlot - now);\r\n\r\n      if (count > 1) {\r\n        queueStatusText.textContent = `${count} queued (next: ${formatTime(nextMs)}, all: ${formatTime(allMs)})`;\r\n      } else {\r\n        queueStatusText.textContent = `1 queued (ready in ${formatTime(nextMs)})`;\r\n      }\r\n    } else {\r\n      queueStatusText.textContent = `${count} posts queued (ready)`;\r\n    }\r\n\r\n    setButtonsDisabled(false);\r\n\r\n    if (legacyMode) {\r\n      autoUpdateSection?.classList.add('hidden');\r\n      manualActions.classList.remove('hidden');\r\n      btnBackup.disabled = isLocked;\r\n    } else {\r\n      autoUpdateSection?.classList.remove('hidden');\r\n      manualActions.classList.add('hidden');\r\n      autoUpdateState.textContent = isAuto ? 'ON' : 'OFF';\r\n      autoUpdateState.classList.toggle('on', isAuto);\r\n      btnSyncApi.classList.toggle('hidden', !isAuto);\r\n    }\r\n\r\n    const showUploader = data[KEYS.SHOW_UPLOADER] !== false;\r\n    showUploaderBadge.textContent = showUploader ? 'ON' : 'OFF';\r\n    showUploaderBadge.classList.toggle('on', showUploader);\r\n\r\n    const aiEnabled = data[KEYS.AI_HEURISTICS_ENABLED] !== false;\r\n    if (aiHeuristicsBadge) {\r\n      aiHeuristicsBadge.textContent = aiEnabled ? 'ON' : 'OFF';\r\n      aiHeuristicsBadge.classList.toggle('on', aiEnabled);\r\n    }\r\n  }\r\n\r\n  btnVerboseToastsToggle?.addEventListener('click', async () => {\r\n    const data = await chrome.storage.local.get([KEYS.VERBOSE_TOASTS]);\r\n    const current = Boolean(data[KEYS.VERBOSE_TOASTS]);\r\n    await chrome.storage.local.set({ [KEYS.VERBOSE_TOASTS]: !current });\r\n    await refreshUI();\r\n  });\r\n\r\n  btnHzToggle?.addEventListener('click', async () => {\r\n    const data = await chrome.storage.local.get([KEYS.HZ_ENABLED]);\r\n    await chrome.storage.local.set({ [KEYS.HZ_ENABLED]: data[KEYS.HZ_ENABLED] === false });\r\n    await refreshUI();\r\n  });\r\n\r\n  btnHzSampleToggle?.addEventListener('click', async () => {\r\n    const data = await chrome.storage.local.get([KEYS.HZ_LOAD_SAMPLE]);\r\n    const current = data[KEYS.HZ_LOAD_SAMPLE] !== false;\r\n    await chrome.storage.local.set({ [KEYS.HZ_LOAD_SAMPLE]: !current });\r\n    await refreshUI();\r\n  });\r\n\r\n  btnCtrlPreviewToggle?.addEventListener('click', async () => {\r\n    const data = await chrome.storage.local.get([KEYS.CTRL_PREVIEW_ENABLED]);\r\n    const current = data[KEYS.CTRL_PREVIEW_ENABLED] !== false;\r\n    await chrome.storage.local.set({ [KEYS.CTRL_PREVIEW_ENABLED]: !current });\r\n    if (current) {\r\n      await chrome.storage.local.set({ [KEYS.CTRL_STICKY_ACTIVE]: false });\r\n    }\r\n    await refreshUI();\r\n  });\r\n\r\n  btnCtrlStickyToggle?.addEventListener('click', async () => {\r\n    const data = await chrome.storage.local.get([KEYS.CTRL_PREVIEW_STICKY]);\r\n    const current = Boolean(data[KEYS.CTRL_PREVIEW_STICKY]);\r\n    await chrome.storage.local.set({ [KEYS.CTRL_PREVIEW_STICKY]: !current });\r\n    if (current) {\r\n      await chrome.storage.local.set({ [KEYS.CTRL_STICKY_ACTIVE]: false });\r\n    }\r\n    await refreshUI();\r\n  });\r\n\r\n  inputTrackingFps?.addEventListener('change', async () => {\r\n    let val = parseInt(inputTrackingFps.value, 10);\r\n    if (isNaN(val) || val < 0) val = 0;\r\n    if (val > 360) val = 360;\r\n    inputTrackingFps.value = val;\r\n    await chrome.storage.local.set({ [KEYS.TRACKING_FPS]: val });\r\n  });\r\n\r\n  inputTrackingFps?.addEventListener('keydown', (e) => {\r\n    if (e.key === 'Enter') inputTrackingFps.blur();\r\n  });\r\n\r\n  btnHideTooltipsToggle?.addEventListener('click', async () => {\r\n    const data = await chrome.storage.local.get([KEYS.HIDE_THUMB_TOOLTIPS]);\r\n    const current = Boolean(data[KEYS.HIDE_THUMB_TOOLTIPS]);\r\n    await chrome.storage.local.set({ [KEYS.HIDE_THUMB_TOOLTIPS]: !current });\r\n    await refreshUI();\r\n  });\r\n\r\n  btnAiHeuristicsToggle?.addEventListener('click', async () => {\r\n    const data = await chrome.storage.local.get([KEYS.AI_HEURISTICS_ENABLED]);\r\n    await chrome.storage.local.set({ [KEYS.AI_HEURISTICS_ENABLED]: data[KEYS.AI_HEURISTICS_ENABLED] === false });\r\n    await refreshUI();\r\n  });\r\n\r\n  btnQueueToggle?.addEventListener('click', async () => {\r\n    const data = await chrome.storage.local.get([KEYS.QUEUE_TAG_SCRIPTS_ENABLED]);\r\n    await chrome.storage.local.set({ [KEYS.QUEUE_TAG_SCRIPTS_ENABLED]: !data[KEYS.QUEUE_TAG_SCRIPTS_ENABLED] });\r\n    await refreshUI();\r\n  });\r\n\r\n  async function sendAction(action) {\r\n    const enabling = action === ACTIONS.TOGGLE_AUTO_UPDATE && autoUpdateState.textContent === 'OFF';\r\n    setStatus(enabling ? 'Syncing API & enabling...' : 'Processing...');\r\n    setButtonsDisabled(true);\r\n\r\n    try {\r\n      let response = null;\r\n\r\n      try {\r\n        response = await chrome.tabs.sendMessage(tab.id, { action });\r\n      } catch (err) {\r\n        console.debug('[popup] tabs.sendMessage fallback:', err?.message);\r\n      }\r\n\r\n      if (!response && window.parent && window.parent !== window) {\r\n        response = await new Promise((resolve) => {\r\n          const channel = new MessageChannel();\r\n          channel.port1.onmessage = (e) => resolve(e.data);\r\n          window.parent.postMessage({ fromE621Popup: true, action }, '*', [channel.port2]);\r\n          setTimeout(() => resolve(null), 5000);\r\n        });\r\n      }\r\n\r\n      setStatus(response?.status || (response?.ok === false ? 'Failed' : 'Done'));\r\n    } catch (err) {\r\n      const noReceiver = /Receiving end does not exist|message (channel|port) closed/i.test(err.message);\r\n      setStatus(noReceiver ? 'Error: Refresh the page' : `Error: ${err.message}`);\r\n    } finally {\r\n      await refreshUI();\r\n    }\r\n  }\r\n\r\n  $('btnAutoUpdate').addEventListener('click', () => sendAction(ACTIONS.TOGGLE_AUTO_UPDATE));\r\n  btnSyncApi.addEventListener('click', () => sendAction(ACTIONS.SYNC_API));\r\n  btnBackup.addEventListener('click', () => sendAction(ACTIONS.BACKUP_BLACKLIST));\r\n  $('btnLoadDownvotes').addEventListener('click', () => sendAction(ACTIONS.LOAD_DOWNVOTES));\r\n  $('btnUpload').addEventListener('click', () => sendAction(ACTIONS.UPLOAD_DOWNVOTES));\r\n  $('btnUnload').addEventListener('click', () => sendAction(ACTIONS.UNLOAD_DOWNVOTES));\r\n  btnProcessQueue?.addEventListener('click', () => sendAction(ACTIONS.PROCESS_TAG_QUEUE));\r\n\r\n  $('btnShowUploader').addEventListener('click', async () => {\r\n    const data = await chrome.storage.local.get([KEYS.SHOW_UPLOADER]);\r\n    await chrome.storage.local.set({ [KEYS.SHOW_UPLOADER]: data[KEYS.SHOW_UPLOADER] === false });\r\n    await refreshUI();\r\n  });\r\n\r\n  $('btnShowTreePopup').addEventListener('click', async () => {\r\n    const id = Number(inputTreePostId.value.trim());\r\n    if (!Number.isInteger(id) || id <= 0) return setStatus('Enter a valid post ID');\r\n    try {\r\n      await chrome.tabs.sendMessage(tab.id, { action: ACTIONS.SHOW_POST_TREE, postId: id });\r\n      window.close();\r\n    } catch (_) {\r\n      setStatus('Error: Refresh the page');\r\n    }\r\n  });\r\n\r\n  const stored = await chrome.storage.local.get([KEYS.ACTIVE_POPUP_TAB]);\r\n  const validTabs = ['main', 'blck', 'tagscr', 'hz'];\r\n  let initialTab = 'main';\r\n  if (stored[KEYS.ACTIVE_POPUP_TAB] === 'extra') {\r\n    initialTab = 'tagscr';\r\n  } else if (validTabs.includes(stored[KEYS.ACTIVE_POPUP_TAB])) {\r\n    initialTab = stored[KEYS.ACTIVE_POPUP_TAB];\r\n  }\r\n  showTab(initialTab);\r\n\r\n  await refreshUI();\r\n\r\n  let refreshInFlight = false;\r\n  const liveTimer = setInterval(async () => {\r\n    if (refreshInFlight) return;\r\n    refreshInFlight = true;\r\n    try {\r\n      await refreshUI();\r\n    } finally {\r\n      refreshInFlight = false;\r\n    }\r\n  }, 1000);\r\n  const stopTimer = () => clearInterval(liveTimer);\r\n  window.addEventListener('pagehide', stopTimer);\r\n  window.addEventListener('unload', stopTimer);\r\n});\n</script>\r\n</body>\r\n</html>"
+			  "popup/popup.html": "<!DOCTYPE html>\r\n<html lang=\"en\">\r\n<head>\r\n  <meta charset=\"UTF-8\">\r\n  <title>e621 extras</title>\r\n  <style>\n* {\r\n  box-sizing: border-box;\r\n  margin: 0;\r\n  padding: 0;\r\n  font-family: -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif;\r\n  -webkit-font-smoothing: antialiased;\r\n}\r\n\r\nbody {\r\n  width: 290px;\r\n  background-color: #000000;\r\n  color: #ffffff;\r\n  padding: 14px;\r\n  user-select: none;\r\n}\r\n\r\n/* 1. Remove arrows from numeric input */\r\ninput::-webkit-outer-spin-button,\r\ninput::-webkit-inner-spin-button {\r\n  -webkit-appearance: none;\r\n  margin: 0;\r\n}\r\n\r\ninput[type=\"number\"] {\r\n  -moz-appearance: textfield;\r\n  appearance: textfield;\r\n}\r\n\r\n.container {\r\n  display: flex;\r\n  flex-direction: column;\r\n  gap: 12px;\r\n}\r\n\r\n.header {\r\n  display: flex;\r\n  align-items: center;\r\n  padding-bottom: 2px;\r\n}\r\n\r\n.title {\r\n  font-size: 13px;\r\n  font-weight: 600;\r\n  letter-spacing: 0.8px;\r\n  text-transform: uppercase;\r\n}\r\n\r\n/* Tabs */\r\n.tabs {\r\n  display: flex;\r\n  gap: 4px;\r\n  border-bottom: 1px solid #222222;\r\n  padding-bottom: 8px;\r\n}\r\n\r\n.tab-btn {\r\n  flex: 1;\r\n  background: #000000;\r\n  color: #666666;\r\n  border: 1px solid #222222;\r\n  padding: 6px 0;\r\n  font-size: 10px;\r\n  font-weight: 600;\r\n  letter-spacing: 0.5px;\r\n  cursor: pointer;\r\n  transition: all 0.15s ease;\r\n  text-align: center;\r\n}\r\n\r\n.tab-btn:hover {\r\n  color: #cccccc;\r\n  background-color: #0a0a0a;\r\n}\r\n\r\n.tab-btn.active {\r\n  background-color: #ffffff;\r\n  color: #000000;\r\n  border-color: #ffffff;\r\n}\r\n\r\n.tab-content {\r\n  display: flex;\r\n  flex-direction: column;\r\n  gap: 10px;\r\n}\r\n\r\n.section {\r\n  display: flex;\r\n  flex-direction: column;\r\n  gap: 8px;\r\n}\r\n\r\n.hidden {\r\n  display: none !important;\r\n}\r\n\r\n.btn {\r\n  width: 100%;\r\n  background: #000000;\r\n  color: #ffffff;\r\n  border: 1px solid #272727;\r\n  padding: 8px 12px;\r\n  font-size: 12px;\r\n  letter-spacing: 0.3px;\r\n  cursor: pointer;\r\n  display: flex;\r\n  justify-content: space-between;\r\n  align-items: center;\r\n  transition: background-color 0.15s ease, border-color 0.15s ease;\r\n}\r\n\r\n.btn:hover:not(:disabled) {\r\n  background-color: #141414;\r\n  border-color: #444444;\r\n}\r\n\r\n.btn:active:not(:disabled) {\r\n  background-color: #222222;\r\n}\r\n\r\n.btn:disabled {\r\n  color: #444444;\r\n  border-color: #181818;\r\n  cursor: not-allowed;\r\n}\r\n\r\n.btn-sub {\r\n  padding-left: 20px;\r\n  color: #aaaaaa;\r\n}\r\n\r\n.setting-row {\r\n  display: flex;\r\n  justify-content: space-between;\r\n  align-items: center;\r\n  background: #0a0a0a;\r\n  border: 1px solid #222222;\r\n  padding: 10px 12px;\r\n}\r\n\r\n.setting-block {\r\n  display: flex;\r\n  flex-direction: column;\r\n  gap: 8px;\r\n  background: #0a0a0a;\r\n  border: 1px solid #222222;\r\n  padding: 10px 12px;\r\n}\r\n\r\n.setting-info {\r\n  display: flex;\r\n  flex-direction: column;\r\n  gap: 2px;\r\n}\r\n\r\n.setting-label {\r\n  font-size: 12px;\r\n  color: #ffffff;\r\n}\r\n\r\n.setting-desc {\r\n  font-size: 10px;\r\n  color: #666666;\r\n}\r\n\r\n.btn-toggle-switch {\r\n  background: transparent;\r\n  border: none;\r\n  cursor: pointer;\r\n  padding: 0;\r\n}\r\n\r\n.input-inline-group {\r\n  display: flex;\r\n  gap: 6px;\r\n  align-items: center;\r\n}\r\n\r\n.input-minimal {\r\n  flex: 1;\r\n  background: #000000;\r\n  border: 1px solid #272727;\r\n  color: #ffffff;\r\n  padding: 6px 10px;\r\n  font-size: 12px;\r\n  outline: none;\r\n  transition: border-color 0.15s;\r\n}\r\n\r\n.input-minimal:focus {\r\n  border-color: #666666;\r\n}\r\n\r\n.btn-inline {\r\n  width: auto;\r\n  padding: 6px 14px;\r\n}\r\n\r\n.badge {\r\n  display: inline-block;\r\n  width: 36px;\r\n  text-align: center;\r\n  font-size: 10px;\r\n  border: 1px solid #444444;\r\n  padding: 2px 0;\r\n  text-transform: uppercase;\r\n  color: #ffffff;\r\n  background-color: transparent;\r\n  font-weight: 500;\r\n}\r\n\r\n.badge.on {\r\n  background-color: #ffffff;\r\n  color: #000000;\r\n  border-color: #ffffff;\r\n}\r\n\r\n.footer {\r\n  border-top: 1px solid #222222;\r\n  padding-top: 8px;\r\n  display: flex;\r\n  justify-content: space-between;\r\n  align-items: flex-end;\r\n  gap: 8px;\r\n}\r\n\r\n.status-msg {\r\n  font-size: 11px;\r\n  color: #888888;\r\n  line-height: 1.4;\r\n  min-height: 16px;\r\n  word-break: break-word;\r\n  flex: 1;\r\n}\r\n\r\n.version-btn {\r\n  background: transparent;\r\n  border: none;\r\n  padding: 0;\r\n  margin: 0;\r\n  font-size: 11px;\r\n  line-height: 1.4;\r\n  color: #888888;\r\n  cursor: default;\r\n  flex-shrink: 0;\r\n}\r\n\r\n.flags-inline-header {\r\n  display: flex;\r\n  justify-content: space-between;\r\n  align-items: center;\r\n  padding-bottom: 4px;\r\n  border-bottom: 1px solid #222222;\r\n}\r\n\r\n.flags-link {\r\n  text-decoration: none;\r\n}\r\n\r\n/* 2. Screen styles for third-party pages */\r\n.offline-view {\r\n  display: flex;\r\n  flex-direction: column;\r\n  align-items: center;\r\n  justify-content: center;\r\n  min-height: 160px;\r\n  text-align: center;\r\n  gap: 14px;\r\n  padding: 8px 0;\r\n}\r\n\r\n.offline-text {\r\n  font-size: 12px;\r\n  color: #888888;\r\n  line-height: 1.4;\r\n}\r\n\r\n.offline-links {\r\n  display: flex;\r\n  flex-direction: column;\r\n  gap: 8px;\r\n  width: 100%;\r\n}\r\n\r\n.offline-link {\r\n  display: block;\r\n  text-decoration: none;\r\n  color: #ffffff;\r\n  background-color: #0a0a0a;\r\n  border: 1px solid #222222;\r\n  padding: 8px 0;\r\n  font-size: 12px;\r\n  letter-spacing: 0.5px;\r\n  transition: background-color 0.15s, border-color 0.15s;\r\n}\r\n\r\n.offline-link:hover {\r\n  background-color: #141414;\r\n  border-color: #444444;\r\n}\n</style>\r\n</head>\r\n<body>\r\n  <!-- Shown on non-e621 pages -->\r\n  <div id=\"offlineView\" class=\"offline-view hidden\">\r\n    <p class=\"offline-text\">extension works on these webpages:</p>\r\n    <div class=\"offline-links\">\r\n      <a href=\"https://e621.net\" target=\"_blank\" class=\"offline-link\">e621.net</a>\r\n      <a href=\"https://e926.net\" target=\"_blank\" class=\"offline-link\">e926.net</a>\r\n    </div>\r\n  </div>\r\n\r\n  <!-- Main UI -->\r\n  <div id=\"mainView\" class=\"container\">\r\n    <header class=\"header\">\r\n      <h1 class=\"title\">e621 extras</h1>\r\n    </header>\r\n\r\n    <nav class=\"tabs\">\r\n      <button class=\"tab-btn active\" data-tab=\"main\">MAIN</button>\r\n      <button class=\"tab-btn\" data-tab=\"blck\">BLCK</button>\r\n      <button class=\"tab-btn\" data-tab=\"tagscr\">TAGSCR</button>\r\n      <button class=\"tab-btn\" data-tab=\"hz\">HZ</button>\r\n    </nav>\r\n\r\n    <!-- Tab 1: MAIN -->\r\n    <main id=\"tab-main\" class=\"tab-content\">\r\n      <div class=\"setting-row\">\r\n        <div class=\"setting-info\">\r\n          <span class=\"setting-label\">Hide Thumbnail Tooltips</span>\r\n          <span class=\"setting-desc\">Suppress browser tooltip on thumbnails</span>\r\n        </div>\r\n        <button id=\"btnHideTooltipsToggle\" class=\"btn-toggle-switch\">\r\n          <span id=\"hideTooltipsBadge\" class=\"badge\">OFF</span>\r\n        </button>\r\n      </div>\r\n\r\n      <div class=\"setting-row\">\r\n        <div class=\"setting-info\">\r\n          <span class=\"setting-label\">Tracking FPS</span>\r\n          <span class=\"setting-desc\">0 = Monitor Hz (or limit for weak PCs)</span>\r\n        </div>\r\n        <input type=\"number\" id=\"inputTrackingFps\" class=\"input-minimal\" placeholder=\"0\" min=\"0\" max=\"360\" style=\"width: 58px; flex: none; text-align: center;\" />\r\n      </div>\r\n\r\n      <div class=\"setting-row\">\r\n        <div class=\"setting-info\">\r\n          <span class=\"setting-label\">Show Uploader</span>\r\n          <span class=\"setting-desc\">Under status in post details</span>\r\n        </div>\r\n        <button id=\"btnShowUploader\" class=\"btn-toggle-switch\">\r\n          <span id=\"showUploaderBadge\" class=\"badge on\">ON</span>\r\n        </button>\r\n      </div>\r\n\r\n      <div class=\"setting-row\">\r\n        <div class=\"setting-info\">\r\n          <span class=\"setting-label\">Staff AI Heuristics</span>\r\n          <span class=\"setting-desc\">Auto-detect AI metadata on posts</span>\r\n        </div>\r\n        <button id=\"btnAiHeuristicsToggle\" class=\"btn-toggle-switch\">\r\n          <span id=\"aiHeuristicsBadge\" class=\"badge on\">ON</span>\r\n        </button>\r\n      </div>\r\n\r\n      <div class=\"setting-block\">\r\n        <span class=\"setting-label\">Show Post Tree</span>\r\n        <div class=\"input-inline-group\">\r\n          <input type=\"number\" id=\"inputTreePostId\" class=\"input-minimal\" placeholder=\"post id\" />\r\n          <button id=\"btnShowTreePopup\" class=\"btn btn-inline\">Show</button>\r\n        </div>\r\n      </div>\r\n    </main>\r\n\r\n    <!-- Tab 2: BLCK -->\r\n    <main id=\"tab-blck\" class=\"tab-content hidden\">\r\n      <div class=\"setting-row\">\r\n        <div class=\"setting-info\">\r\n          <span class=\"setting-label\">Enable Tag Protection</span>\r\n          <span id=\"tagProtectionDesc\" class=\"setting-desc\">Right-click rules in Blacklist to lock</span>\r\n        </div>\r\n        <button id=\"btnTagProtectionToggle\" class=\"btn-toggle-switch\">\r\n          <span id=\"tagProtectionBadge\" class=\"badge on\">ON</span>\r\n        </button>\r\n      </div>\r\n    </main>\r\n\r\n    <!-- Tab 3: TAGSCR -->\r\n    <main id=\"tab-tagscr\" class=\"tab-content hidden\">\r\n      <div class=\"setting-row\">\r\n        <div class=\"setting-info\">\r\n          <span class=\"setting-label\">Verbose Toasts</span>\r\n          <span class=\"setting-desc\">Show non-error notices and info</span>\r\n        </div>\r\n        <button id=\"btnVerboseToastsToggle\" class=\"btn-toggle-switch\">\r\n          <span id=\"verboseToastsBadge\" class=\"badge\">OFF</span>\r\n        </button>\r\n      </div>\r\n\r\n      <div class=\"setting-row\">\r\n        <div class=\"setting-info\">\r\n          <span class=\"setting-label\">Tag Script Preview (Ctrl)</span>\r\n          <span class=\"setting-desc\">View active tag scripts</span>\r\n        </div>\r\n        <button id=\"btnCtrlPreviewToggle\" class=\"btn-toggle-switch\">\r\n          <span id=\"ctrlPreviewBadge\" class=\"badge on\">ON</span>\r\n        </button>\r\n      </div>\r\n\r\n      <div class=\"setting-row\">\r\n        <div class=\"setting-info\">\r\n          <span class=\"setting-label\">Sticky Preview (Ctrl)</span>\r\n          <span class=\"setting-desc\">Toggle with Ctrl instead of holding</span>\r\n        </div>\r\n        <button id=\"btnCtrlStickyToggle\" class=\"btn-toggle-switch\">\r\n          <span id=\"ctrlStickyBadge\" class=\"badge\">OFF</span>\r\n        </button>\r\n      </div>\r\n\r\n      <div class=\"setting-row\">\r\n        <div class=\"setting-info\">\r\n          <span class=\"setting-label\">Queued Tag Scripts</span>\r\n          <span class=\"setting-desc\">Queue edits during hourly limits</span>\r\n        </div>\r\n        <button id=\"btnQueueToggle\" class=\"btn-toggle-switch\">\r\n          <span id=\"queueBadge\" class=\"badge\">OFF</span>\r\n        </button>\r\n      </div>\r\n\r\n      <div id=\"queueBlock\" class=\"setting-block hidden\">\r\n        <div class=\"setting-info\">\r\n          <span class=\"setting-label\">Tag Script Queue</span>\r\n          <span id=\"queueStatusText\" class=\"setting-desc\">0 posts queued</span>\r\n        </div>\r\n        <div class=\"input-inline-group\">\r\n          <a id=\"btnOpenTimeouted\" href=\"https://e621.net/posts/timeouted\" target=\"_blank\" class=\"btn btn-inline\">View Queue</a>\r\n          <button id=\"btnProcessQueue\" class=\"btn btn-inline\">Process Now</button>\r\n        </div>\r\n      </div>\r\n    </main>\r\n\r\n    <!-- Tab 4: HZ -->\r\n    <main id=\"tab-hz\" class=\"tab-content hidden\">\r\n      <div class=\"setting-row\">\r\n        <div class=\"setting-info\">\r\n          <span class=\"setting-label\">Hover Zoom (Shift)</span>\r\n          <span class=\"setting-desc\">Hold Shift while hovering</span>\r\n        </div>\r\n        <button id=\"btnHzToggle\" class=\"btn-toggle-switch\">\r\n          <span id=\"hzBadge\" class=\"badge on\">ON</span>\r\n        </button>\r\n      </div>\r\n\r\n      <div class=\"setting-row\">\r\n        <div class=\"setting-info\">\r\n          <span class=\"setting-label\">Load Sample on Hover</span>\r\n          <span class=\"setting-desc\">Load sample image instead of full</span>\r\n        </div>\r\n        <button id=\"btnHzSampleToggle\" class=\"btn-toggle-switch\">\r\n          <span id=\"hzSampleBadge\" class=\"badge on\">ON</span>\r\n        </button>\r\n      </div>\r\n    </main>\r\n\r\n    <footer class=\"footer\">\r\n      <div id=\"statusMessage\" class=\"status-msg\">Ready</div>\r\n      <button type=\"button\" id=\"btnVersion\" class=\"version-btn\"></button>\r\n    </footer>\r\n  </div>\r\n\r\n  <!-- Inline flags fallback (for userscript iframe where extension pages are unavailable) -->\r\n  <div id=\"flagsView\" class=\"container hidden\">\r\n    <header class=\"flags-inline-header\">\r\n      <h1 class=\"title\">Flags</h1>\r\n      <button type=\"button\" id=\"btnFlagsBack\" class=\"btn btn-inline\">Back</button>\r\n    </header>\r\n    <div class=\"setting-row\">\r\n      <div class=\"setting-info\">\r\n        <span class=\"setting-label\">Version</span>\r\n        <span id=\"flagsInlineVersion\" class=\"setting-desc\">v1.6.0</span>\r\n      </div>\r\n      <a href=\"https://github.com/Pikatyu8/e621-extras\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"btn btn-inline flags-link\">GitHub</a>\r\n    </div>\r\n  </div>\r\n\r\n  <script>\n/* Shared by content scripts, popup and background — single source of truth for keys and message names. */\r\n(function () {\r\n  'use strict';\r\n\r\n  const HOURLY_EDIT_LIMIT = 150;\r\n  const ONE_HOUR_MS = 60 * 60 * 1000;\r\n  const CLOCK_BUFFER_MS = 3000;\r\n  const MIN_API_INTERVAL_MS = 550;\r\n\r\n  function isHourlyLimitResponse(status, errorText) {\r\n    if (status === 429) return true;\r\n    if (status === 403) {\r\n      const msg = String(errorText || '').toLowerCase();\r\n      return msg.includes('hourly limit') || msg.includes('limit exceeded') || msg.includes('throttl');\r\n    }\r\n    return false;\r\n  }\r\n\r\n  function collectRecentEditTimestamps(versions, now = Date.now()) {\r\n    const recent = [];\r\n    for (const item of Array.isArray(versions) ? versions : []) {\r\n      const dateStr = item?.updated_at || item?.created_at;\r\n      if (!dateStr) continue;\r\n      const t = new Date(dateStr).getTime();\r\n      if (!Number.isNaN(t) && (now - t) < ONE_HOUR_MS) {\r\n        recent.push(t);\r\n      }\r\n    }\r\n    recent.sort((a, b) => a - b);\r\n    return recent;\r\n  }\r\n\r\n  function buildSlotSchedule(timestamps, queueLength = 0, now = Date.now(), alreadyReleaseTimes = false) {\r\n    const slots = (Array.isArray(timestamps) ? timestamps : []).map(\r\n      t => (alreadyReleaseTimes ? t : t + ONE_HOUR_MS + CLOCK_BUFFER_MS)\r\n    );\r\n    const targetLen = Math.max(queueLength, slots.length);\r\n    while (slots.length < targetLen) {\r\n      const baseIdx = Math.max(0, slots.length - HOURLY_EDIT_LIMIT);\r\n      slots.push((slots[baseIdx] || now) + ONE_HOUR_MS);\r\n    }\r\n    return slots;\r\n  }\r\n\r\n  globalThis.E621_CONSTANTS = Object.freeze({\r\n    VERSION: '1.6.0',\r\n    SCHEMA_VERSION: 2,\r\n    MIN_API_INTERVAL_MS,\r\n    HOURLY_EDIT_LIMIT,\r\n    ONE_HOUR_MS,\r\n    CLOCK_BUFFER_MS,\r\n\r\n    RATE_LIMIT: Object.freeze({\r\n      isHourlyLimitResponse,\r\n      collectRecentEditTimestamps,\r\n      buildSlotSchedule\r\n    }),\r\n\r\n    STORAGE_KEYS: Object.freeze({\r\n      AI_HEURISTICS_ENABLED: 'e621_ai_heuristics_enabled',\r\n      SCHEMA_VERSION: 'e621_schema_version',\r\n      TAG_PROTECTION_ENABLED: 'e621_tag_protection_enabled',\r\n      PROTECTED_TAGS: 'e621_protected_blacklist_tags',\r\n      SHOW_UPLOADER: 'e621_extra_show_uploader',\r\n      ACTIVE_POPUP_TAB: 'e621_active_popup_tab',\r\n\r\n      /* Hover Zoom keys */\r\n      HZ_ENABLED: 'e621_hz_enabled',\r\n      HZ_LOAD_SAMPLE: 'e621_hz_load_sample',\r\n      HZ_TAGS: 'e621_hz_tags',\r\n      HZ_TIME: 'e621_hz_time',\r\n      HZ_AUDIO: 'e621_hz_audio',\r\n      HZ_DELAY: 'e621_hz_delay',\r\n      HZ_STICKY: 'e621_hz_sticky',\r\n\r\n      /* Queued / Timeouted Tag Scripts keys */\r\n      QUEUE_TAG_SCRIPTS_ENABLED: 'e621_queue_tag_scripts_enabled',\r\n      TAG_SCRIPT_QUEUE: 'e621_tag_script_queue',\r\n      QUEUE_TIMEOUT_UNTIL: 'e621_queue_timeout_until',\r\n      QUEUE_SLOT_TIMESTAMPS: 'e621_queue_slot_timestamps',\r\n\r\n      /* Preview & Tooltip suppression & Performance */\r\n      CTRL_PREVIEW_ENABLED: 'e621_ctrl_preview_enabled',\r\n      CTRL_PREVIEW_STICKY: 'e621_ctrl_preview_sticky',\r\n      CTRL_STICKY_ACTIVE: 'e621_ctrl_sticky_active',\r\n      HIDE_THUMB_TOOLTIPS: 'e621_hide_thumb_tooltips',\r\n      TRACKING_FPS: 'e621_tracking_fps',\r\n      VERBOSE_TOASTS: 'e621_verbose_toasts'\r\n    }),\r\n\r\n    ACTIONS: Object.freeze({\r\n      CHECK_AI_HEURISTICS: 'checkAiHeuristics',\r\n      SHOW_POST_TREE: 'showPostTree',\r\n      FETCH_IMAGE: 'fetchImageAsDataUrl',\r\n      PROCESS_TAG_QUEUE: 'processTagQueue',\r\n      CLEAR_TAG_QUEUE: 'clearTagQueue',\r\n      ENQUEUE_TAG_SCRIPT: 'enqueueTagScript',\r\n      DEQUEUE_TAG_SCRIPT: 'dequeueTagScript',\r\n      SAVE_IMAGE: 'saveImage',\r\n      GET_IMAGE: 'getImage',\r\n      DELETE_IMAGE: 'deleteImage',\r\n      CLEAR_IMAGES: 'clearImages',\r\n      SET_CSRF_TOKEN: 'setCsrfToken',\r\n      TAG_SCRIPT_POST_STATUS: 'tagScriptPostStatus'\r\n    })\r\n  });\r\n})();\n</script>\r\n  <script>\ndocument.addEventListener('DOMContentLoaded', async () => {\r\n  const { STORAGE_KEYS: KEYS, ACTIONS, VERSION } = E621_CONSTANTS;\r\n  const $ = (id) => document.getElementById(id);\r\n\r\n  const mainView = $('mainView');\r\n  const offlineView = $('offlineView');\r\n  const flagsView = $('flagsView');\r\n  const statusMsg = $('statusMessage');\r\n  const btnVersion = $('btnVersion');\r\n  const btnFlagsBack = $('btnFlagsBack');\r\n  const flagsInlineVersion = $('flagsInlineVersion');\r\n\r\n  const tabBtns = document.querySelectorAll('.tab-btn');\r\n  const tabs = {\r\n    main: $('tab-main'),\r\n    blck: $('tab-blck'),\r\n    tagscr: $('tab-tagscr'),\r\n    hz: $('tab-hz')\r\n  };\r\n\r\n  const showUploaderBadge = $('showUploaderBadge');\r\n  const inputTreePostId = $('inputTreePostId');\r\n  const btnShowTreePopup = $('btnShowTreePopup');\r\n  const btnTagProtectionToggle = $('btnTagProtectionToggle');\r\n  const tagProtectionBadge = $('tagProtectionBadge');\r\n  const tagProtectionDesc = $('tagProtectionDesc');\r\n\r\n  const btnHzToggle = $('btnHzToggle');\r\n  const hzBadge = $('hzBadge');\r\n  const btnHzSampleToggle = $('btnHzSampleToggle');\r\n  const hzSampleBadge = $('hzSampleBadge');\r\n\r\n  const btnVerboseToastsToggle = $('btnVerboseToastsToggle');\r\n  const verboseToastsBadge = $('verboseToastsBadge');\r\n  const btnCtrlPreviewToggle = $('btnCtrlPreviewToggle');\r\n  const ctrlPreviewBadge = $('ctrlPreviewBadge');\r\n  const btnCtrlStickyToggle = $('btnCtrlStickyToggle');\r\n  const ctrlStickyBadge = $('ctrlStickyBadge');\r\n  const inputTrackingFps = $('inputTrackingFps');\r\n  const btnHideTooltipsToggle = $('btnHideTooltipsToggle');\r\n  const hideTooltipsBadge = $('hideTooltipsBadge');\r\n  const btnAiHeuristicsToggle = $('btnAiHeuristicsToggle');\r\n  const aiHeuristicsBadge = $('aiHeuristicsBadge');\r\n\r\n  const btnQueueToggle = $('btnQueueToggle');\r\n  const queueBadge = $('queueBadge');\r\n  const queueBlock = $('queueBlock');\r\n  const queueStatusText = $('queueStatusText');\r\n  const btnProcessQueue = $('btnProcessQueue');\r\n  const btnOpenTimeouted = $('btnOpenTimeouted');\r\n\r\n  const manifestVersion = chrome.runtime?.getManifest?.()?.version || VERSION || '1.6.0';\r\n  if (btnVersion) btnVersion.textContent = `v${manifestVersion}`;\r\n  if (flagsInlineVersion) flagsInlineVersion.textContent = `v${manifestVersion}`;\r\n\r\n  const setStatus = (text) => {\r\n    if (statusMsg) statusMsg.textContent = text;\r\n  };\r\n  const setButtonsDisabled = (disabled) =>\r\n    document.querySelectorAll('.btn').forEach(b => { b.disabled = disabled; });\r\n  const setBadge = (el, on) => {\r\n    if (!el) return;\r\n    el.textContent = on ? 'ON' : 'OFF';\r\n    el.classList.toggle('on', Boolean(on));\r\n  };\r\n\r\n  const isUserscriptIframe = Boolean(window.parent && window.parent !== window);\r\n\r\n  btnVersion?.addEventListener('click', () => {\r\n    if (!isUserscriptIframe && typeof chrome?.tabs?.create === 'function' && typeof chrome?.runtime?.getURL === 'function') {\r\n      const url = chrome.runtime.getURL('flags.html');\r\n      if (url && !url.startsWith('http')) {\r\n        chrome.tabs.create({ url });\r\n        return;\r\n      }\r\n    }\r\n    if (flagsView) {\r\n      mainView?.classList.add('hidden');\r\n      flagsView.classList.remove('hidden');\r\n    }\r\n  });\r\n\r\n  btnFlagsBack?.addEventListener('click', () => {\r\n    flagsView?.classList.add('hidden');\r\n    mainView?.classList.remove('hidden');\r\n  });\r\n\r\n  const queriedTabs = await chrome.tabs?.query?.({ active: true, currentWindow: true }).catch(() => []);\r\n  const tab = queriedTabs?.[0];\r\n  const isE621 = Boolean(tab?.url && /^https:\\/\\/(e621|e926)\\.net\\//.test(tab.url));\r\n\r\n  if (!isE621) {\r\n    mainView?.classList.add('hidden');\r\n    offlineView?.classList.remove('hidden');\r\n    return;\r\n  }\r\n\r\n  function showTab(name) {\r\n    tabBtns.forEach(b => b.classList.toggle('active', b.dataset.tab === name));\r\n    Object.entries(tabs).forEach(([key, node]) => node?.classList.toggle('hidden', key !== name));\r\n  }\r\n\r\n  tabBtns.forEach(btn => btn.addEventListener('click', () => {\r\n    showTab(btn.dataset.tab);\r\n    chrome.storage.local.set({ [KEYS.ACTIVE_POPUP_TAB]: btn.dataset.tab });\r\n  }));\r\n\r\n  const postMatch = tab.url.match(/\\/posts\\/(\\d+)/);\r\n  if (postMatch && inputTreePostId) inputTreePostId.value = postMatch[1];\r\n\r\n  if (btnOpenTimeouted && tab.url) {\r\n    const isE926 = /^https:\\/\\/e926\\.net/i.test(tab.url);\r\n    btnOpenTimeouted.href = isE926 ? 'https://e926.net/posts/timeouted' : 'https://e621.net/posts/timeouted';\r\n  }\r\n\r\n  function formatTime(ms) {\r\n    const totalSec = Math.ceil(ms / 1000);\r\n    const mins = Math.floor(totalSec / 60);\r\n    const secs = totalSec % 60;\r\n    return mins > 0 ? `${mins}m ${secs}s` : `${secs}s`;\r\n  }\r\n\r\n  async function refreshUI() {\r\n    const data = await chrome.storage.local.get([\r\n      KEYS.TAG_PROTECTION_ENABLED,\r\n      KEYS.PROTECTED_TAGS,\r\n      KEYS.SHOW_UPLOADER,\r\n      KEYS.AI_HEURISTICS_ENABLED,\r\n      KEYS.HZ_ENABLED,\r\n      KEYS.HZ_LOAD_SAMPLE,\r\n      KEYS.CTRL_PREVIEW_ENABLED,\r\n      KEYS.CTRL_PREVIEW_STICKY,\r\n      KEYS.TRACKING_FPS,\r\n      KEYS.HIDE_THUMB_TOOLTIPS,\r\n      KEYS.QUEUE_TAG_SCRIPTS_ENABLED,\r\n      KEYS.TAG_SCRIPT_QUEUE,\r\n      KEYS.QUEUE_TIMEOUT_UNTIL,\r\n      KEYS.QUEUE_SLOT_TIMESTAMPS,\r\n      KEYS.VERBOSE_TOASTS\r\n    ]);\r\n\r\n    const tagProtectionEnabled = data[KEYS.TAG_PROTECTION_ENABLED] !== false;\r\n    setBadge(tagProtectionBadge, tagProtectionEnabled);\r\n    if (tagProtectionDesc) {\r\n      const protectedCount = Array.isArray(data[KEYS.PROTECTED_TAGS]) ? data[KEYS.PROTECTED_TAGS].length : 0;\r\n      tagProtectionDesc.textContent = protectedCount > 0\r\n        ? `Right-click rules in Blacklist (${protectedCount} protected)`\r\n        : 'Right-click rules in Blacklist to lock';\r\n    }\r\n\r\n    setBadge(verboseToastsBadge, Boolean(data[KEYS.VERBOSE_TOASTS]));\r\n    setBadge(hzBadge, data[KEYS.HZ_ENABLED] !== false);\r\n    setBadge(hzSampleBadge, data[KEYS.HZ_LOAD_SAMPLE] !== false);\r\n    setBadge(ctrlPreviewBadge, data[KEYS.CTRL_PREVIEW_ENABLED] !== false);\r\n    setBadge(ctrlStickyBadge, Boolean(data[KEYS.CTRL_PREVIEW_STICKY]));\r\n    setBadge(hideTooltipsBadge, Boolean(data[KEYS.HIDE_THUMB_TOOLTIPS]));\r\n    setBadge(showUploaderBadge, data[KEYS.SHOW_UPLOADER] !== false);\r\n    setBadge(aiHeuristicsBadge, data[KEYS.AI_HEURISTICS_ENABLED] !== false);\r\n\r\n    if (inputTrackingFps && document.activeElement !== inputTrackingFps) {\r\n      inputTrackingFps.value = Number(data[KEYS.TRACKING_FPS]) || 0;\r\n    }\r\n\r\n    const queueEnabled = Boolean(data[KEYS.QUEUE_TAG_SCRIPTS_ENABLED]);\r\n    setBadge(queueBadge, queueEnabled);\r\n    queueBlock?.classList.toggle('hidden', !queueEnabled);\r\n\r\n    const queue = data[KEYS.TAG_SCRIPT_QUEUE] || {};\r\n    const count = Object.keys(queue).length;\r\n    const slots = data[KEYS.QUEUE_SLOT_TIMESTAMPS] || [];\r\n    const timeoutUntil = Number(data[KEYS.QUEUE_TIMEOUT_UNTIL]) || 0;\r\n    const now = Date.now();\r\n\r\n    const nextSlot = slots[0] || timeoutUntil;\r\n    const isTimeout = nextSlot > now;\r\n\r\n    if (queueStatusText) {\r\n      if (isTimeout && count > 0) {\r\n        const nextMs = Math.max(0, nextSlot - now);\r\n        const allSlotIdx = Math.min(count - 1, slots.length - 1);\r\n        const allSlot = slots[allSlotIdx] || nextSlot;\r\n        const allMs = Math.max(0, allSlot - now);\r\n\r\n        queueStatusText.textContent = count > 1\r\n          ? `${count} queued (next: ${formatTime(nextMs)}, all: ${formatTime(allMs)})`\r\n          : `1 queued (ready in ${formatTime(nextMs)})`;\r\n      } else {\r\n        queueStatusText.textContent = `${count} posts queued (ready)`;\r\n      }\r\n    }\r\n\r\n    setButtonsDisabled(false);\r\n  }\r\n\r\n  async function sendTabMessage(payload) {\r\n    let response = null;\r\n    try {\r\n      response = await chrome.tabs.sendMessage(tab.id, payload);\r\n    } catch (err) {\r\n      console.debug('[popup] tabs.sendMessage fallback:', err?.message);\r\n    }\r\n\r\n    if (!response && isUserscriptIframe) {\r\n      response = await new Promise((resolve) => {\r\n        const channel = new MessageChannel();\r\n        channel.port1.onmessage = (e) => resolve(e.data);\r\n        window.parent.postMessage({ fromE621Popup: true, ...payload }, '*', [channel.port2]);\r\n        setTimeout(() => resolve(null), 5000);\r\n      });\r\n    }\r\n    return response;\r\n  }\r\n\r\n  async function sendAction(action) {\r\n    setStatus('Processing...');\r\n    setButtonsDisabled(true);\r\n\r\n    try {\r\n      const response = await sendTabMessage({ action });\r\n      if (!response) {\r\n        setStatus('Error: Refresh the page');\r\n      } else {\r\n        setStatus(response.status || (response.ok === false ? 'Failed' : 'Done'));\r\n      }\r\n    } catch (err) {\r\n      const noReceiver = /Receiving end does not exist|message (channel|port) closed/i.test(err.message);\r\n      setStatus(noReceiver ? 'Error: Refresh the page' : `Error: ${err.message}`);\r\n    } finally {\r\n      await refreshUI();\r\n    }\r\n  }\r\n\r\n  btnTagProtectionToggle?.addEventListener('click', async () => {\r\n    const data = await chrome.storage.local.get([KEYS.TAG_PROTECTION_ENABLED]);\r\n    const current = data[KEYS.TAG_PROTECTION_ENABLED] !== false;\r\n    await chrome.storage.local.set({ [KEYS.TAG_PROTECTION_ENABLED]: !current });\r\n    await refreshUI();\r\n  });\r\n\r\n  btnVerboseToastsToggle?.addEventListener('click', async () => {\r\n    const data = await chrome.storage.local.get([KEYS.VERBOSE_TOASTS]);\r\n    await chrome.storage.local.set({ [KEYS.VERBOSE_TOASTS]: !data[KEYS.VERBOSE_TOASTS] });\r\n    await refreshUI();\r\n  });\r\n\r\n  btnHzToggle?.addEventListener('click', async () => {\r\n    const data = await chrome.storage.local.get([KEYS.HZ_ENABLED]);\r\n    await chrome.storage.local.set({ [KEYS.HZ_ENABLED]: data[KEYS.HZ_ENABLED] === false });\r\n    await refreshUI();\r\n  });\r\n\r\n  btnHzSampleToggle?.addEventListener('click', async () => {\r\n    const data = await chrome.storage.local.get([KEYS.HZ_LOAD_SAMPLE]);\r\n    const current = data[KEYS.HZ_LOAD_SAMPLE] !== false;\r\n    await chrome.storage.local.set({ [KEYS.HZ_LOAD_SAMPLE]: !current });\r\n    await refreshUI();\r\n  });\r\n\r\n  btnCtrlPreviewToggle?.addEventListener('click', async () => {\r\n    const data = await chrome.storage.local.get([KEYS.CTRL_PREVIEW_ENABLED]);\r\n    const current = data[KEYS.CTRL_PREVIEW_ENABLED] !== false;\r\n    await chrome.storage.local.set({ [KEYS.CTRL_PREVIEW_ENABLED]: !current });\r\n    if (current) {\r\n      await chrome.storage.local.set({ [KEYS.CTRL_STICKY_ACTIVE]: false });\r\n    }\r\n    await refreshUI();\r\n  });\r\n\r\n  btnCtrlStickyToggle?.addEventListener('click', async () => {\r\n    const data = await chrome.storage.local.get([KEYS.CTRL_PREVIEW_STICKY]);\r\n    const current = Boolean(data[KEYS.CTRL_PREVIEW_STICKY]);\r\n    await chrome.storage.local.set({ [KEYS.CTRL_PREVIEW_STICKY]: !current });\r\n    if (current) {\r\n      await chrome.storage.local.set({ [KEYS.CTRL_STICKY_ACTIVE]: false });\r\n    }\r\n    await refreshUI();\r\n  });\r\n\r\n  inputTrackingFps?.addEventListener('change', async () => {\r\n    let val = parseInt(inputTrackingFps.value, 10);\r\n    if (isNaN(val) || val < 0) val = 0;\r\n    if (val > 360) val = 360;\r\n    inputTrackingFps.value = val;\r\n    await chrome.storage.local.set({ [KEYS.TRACKING_FPS]: val });\r\n  });\r\n\r\n  inputTrackingFps?.addEventListener('keydown', (e) => {\r\n    if (e.key === 'Enter') inputTrackingFps.blur();\r\n  });\r\n\r\n  btnHideTooltipsToggle?.addEventListener('click', async () => {\r\n    const data = await chrome.storage.local.get([KEYS.HIDE_THUMB_TOOLTIPS]);\r\n    await chrome.storage.local.set({ [KEYS.HIDE_THUMB_TOOLTIPS]: !data[KEYS.HIDE_THUMB_TOOLTIPS] });\r\n    await refreshUI();\r\n  });\r\n\r\n  btnAiHeuristicsToggle?.addEventListener('click', async () => {\r\n    const data = await chrome.storage.local.get([KEYS.AI_HEURISTICS_ENABLED]);\r\n    await chrome.storage.local.set({ [KEYS.AI_HEURISTICS_ENABLED]: data[KEYS.AI_HEURISTICS_ENABLED] === false });\r\n    await refreshUI();\r\n  });\r\n\r\n  btnQueueToggle?.addEventListener('click', async () => {\r\n    const data = await chrome.storage.local.get([KEYS.QUEUE_TAG_SCRIPTS_ENABLED]);\r\n    await chrome.storage.local.set({ [KEYS.QUEUE_TAG_SCRIPTS_ENABLED]: !data[KEYS.QUEUE_TAG_SCRIPTS_ENABLED] });\r\n    await refreshUI();\r\n  });\r\n\r\n  btnProcessQueue?.addEventListener('click', () => sendAction(ACTIONS.PROCESS_TAG_QUEUE));\r\n\r\n  $('btnShowUploader')?.addEventListener('click', async () => {\r\n    const data = await chrome.storage.local.get([KEYS.SHOW_UPLOADER]);\r\n    await chrome.storage.local.set({ [KEYS.SHOW_UPLOADER]: data[KEYS.SHOW_UPLOADER] === false });\r\n    await refreshUI();\r\n  });\r\n\r\n  btnShowTreePopup?.addEventListener('click', async () => {\r\n    const id = Number(inputTreePostId?.value.trim());\r\n    if (!Number.isInteger(id) || id <= 0) {\r\n      setStatus('Enter a valid post ID');\r\n      return;\r\n    }\r\n    const response = await sendTabMessage({ action: ACTIONS.SHOW_POST_TREE, postId: id });\r\n    if (!response || response.ok === false) {\r\n      setStatus('Error: Refresh the page');\r\n      return;\r\n    }\r\n    if (!isUserscriptIframe) window.close();\r\n  });\r\n\r\n  const stored = await chrome.storage.local.get([KEYS.ACTIVE_POPUP_TAB]);\r\n  const validTabs = ['main', 'blck', 'tagscr', 'hz'];\r\n  let initialTab = 'main';\r\n  if (stored[KEYS.ACTIVE_POPUP_TAB] === 'extra') {\r\n    initialTab = 'tagscr';\r\n  } else if (validTabs.includes(stored[KEYS.ACTIVE_POPUP_TAB])) {\r\n    initialTab = stored[KEYS.ACTIVE_POPUP_TAB];\r\n  }\r\n  showTab(initialTab);\r\n\r\n  await refreshUI();\r\n\r\n  let refreshInFlight = false;\r\n  const liveTimer = setInterval(async () => {\r\n    if (refreshInFlight) return;\r\n    refreshInFlight = true;\r\n    try {\r\n      await refreshUI();\r\n    } finally {\r\n      refreshInFlight = false;\r\n    }\r\n  }, 1000);\r\n  const stopTimer = () => clearInterval(liveTimer);\r\n  window.addEventListener('pagehide', stopTimer);\r\n  window.addEventListener('unload', stopTimer);\r\n});\n</script>\r\n</body>\r\n</html>"
 			};
 			
 // #endregion
@@ -1924,15 +1924,27 @@ console.log("Script start:",performance.now());const e=!0,t=e=>e,o="passthrough"
 	      // BG: background.js
 	/* Service worker: manages tag script queue, IndexedDB image storage,
 	 * and background tag script execution without requiring open tabs. */
-	importScripts('scripts/constants.js');
+	if (typeof importScripts === 'function') {
+	  importScripts('scripts/constants.js');
+	} else if (typeof require === 'function') {
+	  require('./scripts/constants.js');
+	}
 	
-	const { ACTIONS, STORAGE_KEYS: KEYS } = E621_CONSTANTS;
+	const {
+	  ACTIONS,
+	  STORAGE_KEYS: KEYS,
+	  MIN_API_INTERVAL_MS,
+	  HOURLY_EDIT_LIMIT,
+	  RATE_LIMIT
+	} = E621_CONSTANTS;
+	
 	const ALLOWED_HOST = /^(?:[a-z0-9-]+\.)*e(?:621|926)\.net$/i;
 	const DEFAULT_ORIGIN = 'https://e621.net';
 	const BASE64_CHUNK = 0x8000;
-	const HOURLY_EDIT_LIMIT = 150;
-	const ONE_HOUR_MS = 60 * 60 * 1000;
-	const CLOCK_BUFFER_MS = 3000;
+	const TRANSIENT_RETRY_MS = 30000;
+	
+	const ALARM_PERIODIC = 'tagQueueCheck';
+	const ALARM_RESUME = 'tagQueueResume';
 	
 	function resolveOrigin(rawHost) {
 	  if (!rawHost) return DEFAULT_ORIGIN;
@@ -1947,6 +1959,22 @@ console.log("Script start:",performance.now());const e=!0,t=e=>e,o="passthrough"
 	  return DEFAULT_ORIGIN;
 	}
 	
+	// ---------- API throttling ----------
+	let nextApiSlot = 0;
+	
+	function waitForApiSlot() {
+	  const now = Date.now();
+	  const slot = Math.max(now, nextApiSlot);
+	  nextApiSlot = slot + MIN_API_INTERVAL_MS;
+	  const waitMs = slot - now;
+	  return waitMs > 0 ? new Promise(resolve => setTimeout(resolve, waitMs)) : Promise.resolve();
+	}
+	
+	async function throttledFetch(url, init) {
+	  await waitForApiSlot();
+	  return fetch(url, init);
+	}
+	
 	// ---------- IndexedDB image store ----------
 	const DB_NAME = 'e621_extras_db';
 	const DB_VERSION = 1;
@@ -1955,6 +1983,9 @@ console.log("Script start:",performance.now());const e=!0,t=e=>e,o="passthrough"
 	let dbPromise = null;
 	
 	function openDatabase() {
+	  if (typeof indexedDB === 'undefined') {
+	    return Promise.resolve(null);
+	  }
 	  if (dbPromise) return dbPromise;
 	  dbPromise = new Promise((resolve, reject) => {
 	    const req = indexedDB.open(DB_NAME, DB_VERSION);
@@ -1984,6 +2015,7 @@ console.log("Script start:",performance.now());const e=!0,t=e=>e,o="passthrough"
 	async function idbSaveImage(postId, dataUrl) {
 	  if (!dataUrl) return;
 	  const db = await openDatabase();
+	  if (!db) return;
 	  return new Promise((resolve, reject) => {
 	    const tx = db.transaction(STORE_NAME, 'readwrite');
 	    tx.objectStore(STORE_NAME).put({ postId: Number(postId), dataUrl, savedAt: Date.now() });
@@ -1994,6 +2026,7 @@ console.log("Script start:",performance.now());const e=!0,t=e=>e,o="passthrough"
 	
 	async function idbGetImage(postId) {
 	  const db = await openDatabase();
+	  if (!db) return null;
 	  return new Promise((resolve, reject) => {
 	    const tx = db.transaction(STORE_NAME, 'readonly');
 	    const req = tx.objectStore(STORE_NAME).get(Number(postId));
@@ -2004,6 +2037,7 @@ console.log("Script start:",performance.now());const e=!0,t=e=>e,o="passthrough"
 	
 	async function idbDeleteImage(postId) {
 	  const db = await openDatabase();
+	  if (!db) return;
 	  return new Promise((resolve, reject) => {
 	    const tx = db.transaction(STORE_NAME, 'readwrite');
 	    tx.objectStore(STORE_NAME).delete(Number(postId));
@@ -2014,6 +2048,7 @@ console.log("Script start:",performance.now());const e=!0,t=e=>e,o="passthrough"
 	
 	async function idbClearImages() {
 	  const db = await openDatabase();
+	  if (!db) return;
 	  return new Promise((resolve, reject) => {
 	    const tx = db.transaction(STORE_NAME, 'readwrite');
 	    tx.objectStore(STORE_NAME).clear();
@@ -2044,6 +2079,40 @@ console.log("Script start:",performance.now());const e=!0,t=e=>e,o="passthrough"
 	  return `data:${type};base64,${toBase64(bytes)}`;
 	}
 	
+	async function readUpToBytes(res, maxBytes) {
+	  if (!res.body?.getReader) {
+	    const buf = new Uint8Array(await res.arrayBuffer());
+	    return buf.length > maxBytes ? buf.subarray(0, maxBytes) : buf;
+	  }
+	  const reader = res.body.getReader();
+	  const chunks = [];
+	  let total = 0;
+	  try {
+	    while (total < maxBytes) {
+	      const { done, value } = await reader.read();
+	      if (done || !value) break;
+	      const remaining = maxBytes - total;
+	      if (value.length > remaining) {
+	        chunks.push(value.subarray(0, remaining));
+	        total += remaining;
+	        await reader.cancel().catch(() => {});
+	        break;
+	      }
+	      chunks.push(value);
+	      total += value.length;
+	    }
+	  } finally {
+	    reader.releaseLock?.();
+	  }
+	  const out = new Uint8Array(total);
+	  let offset = 0;
+	  for (const chunk of chunks) {
+	    out.set(chunk, offset);
+	    offset += chunk.length;
+	  }
+	  return out;
+	}
+	
 	async function fetchHeaderBytes(rawUrl, maxBytes = 524288) {
 	  const url = new URL(rawUrl);
 	  if (url.protocol !== 'https:' || !ALLOWED_HOST.test(url.hostname)) {
@@ -2057,16 +2126,30 @@ console.log("Script start:",performance.now());const e=!0,t=e=>e,o="passthrough"
 	    res = await fetch(url.href);
 	  }
 	  if (!res.ok) throw new Error(`HTTP ${res.status}`);
-	  const bytes = new Uint8Array(await res.arrayBuffer());
+	  const bytes = await readUpToBytes(res, maxBytes);
 	  return toBase64(bytes);
 	}
 	
-	// ---------- Queue synchronization mutex ----------
+	// ---------- Queue synchronization mutex & cancellation ----------
 	let queueTail = Promise.resolve();
+	let queueCancelToken = 0;
+	
 	function runQueueOp(task) {
 	  const next = queueTail.then(task);
 	  queueTail = next.catch(err => console.warn('[background] queueOp error:', err));
 	  return next;
+	}
+	
+	function scheduleResumeAlarm(whenMs) {
+	  if (typeof chrome !== 'undefined' && chrome.alarms?.create) {
+	    chrome.alarms.create(ALARM_RESUME, { when: whenMs });
+	  }
+	}
+	
+	function clearResumeAlarm() {
+	  if (typeof chrome !== 'undefined' && chrome.alarms?.clear) {
+	    Promise.resolve(chrome.alarms.clear(ALARM_RESUME)).catch(() => {});
+	  }
 	}
 	
 	// ---------- CSRF token management ----------
@@ -2082,7 +2165,7 @@ console.log("Script start:",performance.now());const e=!0,t=e=>e,o="passthrough"
 	
 	  try {
 	    // Lightweight fallback: root page HTML is significantly smaller than /posts
-	    const res = await fetch(`${origin}/`, { credentials: 'include' });
+	    const res = await throttledFetch(`${origin}/`, { credentials: 'include' });
 	    if (!res.ok) return null;
 	    const html = await res.text();
 	    const match = html.match(/<meta\s+name=["']csrf-token["']\s+content=["']([^"']+)["']/i)
@@ -2102,15 +2185,16 @@ console.log("Script start:",performance.now());const e=!0,t=e=>e,o="passthrough"
 	
 	// ---------- Broadcast post status to tabs ----------
 	async function broadcastPostStatus(postId, status, error = '') {
+	  if (!chrome.tabs?.query) return;
 	  try {
 	    const tabs = await chrome.tabs.query({ url: ['https://e621.net/*', 'https://e926.net/*'] });
 	    for (const tab of tabs) {
-	      chrome.tabs.sendMessage(tab.id, {
+	      Promise.resolve(chrome.tabs.sendMessage(tab.id, {
 	        action: ACTIONS.TAG_SCRIPT_POST_STATUS,
 	        postId: Number(postId),
 	        status,
 	        error
-	      }).catch(() => {});
+	      })).catch(() => {});
 	    }
 	  } catch (err) {
 	    console.warn('[background] broadcastPostStatus error:', err);
@@ -2118,19 +2202,34 @@ console.log("Script start:",performance.now());const e=!0,t=e=>e,o="passthrough"
 	}
 	
 	// ---------- Queue state operations ----------
+	function getDiffKey(token) {
+	  const raw = String(token || '').trim();
+	  if (!raw) return '';
+	  const lower = raw.toLowerCase();
+	  const body = lower.startsWith('-') ? lower.slice(1) : lower;
+	  const colonIdx = body.indexOf(':');
+	  if (colonIdx !== -1) {
+	    const prefix = body.slice(0, colonIdx);
+	    // Single-value metatags overwrite any previous value with the same prefix
+	    if (prefix === 'rating' || prefix === 'parent') {
+	      return `meta:${prefix}`;
+	    }
+	    // Preserve URL case for source: while allowing source:url and -source:url to supersede each other
+	    if (prefix === 'source') {
+	      return raw.startsWith('-') ? raw.slice(1) : raw;
+	    }
+	  }
+	  return body;
+	}
+	
 	function mergeDiffs(oldDiff = '', newDiff = '') {
 	  const tokenMap = new Map();
 	  const parse = (str) => String(str || '').split(/\s+/).filter(Boolean);
 	
-	  parse(oldDiff).forEach(token => {
-	    const key = token.startsWith('-') ? token.slice(1).toLowerCase() : token.toLowerCase();
-	    tokenMap.set(key, token);
-	  });
-	
-	  parse(newDiff).forEach(token => {
-	    const key = token.startsWith('-') ? token.slice(1).toLowerCase() : token.toLowerCase();
-	    tokenMap.set(key, token);
-	  });
+	  for (const token of [...parse(oldDiff), ...parse(newDiff)]) {
+	    const key = getDiffKey(token);
+	    if (key) tokenMap.set(key, token);
+	  }
 	
 	  return Array.from(tokenMap.values()).join(' ');
 	}
@@ -2179,12 +2278,15 @@ console.log("Script start:",performance.now());const e=!0,t=e=>e,o="passthrough"
 	        [KEYS.QUEUE_SLOT_TIMESTAMPS]: [],
 	        [KEYS.QUEUE_TIMEOUT_UNTIL]: 0
 	      });
+	      clearResumeAlarm();
 	    }
 	  }
 	  return queue;
 	}
 	
 	async function clearTagQueue() {
+	  queueCancelToken++;
+	  clearResumeAlarm();
 	  await chrome.storage.local.set({
 	    [KEYS.TAG_SCRIPT_QUEUE]: {},
 	    [KEYS.QUEUE_SLOT_TIMESTAMPS]: [],
@@ -2194,54 +2296,37 @@ console.log("Script start:",performance.now());const e=!0,t=e=>e,o="passthrough"
 	}
 	
 	// ---------- Background Queue Processor ----------
-	function isHourlyLimitResponse(status, errorText) {
-	  if (status === 429) return true;
-	  if (status === 403) {
-	    const msg = String(errorText || '').toLowerCase();
-	    return msg.includes('hourly limit') || msg.includes('limit exceeded') || msg.includes('throttl');
+	async function parseErrorResponse(res) {
+	  try {
+	    const jsonErr = await res.json();
+	    return jsonErr?.reason || jsonErr?.message || JSON.stringify(jsonErr);
+	  } catch (_) {
+	    return await res.text().catch(() => '');
 	  }
-	  return false;
 	}
 	
 	async function verifyHourlyLimitExceeded(origin = DEFAULT_ORIGIN) {
 	  try {
-	    const meRes = await fetch(`${origin}/users/me.json`, { credentials: 'include' });
+	    const meRes = await throttledFetch(`${origin}/users/me.json`, { credentials: 'include' });
 	    if (!meRes.ok) return { isLimit: false, nextAvailableMs: 0, slots: [] };
 	    const me = await meRes.json();
 	    if (!me?.id) return { isLimit: false, nextAvailableMs: 0, slots: [] };
 	
 	    const url = `${origin}/post_versions.json?search[updater_id]=${me.id}&limit=${HOURLY_EDIT_LIMIT}`;
-	    const vRes = await fetch(url, { credentials: 'include' });
+	    const vRes = await throttledFetch(url, { credentials: 'include' });
 	    if (!vRes.ok) return { isLimit: false, nextAvailableMs: 0, slots: [] };
 	    const list = await vRes.json();
 	    const versions = Array.isArray(list) ? list : (list?.post_versions || []);
 	    const now = Date.now();
 	
-	    const recentTimestamps = [];
-	    for (const item of versions) {
-	      const dateStr = item?.updated_at || item?.created_at;
-	      if (!dateStr) continue;
-	      const t = new Date(dateStr).getTime();
-	      if (!Number.isNaN(t) && (now - t) < ONE_HOUR_MS) {
-	        recentTimestamps.push(t);
-	      }
-	    }
-	
+	    const recentTimestamps = RATE_LIMIT.collectRecentEditTimestamps(versions, now);
 	    if (recentTimestamps.length < HOURLY_EDIT_LIMIT) {
 	      return { isLimit: false, nextAvailableMs: 0, slots: [] };
 	    }
 	
-	    recentTimestamps.sort((a, b) => a - b);
-	    const slots = recentTimestamps.map(t => t + ONE_HOUR_MS + CLOCK_BUFFER_MS);
-	
 	    const data = await chrome.storage.local.get([KEYS.TAG_SCRIPT_QUEUE]);
 	    const queue = data[KEYS.TAG_SCRIPT_QUEUE] || {};
-	    const queueLen = Math.max(Object.keys(queue).length, slots.length);
-	    while (slots.length < queueLen) {
-	      const baseIdx = Math.max(0, slots.length - HOURLY_EDIT_LIMIT);
-	      slots.push((slots[baseIdx] || now) + ONE_HOUR_MS);
-	    }
-	
+	    const slots = RATE_LIMIT.buildSlotSchedule(recentTimestamps, Object.keys(queue).length, now, false);
 	    const nextAvailableMs = Math.max(1000, slots[0] - now);
 	    await chrome.storage.local.set({ [KEYS.QUEUE_SLOT_TIMESTAMPS]: slots });
 	    return { isLimit: true, nextAvailableMs, slots };
@@ -2252,7 +2337,7 @@ console.log("Script start:",performance.now());const e=!0,t=e=>e,o="passthrough"
 	}
 	
 	async function patchPostTags(origin, item, csrf) {
-	  return fetch(`${origin}/posts/${item.id}.json`, {
+	  return throttledFetch(`${origin}/posts/${item.id}.json`, {
 	    method: 'PATCH',
 	    headers: {
 	      'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8',
@@ -2267,6 +2352,7 @@ console.log("Script start:",performance.now());const e=!0,t=e=>e,o="passthrough"
 	}
 	
 	async function processQueueInBackground() {
+	  const runToken = queueCancelToken;
 	  const data = await chrome.storage.local.get([
 	    KEYS.QUEUE_TAG_SCRIPTS_ENABLED,
 	    KEYS.TAG_SCRIPT_QUEUE,
@@ -2281,6 +2367,7 @@ console.log("Script start:",performance.now());const e=!0,t=e=>e,o="passthrough"
 	  const queue = data[KEYS.TAG_SCRIPT_QUEUE] || {};
 	  const items = Object.values(queue).sort((a, b) => (a.queuedAt || 0) - (b.queuedAt || 0));
 	  if (!items.length) {
+	    clearResumeAlarm();
 	    await chrome.storage.local.set({
 	      [KEYS.QUEUE_SLOT_TIMESTAMPS]: [],
 	      [KEYS.QUEUE_TIMEOUT_UNTIL]: 0
@@ -2293,7 +2380,7 @@ console.log("Script start:",performance.now());const e=!0,t=e=>e,o="passthrough"
 	  const scheduledTime = slots[0] || Number(data[KEYS.QUEUE_TIMEOUT_UNTIL]) || 0;
 	
 	  if (scheduledTime > now) {
-	    chrome.alarms.create('tagQueueCheck', { when: scheduledTime + 500 });
+	    scheduleResumeAlarm(scheduledTime + 500);
 	    return { total: items.length, updated: 0, errors: 0, hitLimit: true };
 	  }
 	
@@ -2303,46 +2390,66 @@ console.log("Script start:",performance.now());const e=!0,t=e=>e,o="passthrough"
 	  let hitLimit = false;
 	
 	  for (let i = 0; i < items.length; i++) {
+	    if (runToken !== queueCancelToken) break;
+	
 	    const item = items[i];
 	    const origin = resolveOrigin(item.host);
-	    const currentSlots = (await chrome.storage.local.get([KEYS.QUEUE_SLOT_TIMESTAMPS]))[KEYS.QUEUE_SLOT_TIMESTAMPS] || [];
+	    const latest = await chrome.storage.local.get([
+	      KEYS.QUEUE_TAG_SCRIPTS_ENABLED,
+	      KEYS.TAG_SCRIPT_QUEUE,
+	      KEYS.QUEUE_SLOT_TIMESTAMPS
+	    ]);
+	
+	    if (!latest[KEYS.QUEUE_TAG_SCRIPTS_ENABLED]) break;
+	    if (!(latest[KEYS.TAG_SCRIPT_QUEUE] || {})[item.id]) continue;
+	
+	    const currentSlots = latest[KEYS.QUEUE_SLOT_TIMESTAMPS] || [];
 	    const nextSlot = currentSlots[0] || 0;
 	
 	    if (nextSlot > Date.now()) {
 	      hitLimit = true;
 	      await chrome.storage.local.set({ [KEYS.QUEUE_TIMEOUT_UNTIL]: nextSlot });
-	      chrome.alarms.create('tagQueueCheck', { when: nextSlot + 500 });
+	      scheduleResumeAlarm(nextSlot + 500);
 	      break;
 	    }
 	
 	    try {
 	      let res = await patchPostTags(origin, item, csrf);
+	      let errorText = '';
 	
-	      if (res.status === 403) {
-	        csrf = await getCsrfToken(true, origin);
-	        res = await patchPostTags(origin, item, csrf);
+	      if (!res.ok) {
+	        errorText = await parseErrorResponse(res);
+	        if (res.status === 403 && !RATE_LIMIT.isHourlyLimitResponse(403, errorText)) {
+	          csrf = await getCsrfToken(true, origin);
+	          res = await patchPostTags(origin, item, csrf);
+	          if (!res.ok) {
+	            errorText = await parseErrorResponse(res);
+	          }
+	        }
 	      }
 	
 	      if (!res.ok) {
-	        let errorText = '';
-	        try {
-	          const jsonErr = await res.json();
-	          errorText = jsonErr.reason || jsonErr.message || JSON.stringify(jsonErr);
-	        } catch (_) {
-	          errorText = await res.text().catch(() => '');
-	        }
-	
-	        if (isHourlyLimitResponse(res.status, errorText)) {
+	        if (RATE_LIMIT.isHourlyLimitResponse(res.status, errorText)) {
 	          const check = await verifyHourlyLimitExceeded(origin);
 	          const delay = check.isLimit ? check.nextAvailableMs : (res.status === 429 ? 60000 : 30000);
 	          const resumeAt = Date.now() + delay;
 	          await chrome.storage.local.set({ [KEYS.QUEUE_TIMEOUT_UNTIL]: resumeAt });
-	          chrome.alarms.create('tagQueueCheck', { when: resumeAt + 500 });
+	          scheduleResumeAlarm(resumeAt + 500);
 	          hitLimit = true;
 	          break;
 	        }
 	
-	        // Post cannot be edited or tag is locked — dequeue to avoid blocking the queue
+	        // Keep item queued on transient server/timeout errors so it can retry later
+	        if (res.status >= 500 || res.status === 408) {
+	          const resumeAt = Date.now() + TRANSIENT_RETRY_MS;
+	          await chrome.storage.local.set({ [KEYS.QUEUE_TIMEOUT_UNTIL]: resumeAt });
+	          scheduleResumeAlarm(resumeAt);
+	          errors++;
+	          hitLimit = true;
+	          break;
+	        }
+	
+	        // Permanent 4xx failure (locked, deleted, invalid tag diff): dequeue to avoid blocking the queue
 	        await dequeuePost(item.id);
 	        await broadcastPostStatus(item.id, 'locked', errorText);
 	        errors++;
@@ -2364,9 +2471,10 @@ console.log("Script start:",performance.now());const e=!0,t=e=>e,o="passthrough"
 	    }
 	  }
 	
-	  if (!hitLimit) {
+	  if (!hitLimit && runToken === queueCancelToken) {
 	    const rem = (await chrome.storage.local.get([KEYS.TAG_SCRIPT_QUEUE]))[KEYS.TAG_SCRIPT_QUEUE] || {};
 	    if (Object.keys(rem).length === 0) {
+	      clearResumeAlarm();
 	      await chrome.storage.local.set({
 	        [KEYS.QUEUE_SLOT_TIMESTAMPS]: [],
 	        [KEYS.QUEUE_TIMEOUT_UNTIL]: 0
@@ -2377,107 +2485,126 @@ console.log("Script start:",performance.now());const e=!0,t=e=>e,o="passthrough"
 	  return { total: items.length, updated, errors, hitLimit };
 	}
 	
-	// ---------- Message Router ----------
-	chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
-	  if (sender.id !== chrome.runtime.id) return false;
-	
-	  switch (msg?.action) {
-	    case ACTIONS.FETCH_IMAGE:
-	      fetchImageAsDataUrl(msg.url)
-	        .then(dataUrl => sendResponse({ ok: true, dataUrl }))
-	        .catch(err => sendResponse({ ok: false, error: err.message }));
-	      return true;
-	
-	    case ACTIONS.CHECK_AI_HEURISTICS:
-	      fetchHeaderBytes(msg.url)
-	        .then(base64Data => sendResponse({ ok: true, base64Data }))
-	        .catch(err => sendResponse({ ok: false, error: err.message }));
-	      return true;
-	
-	    case ACTIONS.SAVE_IMAGE:
-	      idbSaveImage(msg.postId, msg.dataUrl)
-	        .then(() => sendResponse({ ok: true }))
-	        .catch(err => sendResponse({ ok: false, error: err.message }));
-	      return true;
-	
-	    case ACTIONS.GET_IMAGE:
-	      idbGetImage(msg.postId)
-	        .then(dataUrl => sendResponse({ ok: true, dataUrl }))
-	        .catch(err => sendResponse({ ok: false, error: err.message }));
-	      return true;
-	
-	    case ACTIONS.DELETE_IMAGE:
-	      idbDeleteImage(msg.postId)
-	        .then(() => sendResponse({ ok: true }))
-	        .catch(err => sendResponse({ ok: false, error: err.message }));
-	      return true;
-	
-	    case ACTIONS.CLEAR_IMAGES:
-	      idbClearImages()
-	        .then(() => sendResponse({ ok: true }))
-	        .catch(err => sendResponse({ ok: false, error: err.message }));
-	      return true;
-	
-	    case ACTIONS.ENQUEUE_TAG_SCRIPT:
-	      runQueueOp(() => enqueuePost(msg.postId, msg.editData, sender?.tab?.url))
-	        .then(queue => sendResponse({ ok: true, queue }))
-	        .catch(err => sendResponse({ ok: false, error: err.message }));
-	      return true;
-	
-	    case ACTIONS.DEQUEUE_TAG_SCRIPT:
-	      runQueueOp(() => dequeuePost(msg.postId))
-	        .then(queue => sendResponse({ ok: true, queue }))
-	        .catch(err => sendResponse({ ok: false, error: err.message }));
-	      return true;
-	
-	    case ACTIONS.CLEAR_TAG_QUEUE:
-	      runQueueOp(() => clearTagQueue())
-	        .then(() => sendResponse({ ok: true }))
-	        .catch(err => sendResponse({ ok: false, error: err.message }));
-	      return true;
-	
-	    case ACTIONS.PROCESS_TAG_QUEUE:
-	      runQueueOp(() => processQueueInBackground())
-	        .then(res => sendResponse({ ok: true, ...res }))
-	        .catch(err => sendResponse({ ok: false, error: err.message }));
-	      return true;
-	
-	    case ACTIONS.SET_CSRF_TOKEN:
-	      if (msg.csrfToken && chrome.storage?.session) {
-	        chrome.storage.session.set({ csrfToken: msg.csrfToken })
-	          .then(() => sendResponse({ ok: true }))
-	          .catch((err) => {
-	            console.warn('[background] Failed to save csrfToken to storage.session:', err);
-	            sendResponse({ ok: false, error: err.message });
-	          });
-	        return true;
-	      }
-	      sendResponse({ ok: true });
-	      return false;
-	
-	    default:
-	      return false;
-	  }
-	});
-	
-	// Periodic alarm: triggers background processing even when all e621 tabs are closed
-	chrome.alarms.onAlarm.addListener(async (alarm) => {
-	  if (alarm.name === 'tagQueueCheck') {
-	    await runQueueOp(() => processQueueInBackground());
-	  }
-	});
-	
+	// ---------- Message Router & Alarms ----------
 	function ensureAlarm() {
-	  chrome.alarms.get('tagQueueCheck', (alarm) => {
+	  if (typeof chrome === 'undefined' || !chrome.alarms?.get) return;
+	  chrome.alarms.get(ALARM_PERIODIC, (alarm) => {
 	    if (!alarm) {
-	      chrome.alarms.create('tagQueueCheck', { periodInMinutes: 1 });
+	      chrome.alarms.create(ALARM_PERIODIC, { periodInMinutes: 1 });
 	    }
 	  });
 	}
 	
-	chrome.runtime.onInstalled.addListener(ensureAlarm);
-	chrome.runtime.onStartup.addListener(ensureAlarm);
-	ensureAlarm();
+	if (typeof chrome !== 'undefined' && chrome.runtime?.onMessage) {
+	  chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
+	    if (sender.id !== chrome.runtime.id) return false;
+	
+	    switch (msg?.action) {
+	      case ACTIONS.FETCH_IMAGE:
+	        fetchImageAsDataUrl(msg.url)
+	          .then(dataUrl => sendResponse({ ok: true, dataUrl }))
+	          .catch(err => sendResponse({ ok: false, error: err.message }));
+	        return true;
+	
+	      case ACTIONS.CHECK_AI_HEURISTICS:
+	        fetchHeaderBytes(msg.url)
+	          .then(base64Data => sendResponse({ ok: true, base64Data }))
+	          .catch(err => sendResponse({ ok: false, error: err.message }));
+	        return true;
+	
+	      case ACTIONS.SAVE_IMAGE:
+	        idbSaveImage(msg.postId, msg.dataUrl)
+	          .then(() => sendResponse({ ok: true }))
+	          .catch(err => sendResponse({ ok: false, error: err.message }));
+	        return true;
+	
+	      case ACTIONS.GET_IMAGE:
+	        idbGetImage(msg.postId)
+	          .then(dataUrl => sendResponse({ ok: true, dataUrl }))
+	          .catch(err => sendResponse({ ok: false, error: err.message }));
+	        return true;
+	
+	      case ACTIONS.DELETE_IMAGE:
+	        idbDeleteImage(msg.postId)
+	          .then(() => sendResponse({ ok: true }))
+	          .catch(err => sendResponse({ ok: false, error: err.message }));
+	        return true;
+	
+	      case ACTIONS.CLEAR_IMAGES:
+	        idbClearImages()
+	          .then(() => sendResponse({ ok: true }))
+	          .catch(err => sendResponse({ ok: false, error: err.message }));
+	        return true;
+	
+	      case ACTIONS.ENQUEUE_TAG_SCRIPT:
+	        runQueueOp(() => enqueuePost(msg.postId, msg.editData, sender?.tab?.url))
+	          .then(queue => sendResponse({ ok: true, queue }))
+	          .catch(err => sendResponse({ ok: false, error: err.message }));
+	        return true;
+	
+	      case ACTIONS.DEQUEUE_TAG_SCRIPT:
+	        runQueueOp(() => dequeuePost(msg.postId))
+	          .then(queue => sendResponse({ ok: true, queue }))
+	          .catch(err => sendResponse({ ok: false, error: err.message }));
+	        return true;
+	
+	      case ACTIONS.CLEAR_TAG_QUEUE:
+	        runQueueOp(() => clearTagQueue())
+	          .then(() => sendResponse({ ok: true }))
+	          .catch(err => sendResponse({ ok: false, error: err.message }));
+	        return true;
+	
+	      case ACTIONS.PROCESS_TAG_QUEUE:
+	        runQueueOp(() => processQueueInBackground())
+	          .then(res => sendResponse({ ok: true, ...res }))
+	          .catch(err => sendResponse({ ok: false, error: err.message }));
+	        return true;
+	
+	      case ACTIONS.SET_CSRF_TOKEN:
+	        if (msg.csrfToken && chrome.storage?.session) {
+	          chrome.storage.session.set({ csrfToken: msg.csrfToken })
+	            .then(() => sendResponse({ ok: true }))
+	            .catch((err) => {
+	              console.warn('[background] Failed to save csrfToken to storage.session:', err);
+	              sendResponse({ ok: false, error: err.message });
+	            });
+	          return true;
+	        }
+	        sendResponse({ ok: true });
+	        return false;
+	
+	      default:
+	        return false;
+	    }
+	  });
+	
+	  if (chrome.alarms?.onAlarm) {
+	    chrome.alarms.onAlarm.addListener(async (alarm) => {
+	      if (alarm.name === ALARM_PERIODIC || alarm.name === ALARM_RESUME) {
+	        await runQueueOp(() => processQueueInBackground());
+	      }
+	    });
+	  }
+	
+	  chrome.runtime.onInstalled?.addListener(ensureAlarm);
+	  chrome.runtime.onStartup?.addListener(ensureAlarm);
+	  ensureAlarm();
+	}
+	
+	if (typeof module !== 'undefined' && module.exports) {
+	  module.exports = {
+	    ALARM_PERIODIC,
+	    ALARM_RESUME,
+	    mergeDiffs,
+	    getDiffKey,
+	    enqueuePost,
+	    dequeuePost,
+	    clearTagQueue,
+	    verifyHourlyLimitExceeded,
+	    processQueueInBackground,
+	    resetThrottleForTest: () => { nextApiSlot = 0; }
+	  };
+	}
 	    }
 	  }
 	
@@ -2497,7 +2624,7 @@ console.log("Script start:",performance.now());const e=!0,t=e=>e,o="passthrough"
    // #endregion
     // #region Orchestration Logic
 	// Other globals currently defined at this spot: SCRIPT_NAME, _log, _warn, _error
-	const INJECTED_MANIFEST = {"manifest_version":3,"name":"e621 extras","version":"1.6.0","description":"Downvotes-to-blacklist manager, post tree viewer, hover zoom and tag scripts for regular members of e621 and e926.","permissions":["storage","alarms","unlimitedStorage"],"optional_permissions":[],"content_scripts":[{"matches":["https://e621.net/*","https://e926.net/*"],"css":["styles/extras.css"],"js":["scripts/constants.js","scripts/core.js","scripts/selectors.js","scripts/utils.js","scripts/net.js","scripts/ui/dom.js","scripts/ui/layout.js","scripts/ui/thumbnail.js","scripts/ui/dtext.js","scripts/ui/tooltips.js","scripts/blacklist.js","scripts/uploader.js","scripts/user_edits.js","scripts/ai_heuristics.js","scripts/tree/data.js","scripts/tree/export.js","scripts/tree/modal.js","scripts/hover_zoom/data.js","scripts/hover_zoom/index.js","scripts/tag_script/engine.js","scripts/tag_script/queue.js","scripts/tag_script/timeouted_page.js","scripts/tag_script/logger.js","scripts/tag_script/storage.js","scripts/tag_script/runner.js","scripts/tag_script/preview.js","scripts/tag_script/index.js","scripts/content.js"],"run_at":"document_end"},{"matches":["https://e621.net/*","https://e926.net/*"],"js":["scripts/blacklist_main.js"],"run_at":"document_start","world":"MAIN","css":[]}],"options_ui":{},"browser_action":{},"page_action":{},"action":{"default_popup":"popup/popup.html","default_title":"e621 extras"},"icons":{},"web_accessible_resources":[],"background":{"service_worker":"background.js"},"_id":"e621-extras"};
+	const INJECTED_MANIFEST = {"manifest_version":3,"name":"e621 extras","version":"1.6.1","description":"Downvotes-to-blacklist manager, post tree viewer, hover zoom and tag scripts for regular members of e621 and e926.","permissions":["storage","alarms","unlimitedStorage"],"optional_permissions":[],"content_scripts":[{"matches":["https://e621.net/*","https://e926.net/*"],"css":["styles/extras.css"],"js":["scripts/constants.js","scripts/core.js","scripts/selectors.js","scripts/utils.js","scripts/net.js","scripts/ui/dom.js","scripts/ui/layout.js","scripts/ui/thumbnail.js","scripts/ui/dtext.js","scripts/ui/tooltips.js","scripts/blacklist.js","scripts/uploader.js","scripts/user_edits.js","scripts/ai_heuristics.js","scripts/tree/data.js","scripts/tree/export.js","scripts/tree/modal.js","scripts/hover_zoom/data.js","scripts/hover_zoom/index.js","scripts/tag_script/engine.js","scripts/tag_script/queue.js","scripts/tag_script/timeouted_page.js","scripts/tag_script/logger.js","scripts/tag_script/storage.js","scripts/tag_script/runner.js","scripts/tag_script/preview.js","scripts/tag_script/index.js","scripts/content.js"],"run_at":"document_end"},{"matches":["https://e621.net/*","https://e926.net/*"],"js":["scripts/blacklist_main.js"],"run_at":"document_start","world":"MAIN","css":[]}],"options_ui":{},"browser_action":{},"page_action":{},"action":{"default_popup":"popup/popup.html","default_title":"e621 extras"},"icons":{},"web_accessible_resources":[],"background":{"service_worker":"background.js"},"_id":"e621-extras"};
 	const CONTENT_SCRIPT_CONFIGS_FOR_MATCHING = [
 	  {
 	    "matches": [
@@ -3677,58 +3804,112 @@ console.log("Script start:",performance.now());const e=!0,t=e=>e,o="passthrough"
 			      with (globalThis){;
 			// START: scripts/constants.js
 			/* Shared by content scripts, popup and background — single source of truth for keys and message names. */
-			globalThis.E621_CONSTANTS = Object.freeze({
-			  VERSION: '1.6.0',
-			  SCHEMA_VERSION: 2,
+			(function () {
+			  'use strict';
 			
-			  STORAGE_KEYS: Object.freeze({
-			    AI_HEURISTICS_ENABLED: 'e621_ai_heuristics_enabled',
-			    SCHEMA_VERSION: 'e621_schema_version',
-			    TAG_PROTECTION_ENABLED: 'e621_tag_protection_enabled',
-			    PROTECTED_TAGS: 'e621_protected_blacklist_tags',
-			    SHOW_UPLOADER: 'e621_extra_show_uploader',
-			    ACTIVE_POPUP_TAB: 'e621_active_popup_tab',
+			  const HOURLY_EDIT_LIMIT = 150;
+			  const ONE_HOUR_MS = 60 * 60 * 1000;
+			  const CLOCK_BUFFER_MS = 3000;
+			  const MIN_API_INTERVAL_MS = 550;
 			
-			    /* Hover Zoom keys */
-			    HZ_ENABLED: 'e621_hz_enabled',
-			    HZ_LOAD_SAMPLE: 'e621_hz_load_sample',
-			    HZ_TAGS: 'e621_hz_tags',
-			    HZ_TIME: 'e621_hz_time',
-			    HZ_AUDIO: 'e621_hz_audio',
-			    HZ_DELAY: 'e621_hz_delay',
-			    HZ_STICKY: 'e621_hz_sticky',
+			  function isHourlyLimitResponse(status, errorText) {
+			    if (status === 429) return true;
+			    if (status === 403) {
+			      const msg = String(errorText || '').toLowerCase();
+			      return msg.includes('hourly limit') || msg.includes('limit exceeded') || msg.includes('throttl');
+			    }
+			    return false;
+			  }
 			
-			    /* Queued / Timeouted Tag Scripts keys */
-			    QUEUE_TAG_SCRIPTS_ENABLED: 'e621_queue_tag_scripts_enabled',
-			    TAG_SCRIPT_QUEUE: 'e621_tag_script_queue',
-			    QUEUE_TIMEOUT_UNTIL: 'e621_queue_timeout_until',
-			    QUEUE_SLOT_TIMESTAMPS: 'e621_queue_slot_timestamps',
+			  function collectRecentEditTimestamps(versions, now = Date.now()) {
+			    const recent = [];
+			    for (const item of Array.isArray(versions) ? versions : []) {
+			      const dateStr = item?.updated_at || item?.created_at;
+			      if (!dateStr) continue;
+			      const t = new Date(dateStr).getTime();
+			      if (!Number.isNaN(t) && (now - t) < ONE_HOUR_MS) {
+			        recent.push(t);
+			      }
+			    }
+			    recent.sort((a, b) => a - b);
+			    return recent;
+			  }
 			
-			    /* Preview & Tooltip suppression & Performance */
-			    CTRL_PREVIEW_ENABLED: 'e621_ctrl_preview_enabled',
-			    CTRL_PREVIEW_STICKY: 'e621_ctrl_preview_sticky',
-			    CTRL_STICKY_ACTIVE: 'e621_ctrl_sticky_active',
-			    HIDE_THUMB_TOOLTIPS: 'e621_hide_thumb_tooltips',
-			    TRACKING_FPS: 'e621_tracking_fps',
-			    VERBOSE_TOASTS: 'e621_verbose_toasts'
-			  }),
+			  function buildSlotSchedule(timestamps, queueLength = 0, now = Date.now(), alreadyReleaseTimes = false) {
+			    const slots = (Array.isArray(timestamps) ? timestamps : []).map(
+			      t => (alreadyReleaseTimes ? t : t + ONE_HOUR_MS + CLOCK_BUFFER_MS)
+			    );
+			    const targetLen = Math.max(queueLength, slots.length);
+			    while (slots.length < targetLen) {
+			      const baseIdx = Math.max(0, slots.length - HOURLY_EDIT_LIMIT);
+			      slots.push((slots[baseIdx] || now) + ONE_HOUR_MS);
+			    }
+			    return slots;
+			  }
 			
-			  ACTIONS: Object.freeze({
-			    CHECK_AI_HEURISTICS: 'checkAiHeuristics',
-			    SHOW_POST_TREE: 'showPostTree',
-			    FETCH_IMAGE: 'fetchImageAsDataUrl',
-			    PROCESS_TAG_QUEUE: 'processTagQueue',
-			    CLEAR_TAG_QUEUE: 'clearTagQueue',
-			    ENQUEUE_TAG_SCRIPT: 'enqueueTagScript',
-			    DEQUEUE_TAG_SCRIPT: 'dequeueTagScript',
-			    SAVE_IMAGE: 'saveImage',
-			    GET_IMAGE: 'getImage',
-			    DELETE_IMAGE: 'deleteImage',
-			    CLEAR_IMAGES: 'clearImages',
-			    SET_CSRF_TOKEN: 'setCsrfToken',
-			    TAG_SCRIPT_POST_STATUS: 'tagScriptPostStatus'
-			  })
-			});
+			  globalThis.E621_CONSTANTS = Object.freeze({
+			    VERSION: '1.6.0',
+			    SCHEMA_VERSION: 2,
+			    MIN_API_INTERVAL_MS,
+			    HOURLY_EDIT_LIMIT,
+			    ONE_HOUR_MS,
+			    CLOCK_BUFFER_MS,
+			
+			    RATE_LIMIT: Object.freeze({
+			      isHourlyLimitResponse,
+			      collectRecentEditTimestamps,
+			      buildSlotSchedule
+			    }),
+			
+			    STORAGE_KEYS: Object.freeze({
+			      AI_HEURISTICS_ENABLED: 'e621_ai_heuristics_enabled',
+			      SCHEMA_VERSION: 'e621_schema_version',
+			      TAG_PROTECTION_ENABLED: 'e621_tag_protection_enabled',
+			      PROTECTED_TAGS: 'e621_protected_blacklist_tags',
+			      SHOW_UPLOADER: 'e621_extra_show_uploader',
+			      ACTIVE_POPUP_TAB: 'e621_active_popup_tab',
+			
+			      /* Hover Zoom keys */
+			      HZ_ENABLED: 'e621_hz_enabled',
+			      HZ_LOAD_SAMPLE: 'e621_hz_load_sample',
+			      HZ_TAGS: 'e621_hz_tags',
+			      HZ_TIME: 'e621_hz_time',
+			      HZ_AUDIO: 'e621_hz_audio',
+			      HZ_DELAY: 'e621_hz_delay',
+			      HZ_STICKY: 'e621_hz_sticky',
+			
+			      /* Queued / Timeouted Tag Scripts keys */
+			      QUEUE_TAG_SCRIPTS_ENABLED: 'e621_queue_tag_scripts_enabled',
+			      TAG_SCRIPT_QUEUE: 'e621_tag_script_queue',
+			      QUEUE_TIMEOUT_UNTIL: 'e621_queue_timeout_until',
+			      QUEUE_SLOT_TIMESTAMPS: 'e621_queue_slot_timestamps',
+			
+			      /* Preview & Tooltip suppression & Performance */
+			      CTRL_PREVIEW_ENABLED: 'e621_ctrl_preview_enabled',
+			      CTRL_PREVIEW_STICKY: 'e621_ctrl_preview_sticky',
+			      CTRL_STICKY_ACTIVE: 'e621_ctrl_sticky_active',
+			      HIDE_THUMB_TOOLTIPS: 'e621_hide_thumb_tooltips',
+			      TRACKING_FPS: 'e621_tracking_fps',
+			      VERBOSE_TOASTS: 'e621_verbose_toasts'
+			    }),
+			
+			    ACTIONS: Object.freeze({
+			      CHECK_AI_HEURISTICS: 'checkAiHeuristics',
+			      SHOW_POST_TREE: 'showPostTree',
+			      FETCH_IMAGE: 'fetchImageAsDataUrl',
+			      PROCESS_TAG_QUEUE: 'processTagQueue',
+			      CLEAR_TAG_QUEUE: 'clearTagQueue',
+			      ENQUEUE_TAG_SCRIPT: 'enqueueTagScript',
+			      DEQUEUE_TAG_SCRIPT: 'dequeueTagScript',
+			      SAVE_IMAGE: 'saveImage',
+			      GET_IMAGE: 'getImage',
+			      DELETE_IMAGE: 'deleteImage',
+			      CLEAR_IMAGES: 'clearImages',
+			      SET_CSRF_TOKEN: 'setCsrfToken',
+			      TAG_SCRIPT_POST_STATUS: 'tagScriptPostStatus'
+			    })
+			  });
+			})();
 			// END: scripts/constants.js
 			
 			// START: scripts/core.js
@@ -4143,7 +4324,7 @@ console.log("Script start:",performance.now());const e=!0,t=e=>e,o="passthrough"
 			E621X.define('net', ['utils'], (U) => {
 			  'use strict';
 			
-			  const MIN_INTERVAL_MS = 550;      // spacing between ANY two requests from this tab
+			  const MIN_INTERVAL_MS = E621_CONSTANTS.MIN_API_INTERVAL_MS; // spacing between ANY two requests from this tab
 			  const MAX_RETRIES = 4;
 			  const BASE_BACKOFF_MS = 2000;
 			  const MAX_BACKOFF_MS = 30000;
@@ -4252,11 +4433,13 @@ console.log("Script start:",performance.now());const e=!0,t=e=>e,o="passthrough"
 			    return svg;
 			  }
 			
-			  function button({ text = '', icon: iconName = null, kinetic = true, primary = false, onClick = null, title = '', className = '' } = {}) {
+			  function button({ id = '', text = '', icon: iconName = null, kinetic = true, primary = false, onClick = null, title = '', className = '', disabled = false } = {}) {
 			    const btn = el('button', {
+			      id: id || null,
 			      type: 'button',
 			      class: `${primary ? 'btn' : 'st-button'} ${kinetic ? 'kinetic' : ''} ${className}`.trim(),
-			      title
+			      title,
+			      disabled: disabled || null
 			    });
 			    if (iconName && ICONS[iconName]) btn.appendChild(icon(iconName, 16));
 			    if (text) btn.appendChild(el('span', { text }));
@@ -6163,18 +6346,25 @@ console.log("Script start:",performance.now());const e=!0,t=e=>e,o="passthrough"
 			  'use strict';
 			  const { STORAGE_KEYS: KEYS, ACTIONS } = E621_CONSTANTS;
 			
-			  const AI_GENERATORS = [
-			    'novelai', 'nai', 'stable diffusion', 'sdxl', 'automatic1111', 'a1111',
-			    'comfyui', 'invokeai', 'midjourney', 'dall·e', 'dall-e', 'openai',
-			    'bing image creator', 'firefly', 'adobe generative fill', 'adobe firefly',
-			    'leonardo', 'playground', 'google generative ai', 'synthid'
+			  const STRONG_AI_GENERATORS = [
+			    'novelai', 'stable diffusion', 'sdxl', 'automatic1111', 'a1111',
+			    'comfyui', 'invokeai', 'midjourney', 'dall·e', 'dall-e',
+			    'bing image creator', 'adobe generative fill', 'adobe firefly',
+			    'leonardo.ai', 'playground ai', 'playgroundai', 'google generative ai', 'synthid'
 			  ];
 			
-			  const SD_TOKENS = [
-			    'negative prompt:', 'steps:', 'sampler:', 'cfg scale:', 'model hash',
-			    'hires fix', 'denoising strength', 'clip skip', 'refiner:',
-			    '"sampler":', '"seed":', '"model":', '"workflow":', 'sd-metadata',
-			    'comfy', 'parameters:', 'seed:', 'sampler:', 'cfg:', 'hires:'
+			  const AMBIGUOUS_AI_GENERATORS = [
+			    'nai', 'leonardo', 'playground', 'firefly', 'openai'
+			  ];
+			
+			  const STRONG_SD_TOKENS = [
+			    'negative prompt:', 'cfg scale:', 'model hash', 'hires fix',
+			    'denoising strength', 'clip skip', '"workflow":', 'sd-metadata'
+			  ];
+			
+			  const WEAK_SD_TOKENS = [
+			    'steps:', 'sampler:', 'refiner:', '"sampler":', '"seed":',
+			    '"model":', 'parameters:', 'seed:', 'cfg:', 'hires:', 'comfy'
 			  ];
 			
 			  const C2PA_TOKENS = ['c2pa.org', 'jumbf', 'manifeststore', 'c2pa'];
@@ -6194,10 +6384,13 @@ console.log("Script start:",performance.now());const e=!0,t=e=>e,o="passthrough"
 			    return new RegExp(patterns.join('|'), 'i');
 			  }
 			
-			  const AI_GENERATORS_REGEX = buildTokenRegex(AI_GENERATORS);
-			  const SD_TOKENS_REGEX = buildTokenRegex(SD_TOKENS);
+			  const STRONG_GENERATORS_REGEX = buildTokenRegex(STRONG_AI_GENERATORS);
+			  const AMBIGUOUS_GENERATORS_REGEX = buildTokenRegex(AMBIGUOUS_AI_GENERATORS);
+			  const STRONG_SD_REGEX = buildTokenRegex(STRONG_SD_TOKENS);
+			  const WEAK_SD_REGEXES = WEAK_SD_TOKENS.map(token => buildTokenRegex([token]));
+			  const SOFTWARE_FIELD_REGEX = /(?:^|\n|[<"])\s*(?:software|source|generator|creator_?tool|xmp:creatortool|tiff:software)\s*[:=>]\s*([^\n<"]{0,120})/gi;
 			  const C2PA_TOKENS_REGEX = buildTokenRegex(C2PA_TOKENS);
-			  const C2PA_AI_SOURCE_REGEX = /trainedalgorithmicmedia/i;
+			  const C2PA_AI_SOURCE_REGEX = /trainedalgorithmicmedia|compositewithtrainedalgorithmicmedia/i;
 			
 			  function base64ToUint8Array(base64) {
 			    const binary = atob(base64);
@@ -6318,7 +6511,7 @@ console.log("Script start:",performance.now());const e=!0,t=e=>e,o="passthrough"
 			        offset += 2;
 			
 			        if (marker === 0xDA || marker === 0xD9) break;
-			        if (marker === 0xD8) continue;
+			        if (marker === 0x00 || marker === 0x01 || (marker >= 0xD0 && marker <= 0xD8)) continue;
 			
 			        const length = view.getUint16(offset, false);
 			        if (length < 2 || offset + length > bytes.length) break;
@@ -6348,52 +6541,79 @@ console.log("Script start:",performance.now());const e=!0,t=e=>e,o="passthrough"
 			    return { pngTextBlob, exifData, xmpData, jpegComment, c2paBlob };
 			  }
 			
+			  function matchSoftwareGenerator(text) {
+			    SOFTWARE_FIELD_REGEX.lastIndex = 0;
+			    let m;
+			    while ((m = SOFTWARE_FIELD_REGEX.exec(text)) !== null) {
+			      const hit = m[1]?.match(AMBIGUOUS_GENERATORS_REGEX);
+			      if (hit) return hit[0];
+			    }
+			    return null;
+			  }
+			
 			  function calculateScore(meta, fileExt) {
 			    const isPng = fileExt === 'png';
 			    const isJpeg = fileExt === 'jpg' || fileExt === 'jpeg';
-			    const c2paText = meta.c2paBlob.toLowerCase();
-			    const xmpDataLower = meta.xmpData.toLowerCase();
-			
-			    const combinedText = [
+			    const c2paText = (meta.c2paBlob || '').toLowerCase();
+			    const xmpDataLower = (meta.xmpData || '').toLowerCase();
+			    const generationText = [
 			      meta.pngTextBlob,
-			      meta.exifData,
-			      meta.xmpData,
 			      meta.jpegComment,
+			      meta.xmpData,
 			      meta.c2paBlob
-			    ].join('\n').toLowerCase();
+			    ].filter(Boolean).join('\n');
+			    const combinedText = `${generationText}\n${meta.exifData || ''}`.toLowerCase();
+			    const paramText = [meta.pngTextBlob, meta.jpegComment, meta.xmpData].filter(Boolean).join('\n').toLowerCase();
 			
 			    let score = 0;
 			    const reasons = [];
 			
-			    if (C2PA_TOKENS_REGEX.test(xmpDataLower) || C2PA_TOKENS_REGEX.test(c2paText)) {
-			      score += 80;
+			    const hasC2paManifest = C2PA_TOKENS_REGEX.test(xmpDataLower) || C2PA_TOKENS_REGEX.test(c2paText);
+			    const hasC2paAiSource = C2PA_AI_SOURCE_REGEX.test(c2paText) || C2PA_AI_SOURCE_REGEX.test(xmpDataLower);
+			
+			    if (hasC2paManifest) {
+			      score += 20;
 			      reasons.push('c2pa manifest present');
 			    }
 			
-			    if (C2PA_AI_SOURCE_REGEX.test(c2paText)) {
-			      score += 60;
+			    if (hasC2paAiSource) {
+			      score += 80;
 			      reasons.push('c2pa declares ai source');
 			    }
 			
-			    const genMatch = combinedText.match(AI_GENERATORS_REGEX);
-			    if (genMatch) {
+			    const strongGenMatch = combinedText.match(STRONG_GENERATORS_REGEX);
+			    const softwareGenMatch = strongGenMatch ? null : matchSoftwareGenerator(generationText);
+			    const hasAiGenerator = Boolean(strongGenMatch || softwareGenMatch);
+			
+			    if (strongGenMatch) {
 			      score += 70;
-			      reasons.push(`ai generator: ${genMatch[0]}`);
+			      reasons.push(`ai generator: ${strongGenMatch[0]}`);
+			    } else if (softwareGenMatch) {
+			      score += 60;
+			      reasons.push(`ai generator: ${softwareGenMatch}`);
 			    }
 			
-			    if (SD_TOKENS_REGEX.test(combinedText)) {
+			    const hasStrongSd = STRONG_SD_REGEX.test(paramText);
+			    const weakCount = WEAK_SD_REGEXES.reduce((acc, rx) => acc + (rx.test(paramText) ? 1 : 0), 0);
+			    const hasSdSignals = hasStrongSd || weakCount >= 2;
+			
+			    if (hasSdSignals) {
 			      score += 60;
 			      reasons.push('ai parameter tokens found');
+			    } else if (weakCount === 1) {
+			      score += 20;
+			      reasons.push('possible ai parameter token');
 			    }
 			
-			    if (isPng && (/(^|[^a-z])parameters\s*:/i.test(meta.pngTextBlob) || /\bDream\b/i.test(meta.pngTextBlob))) {
+			    if (isPng && !hasSdSignals && (/(^|[^a-z])parameters\s*:/i.test(meta.pngTextBlob) || /\bDream\b/i.test(meta.pngTextBlob))) {
 			      score += 20;
 			      reasons.push('png text markers');
 			    }
 			
 			    if (isJpeg &&
-			        !AI_GENERATORS_REGEX.test(combinedText) &&
-			        !SD_TOKENS_REGEX.test(combinedText) &&
+			        !hasAiGenerator &&
+			        !hasSdSignals &&
+			        !hasC2paAiSource &&
 			        CAMERA_TOKENS.some(t => meta.exifData.includes(t))) {
 			      score -= 30;
 			      reasons.push('camera exif present');
@@ -6501,7 +6721,7 @@ console.log("Script start:",performance.now());const e=!0,t=e=>e,o="passthrough"
 			      const result = calculateScore(meta, fileExt);
 			
 			      const hasAiTag = (container?.dataset?.tags || '').split(/\s+/).includes('ai_generated') ||
-			                       document.querySelector('#tag-list .tag-type-general a[href*="ai_generated"]') !== null;
+			                       document.querySelector('#tag-list li[data-name="ai_generated"], #tag-list a[href*="ai_generated"]') !== null;
 			
 			      li.replaceChildren();
 			      li.appendChild(D.el('span', { class: 'e621x-ai-label', text: 'AI Check: ' }));
@@ -7403,7 +7623,7 @@ console.log("Script start:",performance.now());const e=!0,t=e=>e,o="passthrough"
 			      lastClientX = e.clientX;
 			      lastClientY = e.clientY;
 			
-			      requestAlignWindow();
+			      if (activePost) requestAlignWindow();
 			    }, { passive: true });
 			
 			    document.addEventListener('mouseover', (e) => {
@@ -7568,10 +7788,7 @@ console.log("Script start:",performance.now());const e=!0,t=e=>e,o="passthrough"
 			 * and uses IndexedDB for image storage to avoid storage quota issues. */
 			E621X.define('tagScriptQueue', ['utils', 'net'], (U, Net) => {
 			  'use strict';
-			  const { STORAGE_KEYS: KEYS, ACTIONS } = E621_CONSTANTS;
-			  const HOURLY_EDIT_LIMIT = 150;
-			  const ONE_HOUR_MS = 60 * 60 * 1000;
-			  const CLOCK_BUFFER_MS = 3000;
+			  const { STORAGE_KEYS: KEYS, ACTIONS, HOURLY_EDIT_LIMIT, RATE_LIMIT } = E621_CONSTANTS;
 			
 			  async function isEnabled() {
 			    return Boolean(await U.storageGet(KEYS.QUEUE_TAG_SCRIPTS_ENABLED, false));
@@ -7603,31 +7820,14 @@ console.log("Script start:",performance.now());const e=!0,t=e=>e,o="passthrough"
 			      const list = await Net.fetchJson(url);
 			      const versions = Array.isArray(list) ? list : (list?.post_versions || []);
 			      const now = Date.now();
-			
-			      const recentTimestamps = [];
-			      for (const item of versions) {
-			        const dateStr = item?.updated_at || item?.created_at;
-			        if (!dateStr) continue;
-			        const t = new Date(dateStr).getTime();
-			        if (!Number.isNaN(t) && (now - t) < ONE_HOUR_MS) {
-			          recentTimestamps.push(t);
-			        }
-			      }
+			      const recentTimestamps = RATE_LIMIT.collectRecentEditTimestamps(versions, now);
 			
 			      if (recentTimestamps.length < HOURLY_EDIT_LIMIT) {
 			        return { isLimit: false, nextAvailableMs: 0, slots: [] };
 			      }
 			
-			      recentTimestamps.sort((a, b) => a - b);
-			      const slots = recentTimestamps.map(t => t + ONE_HOUR_MS + CLOCK_BUFFER_MS);
-			
 			      const queue = await getQueue();
-			      const queueLen = Math.max(Object.keys(queue).length, slots.length);
-			      while (slots.length < queueLen) {
-			        const baseIdx = Math.max(0, slots.length - HOURLY_EDIT_LIMIT);
-			        slots.push((slots[baseIdx] || now) + ONE_HOUR_MS);
-			      }
-			
+			      const slots = RATE_LIMIT.buildSlotSchedule(recentTimestamps, Object.keys(queue).length, now, false);
 			      const nextAvailableMs = Math.max(1000, slots[0] - now);
 			      await U.storageSet(KEYS.QUEUE_SLOT_TIMESTAMPS, slots);
 			      return { isLimit: true, nextAvailableMs, slots };
@@ -7884,14 +8084,7 @@ console.log("Script start:",performance.now());const e=!0,t=e=>e,o="passthrough"
 			    }
 			  }
 			
-			  function isHourlyLimitResponse(status, errorText) {
-			    if (status === 429) return true;
-			    if (status === 403) {
-			      const msg = String(errorText || '').toLowerCase();
-			      return msg.includes('hourly limit') || msg.includes('limit exceeded') || msg.includes('throttl');
-			    }
-			    return false;
-			  }
+			  const isHourlyLimitResponse = RATE_LIMIT.isHourlyLimitResponse;
 			
 			  async function parseErrorBody(res) {
 			    try {
@@ -7934,10 +8127,7 @@ console.log("Script start:",performance.now());const e=!0,t=e=>e,o="passthrough"
 			      return { count, nextMs, allMs: nextMs, isTimeout: nextMs > 0, nextSlot: until, allSlot: until };
 			    }
 			
-			    while (slots.length < count) {
-			      const baseIdx = Math.max(0, slots.length - HOURLY_EDIT_LIMIT);
-			      slots.push((slots[baseIdx] || now) + ONE_HOUR_MS);
-			    }
+			    slots = RATE_LIMIT.buildSlotSchedule(slots, count, now, true);
 			
 			    const nextSlot = slots[0] || now;
 			    const nextMs = Math.max(0, nextSlot - now);
@@ -8107,16 +8297,20 @@ console.log("Script start:",performance.now());const e=!0,t=e=>e,o="passthrough"
 			
 			    const layout = Layout.getLayoutSettings();
 			    Layout.applyLayoutVars(pageRoot, layout);
+			    let refreshToken = 0;
 			
 			    async function refresh() {
+			      const token = ++refreshToken;
 			      if (countdownTimer) {
 			        clearInterval(countdownTimer);
 			        countdownTimer = null;
 			      }
 			
 			      const queue = await Queue.getQueue();
+			      if (token !== refreshToken) return;
 			      const ids = Object.keys(queue).map(Number).filter(n => Number.isInteger(n) && n > 0);
 			      const timing = await Queue.getQueueTimingInfo();
+			      if (token !== refreshToken) return;
 			
 			      const handleProcess = async () => {
 			        await Queue.processQueue();
@@ -8179,6 +8373,7 @@ console.log("Script start:",performance.now());const e=!0,t=e=>e,o="passthrough"
 			        const item = queue[id] || {};
 			        const fetched = fetchedMap.get(id);
 			        const storedImage = await Queue.getImage(id);
+			        if (token !== refreshToken) return;
 			
 			        const post = fetched || {
 			          id,
@@ -8230,7 +8425,8 @@ console.log("Script start:",performance.now());const e=!0,t=e=>e,o="passthrough"
 			// END: scripts/tag_script/timeouted_page.js
 			
 			// START: scripts/tag_script/logger.js
-			if (false) {
+			const DEBUG = false;
+			if (DEBUG) {
 			  E621X.define('tagScriptLogger', ['utils'], (U) => {
 			    'use strict';
 			
@@ -8341,8 +8537,6 @@ console.log("Script start:",performance.now());const e=!0,t=e=>e,o="passthrough"
 			
 			    globalThis.tagscriptLog = tagscriptLog;
 			    if (typeof window !== 'undefined') window.tagscriptLog = tagscriptLog;
-			
-			    setInterval(() => {tagscriptLog()},5000)
 			
 			    return { add, key, click, valueChange, action, tagscriptLog };
 			  });
@@ -10106,6 +10300,10 @@ console.log("Script start:",performance.now());const e=!0,t=e=>e,o="passthrough"
 			
 			  window.addEventListener('message', async (event) => {
 			    if (!event.data || !event.data.fromE621Popup) return;
+			    const extBase = typeof chrome?.runtime?.getURL === 'function' ? chrome.runtime.getURL('') : '';
+			    if (/^(chrome|moz|safari-web)-extension:\/\//i.test(extBase)) return;
+			    if (event.origin !== location.origin && event.origin !== 'null') return;
+			    if (!event.source || event.source === window || !event.ports?.[0]) return;
 			    const { action } = event.data;
 			    const handler = handlers[action];
 			    const port = event.ports && event.ports[0];

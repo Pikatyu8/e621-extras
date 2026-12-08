@@ -2,10 +2,7 @@
  * and uses IndexedDB for image storage to avoid storage quota issues. */
 E621X.define('tagScriptQueue', ['utils', 'net'], (U, Net) => {
   'use strict';
-  const { STORAGE_KEYS: KEYS, ACTIONS } = E621_CONSTANTS;
-  const HOURLY_EDIT_LIMIT = 150;
-  const ONE_HOUR_MS = 60 * 60 * 1000;
-  const CLOCK_BUFFER_MS = 3000;
+  const { STORAGE_KEYS: KEYS, ACTIONS, HOURLY_EDIT_LIMIT, RATE_LIMIT } = E621_CONSTANTS;
 
   async function isEnabled() {
     return Boolean(await U.storageGet(KEYS.QUEUE_TAG_SCRIPTS_ENABLED, false));
@@ -37,31 +34,14 @@ E621X.define('tagScriptQueue', ['utils', 'net'], (U, Net) => {
       const list = await Net.fetchJson(url);
       const versions = Array.isArray(list) ? list : (list?.post_versions || []);
       const now = Date.now();
-
-      const recentTimestamps = [];
-      for (const item of versions) {
-        const dateStr = item?.updated_at || item?.created_at;
-        if (!dateStr) continue;
-        const t = new Date(dateStr).getTime();
-        if (!Number.isNaN(t) && (now - t) < ONE_HOUR_MS) {
-          recentTimestamps.push(t);
-        }
-      }
+      const recentTimestamps = RATE_LIMIT.collectRecentEditTimestamps(versions, now);
 
       if (recentTimestamps.length < HOURLY_EDIT_LIMIT) {
         return { isLimit: false, nextAvailableMs: 0, slots: [] };
       }
 
-      recentTimestamps.sort((a, b) => a - b);
-      const slots = recentTimestamps.map(t => t + ONE_HOUR_MS + CLOCK_BUFFER_MS);
-
       const queue = await getQueue();
-      const queueLen = Math.max(Object.keys(queue).length, slots.length);
-      while (slots.length < queueLen) {
-        const baseIdx = Math.max(0, slots.length - HOURLY_EDIT_LIMIT);
-        slots.push((slots[baseIdx] || now) + ONE_HOUR_MS);
-      }
-
+      const slots = RATE_LIMIT.buildSlotSchedule(recentTimestamps, Object.keys(queue).length, now, false);
       const nextAvailableMs = Math.max(1000, slots[0] - now);
       await U.storageSet(KEYS.QUEUE_SLOT_TIMESTAMPS, slots);
       return { isLimit: true, nextAvailableMs, slots };
@@ -318,14 +298,7 @@ E621X.define('tagScriptQueue', ['utils', 'net'], (U, Net) => {
     }
   }
 
-  function isHourlyLimitResponse(status, errorText) {
-    if (status === 429) return true;
-    if (status === 403) {
-      const msg = String(errorText || '').toLowerCase();
-      return msg.includes('hourly limit') || msg.includes('limit exceeded') || msg.includes('throttl');
-    }
-    return false;
-  }
+  const isHourlyLimitResponse = RATE_LIMIT.isHourlyLimitResponse;
 
   async function parseErrorBody(res) {
     try {
@@ -368,10 +341,7 @@ E621X.define('tagScriptQueue', ['utils', 'net'], (U, Net) => {
       return { count, nextMs, allMs: nextMs, isTimeout: nextMs > 0, nextSlot: until, allSlot: until };
     }
 
-    while (slots.length < count) {
-      const baseIdx = Math.max(0, slots.length - HOURLY_EDIT_LIMIT);
-      slots.push((slots[baseIdx] || now) + ONE_HOUR_MS);
-    }
+    slots = RATE_LIMIT.buildSlotSchedule(slots, count, now, true);
 
     const nextSlot = slots[0] || now;
     const nextMs = Math.max(0, nextSlot - now);

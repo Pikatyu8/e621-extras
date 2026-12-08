@@ -2,7 +2,7 @@
 E621X.define('net', ['utils'], (U) => {
   'use strict';
 
-  const MIN_INTERVAL_MS = 550;      // spacing between ANY two requests from this tab
+  const MIN_INTERVAL_MS = E621_CONSTANTS.MIN_API_INTERVAL_MS; // spacing between ANY two requests from this tab
   const MAX_RETRIES = 4;
   const BASE_BACKOFF_MS = 2000;
   const MAX_BACKOFF_MS = 30000;

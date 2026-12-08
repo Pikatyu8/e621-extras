@@ -22,7 +22,11 @@ module.exports = [
   },
   {
     files: ['background.js'],
-    languageOptions: { ecmaVersion: 2022, sourceType: 'script', globals: { ...globals.serviceworker, ...extensionGlobals } },
+    languageOptions: {
+      ecmaVersion: 2022,
+      sourceType: 'script',
+      globals: { ...globals.serviceworker, ...extensionGlobals, module: 'readonly', require: 'readonly' }
+    },
     rules: { 'no-undef': 'error', 'no-empty': 'error' }
   },
   {

@@ -8,8 +8,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   const statusMsg = $('statusMessage');
   const btnVersion = $('btnVersion');
   const btnFlagsBack = $('btnFlagsBack');
-  const btnLegacyModeInline = $('btnLegacyModeInline');
-  const legacyModeInlineBadge = $('legacyModeInlineBadge');
+  const flagsInlineVersion = $('flagsInlineVersion');
 
   const tabBtns = document.querySelectorAll('.tab-btn');
   const tabs = {
@@ -19,74 +18,12 @@ document.addEventListener('DOMContentLoaded', async () => {
     hz: $('tab-hz')
   };
 
-  const autoUpdateSection = $('autoUpdateSection');
-  const autoUpdateState = $('autoUpdateState');
-  const btnSyncApi = $('btnSyncApi');
-  const manualActions = $('manualActions');
-  const btnBackup = $('btnBackup');
   const showUploaderBadge = $('showUploaderBadge');
   const inputTreePostId = $('inputTreePostId');
-
-  const manifestVersion = chrome.runtime?.getManifest?.()?.version || VERSION || '1.6.0';
-  if (btnVersion) {
-    btnVersion.textContent = `v${manifestVersion}`;
-  }
-
-  const setStatus = (text) => { statusMsg.textContent = text; };
-  const setButtonsDisabled = (disabled) =>
-    document.querySelectorAll('.btn').forEach(b => { b.disabled = disabled; });
-
-  const isUserscriptIframe = Boolean(window.parent && window.parent !== window);
-
-  btnVersion?.addEventListener('click', () => {
-    if (!isUserscriptIframe && typeof chrome?.tabs?.create === 'function' && typeof chrome?.runtime?.getURL === 'function') {
-      const url = chrome.runtime.getURL('flags.html');
-      if (url && !url.startsWith('http')) {
-        chrome.tabs.create({ url });
-        return;
-      }
-    }
-    if (flagsView) {
-      mainView.classList.add('hidden');
-      flagsView.classList.remove('hidden');
-    }
-  });
-
-  btnFlagsBack?.addEventListener('click', () => {
-    flagsView?.classList.add('hidden');
-    mainView.classList.remove('hidden');
-  });
-
-  btnLegacyModeInline?.addEventListener('click', async () => {
-    const data = await chrome.storage.local.get([KEYS.LEGACY_BLACKLIST_MODE]);
-    const next = !Boolean(data[KEYS.LEGACY_BLACKLIST_MODE]);
-    const patch = { [KEYS.LEGACY_BLACKLIST_MODE]: next };
-    if (next) patch[KEYS.AUTO_UPDATE] = false;
-    await chrome.storage.local.set(patch);
-    await refreshUI();
-  });
-
-  const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
-  const isE621 = tab?.url && /^https:\/\/(e621|e926)\.net\//.test(tab.url);
-
-  if (!isE621) {
-    mainView.classList.add('hidden');
-    offlineView.classList.remove('hidden');
-    return;
-  }
-
-  function showTab(name) {
-    tabBtns.forEach(b => b.classList.toggle('active', b.dataset.tab === name));
-    Object.entries(tabs).forEach(([key, node]) => node.classList.toggle('hidden', key !== name));
-  }
-
-  tabBtns.forEach(btn => btn.addEventListener('click', () => {
-    showTab(btn.dataset.tab);
-    chrome.storage.local.set({ [KEYS.ACTIVE_POPUP_TAB]: btn.dataset.tab });
-  }));
-
-  const postMatch = tab.url.match(/\/posts\/(\d+)/);
-  if (postMatch) inputTreePostId.value = postMatch[1];
+  const btnShowTreePopup = $('btnShowTreePopup');
+  const btnTagProtectionToggle = $('btnTagProtectionToggle');
+  const tagProtectionBadge = $('tagProtectionBadge');
+  const tagProtectionDesc = $('tagProtectionDesc');
 
   const btnHzToggle = $('btnHzToggle');
   const hzBadge = $('hzBadge');
@@ -112,6 +49,65 @@ document.addEventListener('DOMContentLoaded', async () => {
   const btnProcessQueue = $('btnProcessQueue');
   const btnOpenTimeouted = $('btnOpenTimeouted');
 
+  const manifestVersion = chrome.runtime?.getManifest?.()?.version || VERSION || '1.6.0';
+  if (btnVersion) btnVersion.textContent = `v${manifestVersion}`;
+  if (flagsInlineVersion) flagsInlineVersion.textContent = `v${manifestVersion}`;
+
+  const setStatus = (text) => {
+    if (statusMsg) statusMsg.textContent = text;
+  };
+  const setButtonsDisabled = (disabled) =>
+    document.querySelectorAll('.btn').forEach(b => { b.disabled = disabled; });
+  const setBadge = (el, on) => {
+    if (!el) return;
+    el.textContent = on ? 'ON' : 'OFF';
+    el.classList.toggle('on', Boolean(on));
+  };
+
+  const isUserscriptIframe = Boolean(window.parent && window.parent !== window);
+
+  btnVersion?.addEventListener('click', () => {
+    if (!isUserscriptIframe && typeof chrome?.tabs?.create === 'function' && typeof chrome?.runtime?.getURL === 'function') {
+      const url = chrome.runtime.getURL('flags.html');
+      if (url && !url.startsWith('http')) {
+        chrome.tabs.create({ url });
+        return;
+      }
+    }
+    if (flagsView) {
+      mainView?.classList.add('hidden');
+      flagsView.classList.remove('hidden');
+    }
+  });
+
+  btnFlagsBack?.addEventListener('click', () => {
+    flagsView?.classList.add('hidden');
+    mainView?.classList.remove('hidden');
+  });
+
+  const queriedTabs = await chrome.tabs?.query?.({ active: true, currentWindow: true }).catch(() => []);
+  const tab = queriedTabs?.[0];
+  const isE621 = Boolean(tab?.url && /^https:\/\/(e621|e926)\.net\//.test(tab.url));
+
+  if (!isE621) {
+    mainView?.classList.add('hidden');
+    offlineView?.classList.remove('hidden');
+    return;
+  }
+
+  function showTab(name) {
+    tabBtns.forEach(b => b.classList.toggle('active', b.dataset.tab === name));
+    Object.entries(tabs).forEach(([key, node]) => node?.classList.toggle('hidden', key !== name));
+  }
+
+  tabBtns.forEach(btn => btn.addEventListener('click', () => {
+    showTab(btn.dataset.tab);
+    chrome.storage.local.set({ [KEYS.ACTIVE_POPUP_TAB]: btn.dataset.tab });
+  }));
+
+  const postMatch = tab.url.match(/\/posts\/(\d+)/);
+  if (postMatch && inputTreePostId) inputTreePostId.value = postMatch[1];
+
   if (btnOpenTimeouted && tab.url) {
     const isE926 = /^https:\/\/e926\.net/i.test(tab.url);
     btnOpenTimeouted.href = isE926 ? 'https://e926.net/posts/timeouted' : 'https://e621.net/posts/timeouted';
@@ -126,9 +122,8 @@ document.addEventListener('DOMContentLoaded', async () => {
 
   async function refreshUI() {
     const data = await chrome.storage.local.get([
-      KEYS.AUTO_UPDATE,
-      KEYS.LEGACY_BLACKLIST_MODE,
-      KEYS.BLACKLIST_LOCKED,
+      KEYS.TAG_PROTECTION_ENABLED,
+      KEYS.PROTECTED_TAGS,
       KEYS.SHOW_UPLOADER,
       KEYS.AI_HEURISTICS_ENABLED,
       KEYS.HZ_ENABLED,
@@ -144,49 +139,31 @@ document.addEventListener('DOMContentLoaded', async () => {
       KEYS.VERBOSE_TOASTS
     ]);
 
-    const verbose = Boolean(data[KEYS.VERBOSE_TOASTS]);
-    if (verboseToastsBadge) {
-      verboseToastsBadge.textContent = verbose ? 'ON' : 'OFF';
-      verboseToastsBadge.classList.toggle('on', verbose);
+    const tagProtectionEnabled = data[KEYS.TAG_PROTECTION_ENABLED] !== false;
+    setBadge(tagProtectionBadge, tagProtectionEnabled);
+    if (tagProtectionDesc) {
+      const protectedCount = Array.isArray(data[KEYS.PROTECTED_TAGS]) ? data[KEYS.PROTECTED_TAGS].length : 0;
+      tagProtectionDesc.textContent = protectedCount > 0
+        ? `Right-click rules in Blacklist (${protectedCount} protected)`
+        : 'Right-click rules in Blacklist to lock';
     }
 
-    const legacyMode = Boolean(data[KEYS.LEGACY_BLACKLIST_MODE]);
-    if (legacyModeInlineBadge) {
-      legacyModeInlineBadge.textContent = legacyMode ? 'ON' : 'OFF';
-      legacyModeInlineBadge.classList.toggle('on', legacyMode);
-    }
-
-    const isAuto = !legacyMode && Boolean(data[KEYS.AUTO_UPDATE]);
-    const isLocked = Boolean(data[KEYS.BLACKLIST_LOCKED]);
-
-    const hzEnabled = data[KEYS.HZ_ENABLED] !== false;
-    hzBadge.textContent = hzEnabled ? 'ON' : 'OFF';
-    hzBadge.classList.toggle('on', hzEnabled);
-
-    const hzSample = data[KEYS.HZ_LOAD_SAMPLE] !== false;
-    hzSampleBadge.textContent = hzSample ? 'ON' : 'OFF';
-    hzSampleBadge.classList.toggle('on', hzSample);
-
-    const ctrlPreview = data[KEYS.CTRL_PREVIEW_ENABLED] !== false;
-    ctrlPreviewBadge.textContent = ctrlPreview ? 'ON' : 'OFF';
-    ctrlPreviewBadge.classList.toggle('on', ctrlPreview);
-
-    const ctrlSticky = Boolean(data[KEYS.CTRL_PREVIEW_STICKY]);
-    ctrlStickyBadge.textContent = ctrlSticky ? 'ON' : 'OFF';
-    ctrlStickyBadge.classList.toggle('on', ctrlSticky);
+    setBadge(verboseToastsBadge, Boolean(data[KEYS.VERBOSE_TOASTS]));
+    setBadge(hzBadge, data[KEYS.HZ_ENABLED] !== false);
+    setBadge(hzSampleBadge, data[KEYS.HZ_LOAD_SAMPLE] !== false);
+    setBadge(ctrlPreviewBadge, data[KEYS.CTRL_PREVIEW_ENABLED] !== false);
+    setBadge(ctrlStickyBadge, Boolean(data[KEYS.CTRL_PREVIEW_STICKY]));
+    setBadge(hideTooltipsBadge, Boolean(data[KEYS.HIDE_THUMB_TOOLTIPS]));
+    setBadge(showUploaderBadge, data[KEYS.SHOW_UPLOADER] !== false);
+    setBadge(aiHeuristicsBadge, data[KEYS.AI_HEURISTICS_ENABLED] !== false);
 
     if (inputTrackingFps && document.activeElement !== inputTrackingFps) {
       inputTrackingFps.value = Number(data[KEYS.TRACKING_FPS]) || 0;
     }
 
-    const hideTooltips = Boolean(data[KEYS.HIDE_THUMB_TOOLTIPS]);
-    hideTooltipsBadge.textContent = hideTooltips ? 'ON' : 'OFF';
-    hideTooltipsBadge.classList.toggle('on', hideTooltips);
-
     const queueEnabled = Boolean(data[KEYS.QUEUE_TAG_SCRIPTS_ENABLED]);
-    queueBadge.textContent = queueEnabled ? 'ON' : 'OFF';
-    queueBadge.classList.toggle('on', queueEnabled);
-    queueBlock.classList.toggle('hidden', !queueEnabled);
+    setBadge(queueBadge, queueEnabled);
+    queueBlock?.classList.toggle('hidden', !queueEnabled);
 
     const queue = data[KEYS.TAG_SCRIPT_QUEUE] || {};
     const count = Object.keys(queue).length;
@@ -197,50 +174,72 @@ document.addEventListener('DOMContentLoaded', async () => {
     const nextSlot = slots[0] || timeoutUntil;
     const isTimeout = nextSlot > now;
 
-    if (isTimeout && count > 0) {
-      const nextMs = Math.max(0, nextSlot - now);
-      const allSlotIdx = Math.min(count - 1, slots.length - 1);
-      const allSlot = slots[allSlotIdx] || nextSlot;
-      const allMs = Math.max(0, allSlot - now);
+    if (queueStatusText) {
+      if (isTimeout && count > 0) {
+        const nextMs = Math.max(0, nextSlot - now);
+        const allSlotIdx = Math.min(count - 1, slots.length - 1);
+        const allSlot = slots[allSlotIdx] || nextSlot;
+        const allMs = Math.max(0, allSlot - now);
 
-      if (count > 1) {
-        queueStatusText.textContent = `${count} queued (next: ${formatTime(nextMs)}, all: ${formatTime(allMs)})`;
+        queueStatusText.textContent = count > 1
+          ? `${count} queued (next: ${formatTime(nextMs)}, all: ${formatTime(allMs)})`
+          : `1 queued (ready in ${formatTime(nextMs)})`;
       } else {
-        queueStatusText.textContent = `1 queued (ready in ${formatTime(nextMs)})`;
+        queueStatusText.textContent = `${count} posts queued (ready)`;
       }
-    } else {
-      queueStatusText.textContent = `${count} posts queued (ready)`;
     }
 
     setButtonsDisabled(false);
+  }
 
-    if (legacyMode) {
-      autoUpdateSection?.classList.add('hidden');
-      manualActions.classList.remove('hidden');
-      btnBackup.disabled = isLocked;
-    } else {
-      autoUpdateSection?.classList.remove('hidden');
-      manualActions.classList.add('hidden');
-      autoUpdateState.textContent = isAuto ? 'ON' : 'OFF';
-      autoUpdateState.classList.toggle('on', isAuto);
-      btnSyncApi.classList.toggle('hidden', !isAuto);
+  async function sendTabMessage(payload) {
+    let response = null;
+    try {
+      response = await chrome.tabs.sendMessage(tab.id, payload);
+    } catch (err) {
+      console.debug('[popup] tabs.sendMessage fallback:', err?.message);
     }
 
-    const showUploader = data[KEYS.SHOW_UPLOADER] !== false;
-    showUploaderBadge.textContent = showUploader ? 'ON' : 'OFF';
-    showUploaderBadge.classList.toggle('on', showUploader);
+    if (!response && isUserscriptIframe) {
+      response = await new Promise((resolve) => {
+        const channel = new MessageChannel();
+        channel.port1.onmessage = (e) => resolve(e.data);
+        window.parent.postMessage({ fromE621Popup: true, ...payload }, '*', [channel.port2]);
+        setTimeout(() => resolve(null), 5000);
+      });
+    }
+    return response;
+  }
 
-    const aiEnabled = data[KEYS.AI_HEURISTICS_ENABLED] !== false;
-    if (aiHeuristicsBadge) {
-      aiHeuristicsBadge.textContent = aiEnabled ? 'ON' : 'OFF';
-      aiHeuristicsBadge.classList.toggle('on', aiEnabled);
+  async function sendAction(action) {
+    setStatus('Processing...');
+    setButtonsDisabled(true);
+
+    try {
+      const response = await sendTabMessage({ action });
+      if (!response) {
+        setStatus('Error: Refresh the page');
+      } else {
+        setStatus(response.status || (response.ok === false ? 'Failed' : 'Done'));
+      }
+    } catch (err) {
+      const noReceiver = /Receiving end does not exist|message (channel|port) closed/i.test(err.message);
+      setStatus(noReceiver ? 'Error: Refresh the page' : `Error: ${err.message}`);
+    } finally {
+      await refreshUI();
     }
   }
 
+  btnTagProtectionToggle?.addEventListener('click', async () => {
+    const data = await chrome.storage.local.get([KEYS.TAG_PROTECTION_ENABLED]);
+    const current = data[KEYS.TAG_PROTECTION_ENABLED] !== false;
+    await chrome.storage.local.set({ [KEYS.TAG_PROTECTION_ENABLED]: !current });
+    await refreshUI();
+  });
+
   btnVerboseToastsToggle?.addEventListener('click', async () => {
     const data = await chrome.storage.local.get([KEYS.VERBOSE_TOASTS]);
-    const current = Boolean(data[KEYS.VERBOSE_TOASTS]);
-    await chrome.storage.local.set({ [KEYS.VERBOSE_TOASTS]: !current });
+    await chrome.storage.local.set({ [KEYS.VERBOSE_TOASTS]: !data[KEYS.VERBOSE_TOASTS] });
     await refreshUI();
   });
 
@@ -291,8 +290,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
   btnHideTooltipsToggle?.addEventListener('click', async () => {
     const data = await chrome.storage.local.get([KEYS.HIDE_THUMB_TOOLTIPS]);
-    const current = Boolean(data[KEYS.HIDE_THUMB_TOOLTIPS]);
-    await chrome.storage.local.set({ [KEYS.HIDE_THUMB_TOOLTIPS]: !current });
+    await chrome.storage.local.set({ [KEYS.HIDE_THUMB_TOOLTIPS]: !data[KEYS.HIDE_THUMB_TOOLTIPS] });
     await refreshUI();
   });
 
@@ -308,61 +306,26 @@ document.addEventListener('DOMContentLoaded', async () => {
     await refreshUI();
   });
 
-  async function sendAction(action) {
-    const enabling = action === ACTIONS.TOGGLE_AUTO_UPDATE && autoUpdateState.textContent === 'OFF';
-    setStatus(enabling ? 'Syncing API & enabling...' : 'Processing...');
-    setButtonsDisabled(true);
-
-    try {
-      let response = null;
-
-      try {
-        response = await chrome.tabs.sendMessage(tab.id, { action });
-      } catch (err) {
-        console.debug('[popup] tabs.sendMessage fallback:', err?.message);
-      }
-
-      if (!response && window.parent && window.parent !== window) {
-        response = await new Promise((resolve) => {
-          const channel = new MessageChannel();
-          channel.port1.onmessage = (e) => resolve(e.data);
-          window.parent.postMessage({ fromE621Popup: true, action }, '*', [channel.port2]);
-          setTimeout(() => resolve(null), 5000);
-        });
-      }
-
-      setStatus(response?.status || (response?.ok === false ? 'Failed' : 'Done'));
-    } catch (err) {
-      const noReceiver = /Receiving end does not exist|message (channel|port) closed/i.test(err.message);
-      setStatus(noReceiver ? 'Error: Refresh the page' : `Error: ${err.message}`);
-    } finally {
-      await refreshUI();
-    }
-  }
-
-  $('btnAutoUpdate').addEventListener('click', () => sendAction(ACTIONS.TOGGLE_AUTO_UPDATE));
-  btnSyncApi.addEventListener('click', () => sendAction(ACTIONS.SYNC_API));
-  btnBackup.addEventListener('click', () => sendAction(ACTIONS.BACKUP_BLACKLIST));
-  $('btnLoadDownvotes').addEventListener('click', () => sendAction(ACTIONS.LOAD_DOWNVOTES));
-  $('btnUpload').addEventListener('click', () => sendAction(ACTIONS.UPLOAD_DOWNVOTES));
-  $('btnUnload').addEventListener('click', () => sendAction(ACTIONS.UNLOAD_DOWNVOTES));
   btnProcessQueue?.addEventListener('click', () => sendAction(ACTIONS.PROCESS_TAG_QUEUE));
 
-  $('btnShowUploader').addEventListener('click', async () => {
+  $('btnShowUploader')?.addEventListener('click', async () => {
     const data = await chrome.storage.local.get([KEYS.SHOW_UPLOADER]);
     await chrome.storage.local.set({ [KEYS.SHOW_UPLOADER]: data[KEYS.SHOW_UPLOADER] === false });
     await refreshUI();
   });
 
-  $('btnShowTreePopup').addEventListener('click', async () => {
-    const id = Number(inputTreePostId.value.trim());
-    if (!Number.isInteger(id) || id <= 0) return setStatus('Enter a valid post ID');
-    try {
-      await chrome.tabs.sendMessage(tab.id, { action: ACTIONS.SHOW_POST_TREE, postId: id });
-      window.close();
-    } catch (_) {
-      setStatus('Error: Refresh the page');
+  btnShowTreePopup?.addEventListener('click', async () => {
+    const id = Number(inputTreePostId?.value.trim());
+    if (!Number.isInteger(id) || id <= 0) {
+      setStatus('Enter a valid post ID');
+      return;
     }
+    const response = await sendTabMessage({ action: ACTIONS.SHOW_POST_TREE, postId: id });
+    if (!response || response.ok === false) {
+      setStatus('Error: Refresh the page');
+      return;
+    }
+    if (!isUserscriptIframe) window.close();
   });
 
   const stored = await chrome.storage.local.get([KEYS.ACTIVE_POPUP_TAB]);

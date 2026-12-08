@@ -40,11 +40,13 @@ E621X.define('dom', [], () => {
     return svg;
   }
 
-  function button({ text = '', icon: iconName = null, kinetic = true, primary = false, onClick = null, title = '', className = '' } = {}) {
+  function button({ id = '', text = '', icon: iconName = null, kinetic = true, primary = false, onClick = null, title = '', className = '', disabled = false } = {}) {
     const btn = el('button', {
+      id: id || null,
       type: 'button',
       class: `${primary ? 'btn' : 'st-button'} ${kinetic ? 'kinetic' : ''} ${className}`.trim(),
-      title
+      title,
+      disabled: disabled || null
     });
     if (iconName && ICONS[iconName]) btn.appendChild(icon(iconName, 16));
     if (text) btn.appendChild(el('span', { text }));

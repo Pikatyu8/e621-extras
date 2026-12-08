@@ -121,16 +121,20 @@ E621X.define('timeoutedPage',
 
     const layout = Layout.getLayoutSettings();
     Layout.applyLayoutVars(pageRoot, layout);
+    let refreshToken = 0;
 
     async function refresh() {
+      const token = ++refreshToken;
       if (countdownTimer) {
         clearInterval(countdownTimer);
         countdownTimer = null;
       }
 
       const queue = await Queue.getQueue();
+      if (token !== refreshToken) return;
       const ids = Object.keys(queue).map(Number).filter(n => Number.isInteger(n) && n > 0);
       const timing = await Queue.getQueueTimingInfo();
+      if (token !== refreshToken) return;
 
       const handleProcess = async () => {
         await Queue.processQueue();
@@ -193,6 +197,7 @@ E621X.define('timeoutedPage',
         const item = queue[id] || {};
         const fetched = fetchedMap.get(id);
         const storedImage = await Queue.getImage(id);
+        if (token !== refreshToken) return;
 
         const post = fetched || {
           id,
