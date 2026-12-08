@@ -47,6 +47,7 @@ jobs:
             manifest.json \
             LICENSE \
             flags.html
+            background.js
 
       - name: Create GitHub Release
         if: steps.version_check.outputs.changed == 'true'
