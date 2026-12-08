@@ -46,7 +46,7 @@ jobs:
             styles \
             manifest.json \
             LICENSE \
-            flags.html
+            flags.html \
             background.js
 
       - name: Create GitHub Release
