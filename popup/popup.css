@@ -253,6 +253,10 @@ input[type="number"] {
   border-bottom: 1px solid #222222;
 }
 
+.flags-link {
+  text-decoration: none;
+}
+
 /* 2. Screen styles for third-party pages */
 .offline-view {
   display: flex;

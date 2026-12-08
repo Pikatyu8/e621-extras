@@ -922,7 +922,7 @@
   word-break: break-all;
 }
 
-/* ===== Protected Downvoted Blacklist UI ===== */
+/* ===== Protected Blacklist UI & Editor ===== */
 .blacklist-ui:not(.blacklist-inline) .blacklist-filters.e621x-has-protected {
   margin-left: -4px;
   padding-left: 4px;
@@ -938,7 +938,6 @@
   background: rgba(0, 0, 0, 0.3);
   border: 1px solid rgba(255, 255, 255, 0.14);
   box-sizing: border-box;
-  pointer-events: none !important;
   cursor: default !important;
 }
 
@@ -957,9 +956,22 @@
 }
 
 .blacklist-ui .blacklist-filters li.e621x-blacklist-protected {
-  pointer-events: none !important;
   cursor: default !important;
   opacity: 0.72;
+}
+
+.blacklist-ui .blacklist-filters li.e621x-blacklist-protected a,
+.blacklist-ui .blacklist-filters li.e621x-blacklist-protected a:hover,
+.blacklist-ui .blacklist-filters li.e621x-blacklist-protected a:focus {
+  cursor: default !important;
+  text-decoration: none !important;
+  color: var(--color-link) !important;
+}
+
+.blacklist-ui .blacklist-filters li.e621x-blacklist-protected[enabled="false"] a,
+.blacklist-ui .blacklist-filters li.e621x-blacklist-protected[enabled="false"] a:hover,
+.blacklist-ui .blacklist-filters li.e621x-blacklist-protected[enabled="false"] a:focus {
+  color: var(--color-text-muted) !important;
 }
 
 .blacklist-ui.blacklist-inline .blacklist-filters li.e621x-blacklist-protected-group {
@@ -978,17 +990,15 @@
   display: none !important;
 }
 
-#image-container.blacklisted.e621x-downvoted-blacklisted {
-  cursor: default;
-}
-
-#image-container.blacklisted.e621x-downvoted-blacklisted img,
-#image-container.blacklisted.e621x-downvoted-blacklisted video {
+#image-container.blacklisted.e621x-protected-blacklisted img,
+#image-container.blacklisted.e621x-protected-blacklisted video {
   background-image: none !important;
 }
 
-#image-container.blacklisted.e621x-downvoted-blacklisted::after {
-  content: "downvoted";
+#image-container.blacklisted.e621x-protected-blacklisted::after {
+  content: "protected\A blacklisted";
+  white-space: pre-line;
+  text-align: center;
   position: absolute;
   inset: 0;
   display: flex;
@@ -996,18 +1006,190 @@
   justify-content: center;
   font-family: Roboto, Verdana, Geneva, sans-serif;
   font-size: 24px;
+  line-height: 1.2;
   font-weight: 400;
   color: rgba(255, 255, 255, 0.35);
   pointer-events: none;
   user-select: none;
 }
 
+.blacklist-ui .blacklist-filters::-webkit-scrollbar,
+.e621x-blk-protected-panel-list::-webkit-scrollbar {
+  width: 6px;
+}
+
+.blacklist-ui .blacklist-filters::-webkit-scrollbar-track,
+.e621x-blk-protected-panel-list::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.blacklist-ui .blacklist-filters::-webkit-scrollbar-thumb,
+.e621x-blk-protected-panel-list::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--color-text, #fff) 24%, transparent);
+  border-radius: 3px;
+}
+
+.blacklist-ui .blacklist-filters::-webkit-scrollbar-thumb:hover,
+.e621x-blk-protected-panel-list::-webkit-scrollbar-thumb:hover {
+  background: color-mix(in srgb, var(--color-text, #fff) 42%, transparent);
+}
+
+@supports not selector(::-webkit-scrollbar) {
+  .blacklist-ui .blacklist-filters,
+  .e621x-blk-protected-panel-list {
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in srgb, var(--color-text, #fff) 24%, transparent) transparent;
+  }
+}
+
 @media not all and (min-width: 50rem) {
-  #image-container.blacklisted.e621x-downvoted-blacklisted::after {
+  #image-container.blacklisted.e621x-protected-blacklisted::after {
     font-size: 16px;
   }
 }
 
-article.thumbnail.blacklisted.e621x-downvoted-blacklisted a.thm-link:before {
-  content: "downvoted";
+article.thumbnail.blacklisted.e621x-protected-blacklisted a.thm-link:before {
+  content: "protected\A blacklisted";
+  white-space: pre-line;
+  text-align: center;
+}
+
+/* Side panel for protected blacklist rules in #blacklist-edit and #user_blacklisted_tags */
+@media (min-width: 50rem) {
+  #dialog-container .dialog.e621x-dialog-with-protected {
+    width: min(640px, calc(100vw - 32px)) !important;
+    max-width: calc(100vw - 32px) !important;
+  }
+}
+
+#dialog-container .dialog-content {
+  min-height: 0;
+}
+
+#blacklist-edit-dialog #blacklist-edit {
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  max-width: 100%;
+  max-height: 100%;
+  resize: none;
+  box-sizing: border-box;
+}
+
+.e621x-blk-side-layout {
+  display: flex;
+  gap: 10px;
+  align-items: stretch;
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.e621x-blk-side-layout--dialog {
+  grid-column: -1 / 1;
+  height: 100%;
+  min-height: 0;
+}
+
+.e621x-blk-side-layout--dialog #blacklist-edit {
+  flex: 1 1 auto;
+}
+
+.e621x-blk-side-layout--settings {
+  align-items: flex-start;
+}
+
+.e621x-blk-side-layout--settings #user_blacklisted_tags {
+  flex: 1 1 auto;
+  min-width: 0;
+  width: 100%;
+  min-height: 20em;
+  max-width: 100%;
+  max-height: 70vh;
+  resize: vertical;
+  box-sizing: border-box;
+}
+
+.e621x-blk-protected-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  background: rgba(0, 0, 0, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  padding: 6px 8px;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.e621x-blk-side-layout--dialog .e621x-blk-protected-panel {
+  flex: 0 0 210px;
+  height: 100%;
+  min-height: 0;
+  max-height: 100%;
+}
+
+.e621x-blk-side-layout--settings .e621x-blk-protected-panel {
+  flex: 0 0 240px;
+  min-height: 20em;
+  max-height: 70vh;
+}
+
+.e621x-blk-protected-panel-title {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--color-text-muted, #999);
+  user-select: none;
+  flex-shrink: 0;
+}
+
+.e621x-blk-protected-panel-list {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding-right: 2px;
+}
+
+.e621x-blk-protected-line {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  padding: 4px 3px;
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  opacity: 0.72;
+  color: var(--color-text, #fff);
+  font-size: 12px;
+  line-height: 1.3;
+  white-space: pre-wrap;
+  word-break: break-word;
+  box-sizing: border-box;
+  user-select: none;
+  cursor: default;
+}
+
+@media not all and (min-width: 50rem) {
+  .e621x-blk-side-layout {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .e621x-blk-side-layout--dialog #blacklist-edit {
+    min-height: 120px;
+    height: auto;
+  }
+
+  .e621x-blk-side-layout--dialog .e621x-blk-protected-panel,
+  .e621x-blk-side-layout--settings .e621x-blk-protected-panel {
+    flex: none;
+    width: 100%;
+    min-height: 0;
+    height: auto !important;
+    max-height: 140px;
+  }
 }

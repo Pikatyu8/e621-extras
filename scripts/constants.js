@@ -1,16 +1,13 @@
 /* Shared by content scripts, popup and background — single source of truth for keys and message names. */
 globalThis.E621_CONSTANTS = Object.freeze({
   VERSION: '1.6.0',
-  SCHEMA_VERSION: 1,
+  SCHEMA_VERSION: 2,
 
   STORAGE_KEYS: Object.freeze({
     AI_HEURISTICS_ENABLED: 'e621_ai_heuristics_enabled',
     SCHEMA_VERSION: 'e621_schema_version',
-    DOWNVOTES: 'e621_downvoted_posts',
-    BLACKLIST_BACKUP: 'e621_clean_blacklist_backup',
-    BLACKLIST_LOCKED: 'e621_load_blacklist_disabled',
-    AUTO_UPDATE: 'e621_auto_update_enabled',
-    LEGACY_BLACKLIST_MODE: 'e621_legacy_blacklist_mode',
+    TAG_PROTECTION_ENABLED: 'e621_tag_protection_enabled',
+    PROTECTED_TAGS: 'e621_protected_blacklist_tags',
     SHOW_UPLOADER: 'e621_extra_show_uploader',
     ACTIVE_POPUP_TAB: 'e621_active_popup_tab',
 
@@ -40,12 +37,6 @@ globalThis.E621_CONSTANTS = Object.freeze({
 
   ACTIONS: Object.freeze({
     CHECK_AI_HEURISTICS: 'checkAiHeuristics',
-    BACKUP_BLACKLIST: 'backupBlacklist',
-    LOAD_DOWNVOTES: 'loadDownvotes',
-    UPLOAD_DOWNVOTES: 'uploadDownvotes',
-    UNLOAD_DOWNVOTES: 'unloadDownvotes',
-    SYNC_API: 'syncApi',
-    TOGGLE_AUTO_UPDATE: 'toggleAutoUpdate',
     SHOW_POST_TREE: 'showPostTree',
     FETCH_IMAGE: 'fetchImageAsDataUrl',
     PROCESS_TAG_QUEUE: 'processTagQueue',

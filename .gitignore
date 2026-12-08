@@ -8,3 +8,5 @@ e621-extras.*
 node_modules
 package-lock.json
 bundle*
+styles-5__jbt-s.css
+extracted_styles.css

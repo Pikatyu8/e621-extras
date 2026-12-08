@@ -2,7 +2,6 @@
   'use strict';
   const { ACTIONS } = E621_CONSTANTS;
   const U = E621X.get('utils');
-  const blacklist = E621X.get('blacklist');
   const tree = E621X.get('tree');
   const queue = E621X.get('tagScriptQueue');
 
@@ -12,12 +11,6 @@
       tree.open(req.postId);
       return U.ok('Opening post tree...');
     },
-    [ACTIONS.BACKUP_BLACKLIST]: () => blacklist.backupBlacklist(),
-    [ACTIONS.LOAD_DOWNVOTES]: () => blacklist.loadDownvotes(),
-    [ACTIONS.UPLOAD_DOWNVOTES]: () => blacklist.uploadDownvotes(),
-    [ACTIONS.UNLOAD_DOWNVOTES]: () => blacklist.unloadDownvotes(),
-    [ACTIONS.SYNC_API]: () => blacklist.syncApi(),
-    [ACTIONS.TOGGLE_AUTO_UPDATE]: () => blacklist.toggleAutoUpdate(),
     [ACTIONS.PROCESS_TAG_QUEUE]: async () => {
       const res = await queue.processQueue();
       return U.ok(`Queue processed: ${res.updated || 0} updated`);

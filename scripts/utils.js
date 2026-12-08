@@ -56,14 +56,24 @@ E621X.define('utils', ['selectors'], (SEL) => {
   async function ensureStorageSchema() {
     try {
       const K = STORAGE_KEYS;
-      const data = await chrome.storage.local.get([K.SCHEMA_VERSION, K.DOWNVOTES]);
+      const data = await chrome.storage.local.get([K.SCHEMA_VERSION, K.TAG_PROTECTION_ENABLED, K.PROTECTED_TAGS]);
       if ((data[K.SCHEMA_VERSION] || 0) >= SCHEMA_VERSION) return;
-      // v1: downvotes are stored as a de-duplicated array of numbers
-      const ids = Array.isArray(data[K.DOWNVOTES]) ? data[K.DOWNVOTES] : [];
+      // v2: universal protected blacklist tags replace downvote sync
+      const tags = Array.isArray(data[K.PROTECTED_TAGS])
+        ? [...new Set(data[K.PROTECTED_TAGS].map(t => String(t || '').trim().toLowerCase()).filter(Boolean))]
+        : [];
       await chrome.storage.local.set({
-        [K.DOWNVOTES]: [...new Set(ids.map(Number).filter(Number.isFinite))],
+        [K.TAG_PROTECTION_ENABLED]: data[K.TAG_PROTECTION_ENABLED] !== false,
+        [K.PROTECTED_TAGS]: tags,
         [K.SCHEMA_VERSION]: SCHEMA_VERSION
       });
+      await chrome.storage.local.remove([
+        'e621_downvoted_posts',
+        'e621_clean_blacklist_backup',
+        'e621_load_blacklist_disabled',
+        'e621_auto_update_enabled',
+        'e621_legacy_blacklist_mode'
+      ]);
     } catch (err) {
       logWarn('schema migration', err);
     }
