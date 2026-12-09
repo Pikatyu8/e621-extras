@@ -174,8 +174,32 @@ test('smoke: tag script Ctrl preview, 429 queue, /posts/timeouted and background
   await page.keyboard.up('Control');
 
   // Click thumbnail -> hits 429 (initial + 1 retry in net.js) -> queued with yellow outline
+  const consoleLogs = [];
+  const pageErrors = [];
+  page.on('console', m => {
+    if (m.type() === 'error' || m.type() === 'warning') consoleLogs.push(`[${m.type()}] ${m.text()}`);
+  });
+  page.on('pageerror', e => pageErrors.push(e.message));
+
   await thumb.click();
-  await expect(thumb).toHaveClass(/e621x-thumb-queued/, { timeout: 10000 });
+  try {
+    await expect(thumb).toHaveClass(/e621x-thumb-queued/, { timeout: 10000 });
+  } catch (err) {
+    const toasts = await page.locator('.e621x-toast').allTextContents();
+    const modeVal = await page.locator('#mode-box-mode').inputValue();
+    const fieldVal = await page.locator('#e621x-tag-script-field').inputValue();
+    const storageDump = await serviceWorker.evaluate(() => chrome.storage.local.get(null));
+    throw new Error(
+      `${err.message}\nDiagnostics:\n` +
+      `- mode: ${modeVal}, field: ${JSON.stringify(fieldVal)}\n` +
+      `- allRequests: ${JSON.stringify(routeState.allRequests)}\n` +
+      `- patchRequests: ${JSON.stringify(routeState.patchRequests)}\n` +
+      `- toasts: ${JSON.stringify(toasts)}\n` +
+      `- consoleLogs: ${JSON.stringify(consoleLogs)}\n` +
+      `- pageErrors: ${JSON.stringify(pageErrors)}\n` +
+      `- storage: ${JSON.stringify(storageDump)}`
+    );
+  }
   await expect(page.locator('#e621x-tag-script-queue-link')).toHaveText('Queue (1)');
 
   // Open /posts/timeouted and verify timeout state + queued card

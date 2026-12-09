@@ -122,6 +122,12 @@ function buildMockPageScript() {
             }
             const cnt = document.querySelector('.blacklist-ui .blacklisted-count');
             if (cnt) cnt.textContent = '(' + hiddenCount + ')';
+            const toggleBtn = document.querySelector('.blacklist-ui .blacklist-toggle-all');
+            if (toggleBtn) {
+              const anyDisabled = Object.values(this.filters).some(e => e.matchIDs.size && !e.enabled);
+              toggleBtn.setAttribute('is-enabling', String(anyDisabled));
+              toggleBtn.textContent = anyDisabled ? 'Enable All Filters' : 'Disable All Filters';
+            }
           }
           document.dispatchEvent(new CustomEvent('e621:blacklist:changed', { detail: {} }));
         },
@@ -151,6 +157,9 @@ function buildMockPageScript() {
 
       document.addEventListener('DOMContentLoaded', () => {
         blk.invalidate();
+        document.querySelector('.blacklist-ui .blacklist-toggle-all')?.addEventListener('click', (e) => {
+          blk.setAllEnabled(e.currentTarget.getAttribute('is-enabling') === 'true');
+        });
         const link = document.getElementById('blacklist-edit-link');
         const dialog = document.querySelector('#dialog-container .dialog');
         const editTa = document.getElementById('blacklist-edit');
@@ -327,6 +336,7 @@ function buildTimeoutedHtml() {
 
 async function installMockRoutes(context, state = {}) {
   state.patchRequests = [];
+  state.allRequests = [];
   state.patchReturn429 = Boolean(state.patchReturn429);
 
   await context.route('https://static1.e621.net/**', async (route) => {
@@ -343,6 +353,11 @@ async function installMockRoutes(context, state = {}) {
     const req = route.request();
     const url = new URL(req.url());
     const pathname = url.pathname;
+    state.allRequests.push(`${req.method()} ${pathname}`);
+
+    if (pathname === '/favicon.ico') {
+      return route.fulfill({ status: 204, body: '' });
+    }
 
     if (pathname === '/') {
       return route.fulfill({
@@ -409,7 +424,21 @@ async function installMockRoutes(context, state = {}) {
       });
     }
 
-    if (pathname === '/posts/1002.json' && req.method === 'PATCH') {
+    if (pathname === '/posts/1002.json' && req.method() === 'GET') {
+      return route.fulfill({
+        status: 200,
+        contentType: 'application/json',
+        body: JSON.stringify({
+          id: 1002,
+          rating: 's',
+          flags: {},
+          locked_tags: [],
+          tags: ['wolf', 'solo', 'dog']
+        })
+      });
+    }
+
+    if (pathname === '/posts/1002.json' && req.method() === 'PATCH') {
       const postData = req.postData() || '';
       state.patchRequests.push(postData);
       if (state.patchReturn429) {
