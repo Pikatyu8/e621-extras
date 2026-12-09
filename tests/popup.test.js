@@ -101,6 +101,7 @@ test('popup.js initializes on e621 tab without errors and wires tag protection t
   };
 
   const windowObj = {
+    location: { search: '' },
     close() {},
     addEventListener(type, fn) {
       if (!winListeners.has(type)) winListeners.set(type, []);
@@ -112,6 +113,7 @@ test('popup.js initializes on e621 tab without errors and wires tag protection t
   const sandbox = {
     window: windowObj,
     document: documentObj,
+    URLSearchParams,
     chrome: {
       runtime: {
         getManifest: () => ({ version: '1.6.0' }),

@@ -4,7 +4,7 @@ const extensionGlobals = { chrome: 'readonly', E621X: 'readonly', E621_CONSTANTS
 
 module.exports = [
   {
-    ignores: ['dist/**']
+    ignores: ['dist/**', 'test-results/**', 'playwright-report/**']
   },
   {
     files: ['scripts/**/*.js', 'popup/**/*.js'],
@@ -30,7 +30,7 @@ module.exports = [
     rules: { 'no-undef': 'error', 'no-empty': 'error' }
   },
   {
-    files: ['tests/**/*.js', 'eslint.config.js'],
-    languageOptions: { ecmaVersion: 2022, sourceType: 'commonjs', globals: globals.node }
+    files: ['tests/**/*.js', 'eslint.config.js', 'playwright.config.js'],
+    languageOptions: { ecmaVersion: 2022, sourceType: 'commonjs', globals: { ...globals.node, ...globals.browser } }
   }
 ];

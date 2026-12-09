@@ -85,8 +85,15 @@ document.addEventListener('DOMContentLoaded', async () => {
     mainView?.classList.remove('hidden');
   });
 
-  const queriedTabs = await chrome.tabs?.query?.({ active: true, currentWindow: true }).catch(() => []);
-  const tab = queriedTabs?.[0];
+  const tabIdParam = Number(new URLSearchParams(window.location?.search || '').get('tab'));
+  let tab = null;
+  if (Number.isInteger(tabIdParam) && tabIdParam > 0 && typeof chrome?.tabs?.get === 'function') {
+    tab = await chrome.tabs.get(tabIdParam).catch(() => null);
+  }
+  if (!tab) {
+    const queriedTabs = await chrome.tabs?.query?.({ active: true, currentWindow: true }).catch(() => []);
+    tab = queriedTabs?.[0] || null;
+  }
   const isE621 = Boolean(tab?.url && /^https:\/\/(e621|e926)\.net\//.test(tab.url));
 
   if (!isE621) {
